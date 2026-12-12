@@ -60,13 +60,14 @@ const WORKSHOPS = [
     id: "07-chot-yeu-cau",
     title: "Buổi 07 — Chốt yêu cầu cùng Minipower",
     description:
-      "Chữa bài 32 tài liệu theo danh sách kiểm 11 lỗi, dựng prototype bằng kit Jarvis, rồi tự ký ba cổng — đóng phase yêu cầu.",
+      "Vì sao làm prototype vẫn phải có tài liệu: luồng BRD → BR · UC · FR, sơ đồ hoá quan hệ ba khái niệm và chỗ chúng chạm vào từng màn hình.",
     status: "Sắp diễn ra",
     path: "workshops/07-chot-yeu-cau/index.html",
+    homework: "workshops/07-chot-yeu-cau/homework.html",
   },
   {
     id: "08-ke-hoach-thuc-thi",
-    title: "Buổi 08 — Kế hoạch thực thi",
+    title: "Buổi 08 — Thiết kế giải pháp",
     description:
       "Kiến trúc (ADR), kế hoạch (Epic/Story/Task có XONG KHI) và bộ ca kiểm thử sinh từ tiêu chí nghiệm thu — ba đề bài cho máy.",
     status: "Sắp diễn ra",
@@ -74,7 +75,7 @@ const WORKSHOPS = [
   },
   {
     id: "09-chot-ke-hoach",
-    title: "Buổi 09 — Chốt kế hoạch thực thi",
+    title: "Buổi 09 — Xây dựng kế hoạch",
     description:
       "Chữa bài ADR, kế hoạch và ca kiểm thử; phân biệt ca âm kỹ thuật với ca âm nghiệp vụ; tự ký hai cổng cuối trước khi máy viết code.",
     status: "Sắp diễn ra",

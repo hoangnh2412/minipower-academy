@@ -1,5 +1,5 @@
 # Workshop 9
-# Chốt kế hoạch thực thi — đọc, sửa, rồi ký
+# Xây dựng kế hoạch — đọc, sửa, rồi ký
 
 > **Giai đoạn 2 (raw).** **⚠️ Repo tham khảo và repo demo chỉ dùng để soạn — không bê vào slide.**
 

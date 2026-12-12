@@ -354,18 +354,43 @@ Và một câu để nhớ:
 
 ### [27] Bài tập về nhà
 
-| # | Việc | Nộp gì |
-|---|------|--------|
-| 1 | Chọn **một module khác** trong 9 module *(gợi ý: `CAT` danh mục — nhẹ nhất)* | Tên module |
-| 2 | Đọc theo trục: chọn **1 kịch bản** trong `DOC-05`, lần ra FR và BR của nó | 3 dòng ghi chú |
-| 3 | Chạy **prompt 1** → danh sách màn hình, mỗi màn hình **trỏ về được** | Danh sách |
-| 4 | Chạy **prompt 2** → prototype bấm được trọn một luồng | Ảnh chụp màn hình |
-| 5 | Tự chấm theo **danh sách kiểm 5 điều**, ghi rõ điều nào chưa đạt | Bảng tự chấm |
-| 6 | Bấm thử **ít nhất 2 đường đi xấu**, ghi lại cái nào chưa có màn hình | 2 dòng |
-| 7 | Đẩy lên GitHub *(repo đã tạo từ buổi 04)* | Link repo |
+> **Bản chuẩn là trang public** — `docs/workshops/06-phan-tich-yeu-cau/homework.html`.
+> Slide này phải khớp trang đó. Sửa một bên thì sửa cả hai.
 
-> **Nộp trước buổi 07 hai ngày** — để chọn bài đem lên chữa tại lớp.
-> **Chưa ký cổng nào** — tất cả còn là nháp.
+Tại lớp cả nhóm làm xong module **Hoá đơn đầu ra** (`INV`). Bài tập là **làm nốt 8 module còn lại**
+theo đúng mạch đó.
+
+**Tám module:** `AUTH` · `REG` · `ERR` · `TXN` · `RPT` · `CAT` · `SYS` · `SUP`
+
+**Ba bước lặp cho mỗi module** — giống hệt tại lớp:
+
+| # | Bước | Làm gì |
+|---|---|---|
+| 1 | **Đọc tài liệu theo trục** | Chọn 1 kịch bản trong `DOC-05` → lần ra chức năng ở `DOC-06` → lần tiếp ra quy tắc ở `DOC-04`. **Đọc cột *Loại*** — nó quyết định màn hình phải có gì |
+| 2 | **Prompt 1 — liệt kê màn hình** | `@DOC-05` + `@DOC-04`. *"Chỉ liệt kê. CHƯA sinh code."* Màn hình nào **không trỏ về đâu thì xoá** |
+| 3 | **Prompt 2 — dựng prototype** | `@skill` + `@DOC-20` + `@DOC-05` → `frontend/src/features/{module}/`. Dữ liệu giả, chưa nối API |
+
+**Tiêu chí hoàn thành — 6 điểm**, tất cả neo vào `DOC-20`:
+
+| # | Kiểm | Căn cứ |
+|---|---|---|
+| 1 | Trang danh sách **đúng khuôn** như hoá đơn — tiêu đề, bộ lọc trên bảng, phân trang | `DOC-20 §4` Pattern L |
+| 2 | **Cùng bộ nút, cùng chỗ đứng**: Tải dữ liệu · Tạo mới · Sửa · Xoá · Chức năng ▾ | `DOC-20 §5` |
+| 3 | Nút phụ thuộc chọn dòng phải **mờ khi chưa chọn** | `P-07` |
+| 4 | Trạng thái hiển thị bằng **badge màu**, cùng quy ước | `DOC-20 §7` |
+| 5 | Mọi lỗi theo khuôn **`[code] message`** | `P-12` |
+| 6 | **Số căn phải, chữ căn trái**; dùng kit `@jarvis/core`, không tự chế | `P-14` · `P-01` |
+
+Cách tự chấm: **mở hai tab cạnh nhau** — module của bạn và module hoá đơn. Khác chỗ nào nhìn ra ngay.
+
+Rồi đẩy tất cả lên GitHub, **cùng repo với tài liệu**. Kiểm file cấu hình trước khi commit —
+không có mật khẩu, không có khoá API.
+
+> **Nộp trước buổi 07 hai ngày** — để giảng viên chọn bài đem lên chữa tại lớp.
+> *(Ràng buộc cứng. Hiện trang `homework.html` chỉ ghi "theo thông báo trong group" —* ⚠️ *cần thêm
+> hạn cụ thể vào trang đó.)*
+>
+> Tất cả còn là **nháp** — buổi 07 mới soi và sửa.
 
 ### [28] Buổi sau
 

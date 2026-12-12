@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập về nhà — Workshop 07 · Chốt yêu cầu cùng Minipower</title>
+  <link rel="stylesheet" href="../../css/site.css">
+  <style>
+    :root{
+      --hw-accent:#4f8cff; --hw-accent-glow:rgba(79,140,255,.2);
+      --hw-chapter:#f5a623; --hw-good:#34d399; --hw-danger:#f87171;
+      --hw-surface:rgba(255,255,255,.06); --hw-border:rgba(255,255,255,.12);
+    }
+    body{overflow-y:auto}
+
+    .hw-header{padding:2.5rem 0 2rem;border-bottom:1px solid var(--color-border)}
+    .hw-header .breadcrumb{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+      font-size:.85rem;color:var(--color-muted);margin-bottom:1rem}
+    .hw-header .breadcrumb a{color:var(--color-muted)}
+    .hw-header .breadcrumb a:hover{color:var(--color-accent)}
+    .hw-header h1{margin:0 0 .75rem;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em}
+    .hw-header .intro{margin:0;max-width:64ch;color:var(--color-muted);font-size:1.05rem;line-height:1.65}
+    .hw-header .intro strong{color:var(--color-text)}
+
+    .hw-main{padding:2rem 0 4rem}
+
+    .sect{margin:2.25rem 0 1rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+    .sect h2{margin:0;font-size:1.05rem;font-weight:700;color:var(--color-text);
+      letter-spacing:.04em;text-transform:uppercase}
+    .sect span{color:var(--color-muted);font-size:.9rem}
+
+    .task-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.25rem}
+    .task-card{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius);padding:1.4rem 1.6rem;box-shadow:var(--shadow)}
+    .task-card .task-num{display:inline-flex;align-items:center;justify-content:center;
+      width:2rem;height:2rem;border-radius:50%;background:var(--hw-accent-glow);
+      border:1px solid rgba(79,140,255,.4);color:var(--hw-accent);font-weight:700;
+      font-size:.9rem;margin-bottom:.75rem}
+    .task-card h3{margin:0 0 .5rem;font-size:1.12rem;font-weight:600;color:var(--color-text)}
+    .task-card .task-desc{margin:0 0 .9rem;color:var(--color-muted);font-size:.94rem;line-height:1.6}
+
+    .prompt-label{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--hw-accent);margin-bottom:.5rem}
+    .prompt-row{display:flex;flex-direction:column;gap:.65rem}
+    @media (min-width:640px){.prompt-row{flex-direction:row;align-items:flex-start}}
+    .prompt-block{flex:1;padding:1rem 1.15rem;border-radius:8px;background:rgba(0,0,0,.35);
+      border:1px solid rgba(79,140,255,.25);font-family:var(--font-mono);font-size:.88rem;
+      line-height:1.6;color:#b8d4ff;white-space:pre-wrap;word-break:break-word}
+    .copy-btn{flex-shrink:0;padding:.55rem 1rem;border-radius:8px;border:1px solid var(--hw-border);
+      background:var(--hw-surface);color:var(--color-text);font-family:var(--font-sans);
+      font-size:.85rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+    .copy-btn:hover{border-color:var(--hw-accent);background:var(--hw-accent-glow)}
+    .copy-btn.copied{border-color:var(--hw-good);color:var(--hw-good)}
+
+    .answer-area{width:100%;min-height:110px;margin-top:.75rem;padding:.9rem 1.1rem;border-radius:8px;
+      border:1px solid var(--color-border);background:rgba(0,0,0,.25);color:var(--color-text);
+      font-family:var(--font-sans);font-size:.94rem;line-height:1.6;resize:vertical}
+    .answer-area:focus{outline:none;border-color:var(--hw-accent);box-shadow:0 0 0 3px var(--hw-accent-glow)}
+    .answer-area::placeholder{color:var(--color-muted)}
+
+    .callout{margin-top:.9rem;padding:.8rem 1.1rem;border-radius:8px;
+      border-left:3px solid var(--hw-chapter);background:rgba(245,166,35,.1);
+      font-size:.9rem;line-height:1.55;color:#f0d9a8}
+    .callout strong{color:#ffd89b}
+    .callout.good{border-left-color:var(--hw-good);background:rgba(52,211,153,.09);color:#a7e8cd}
+    .callout.good strong{color:#c8f5e2}
+
+    .submit-note{margin-top:2rem;padding:1.25rem 1.5rem;border-radius:var(--radius);
+      background:var(--hw-accent-glow);border:1px solid rgba(79,140,255,.3);
+      font-size:.95rem;line-height:1.6;color:#c8dcff}
+    .submit-note strong{color:var(--color-text)}
+
+    .req-list{list-style:none;margin:0;padding:0;counter-reset:req;display:flex;flex-direction:column;gap:.8rem}
+    .req-list li{position:relative;padding-left:2.6rem;color:var(--color-muted);font-size:.96rem;line-height:1.6}
+    .req-list li::before{counter-increment:req;content:counter(req);position:absolute;left:0;top:.05rem;
+      width:1.8rem;height:1.8rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:var(--hw-accent-glow);border:1px solid rgba(79,140,255,.4);
+      color:var(--hw-accent);font-weight:700;font-size:.82rem}
+    .req-list li strong{color:var(--color-text);font-weight:600}
+
+    table.hw{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.92rem}
+    table.hw th,table.hw td{border:1px solid var(--color-border);padding:.55rem .8rem;
+      text-align:left;color:var(--color-muted);vertical-align:top}
+    table.hw th{color:var(--color-text);background:rgba(255,255,255,.04);font-weight:600}
+    table.hw td strong{color:var(--color-text)}
+    table.hw code{font-family:var(--font-mono);font-size:.9em;color:#b8d4ff}
+
+    pre.cmd{margin:.7rem 0 0;padding:1rem 1.15rem;border-radius:8px;background:rgba(0,0,0,.35);
+      border:1px solid var(--color-border);font-family:var(--font-mono);font-size:.88rem;
+      line-height:1.65;color:#b8d4ff;overflow-x:auto}
+
+    .progress-bar-wrap{position:sticky;top:0;z-index:20;background:var(--color-bg);
+      padding:.7rem 0;border-bottom:1px solid var(--color-border)}
+    .progress-row{display:flex;align-items:center;gap:.9rem;font-size:.88rem;color:var(--color-muted)}
+    .progress-track{flex:1;height:6px;border-radius:3px;background:var(--color-surface);overflow:hidden}
+    .progress-fill{height:100%;width:0;background:var(--hw-accent);border-radius:3px;transition:width .25s}
+
+    /* --- checklist nộp bài --- */
+    .check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+    .check-item{display:flex;gap:.9rem;align-items:flex-start;padding:.95rem 1.15rem;border-radius:10px;
+      background:var(--color-surface);border:1px solid var(--color-border);transition:border-color .15s}
+    .check-item:has(input:checked){border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.07)}
+    .check-item input[type=checkbox]{flex-shrink:0;width:1.25rem;height:1.25rem;margin-top:.15rem;
+      accent-color:var(--hw-good);cursor:pointer}
+    .check-item .ci-body{flex:1;min-width:0}
+    .check-item .ci-t{color:var(--color-text);font-weight:600;font-size:1rem;line-height:1.5}
+    .check-item .ci-d{margin:.3rem 0 0;color:var(--color-muted);font-size:.9rem;line-height:1.55}
+    .check-item .ci-d code{font-family:var(--font-mono);font-size:.9em;color:#b8d4ff}
+    .link-input{width:100%;margin-top:.6rem;padding:.6rem .85rem;border-radius:8px;
+      border:1px solid var(--color-border);background:rgba(0,0,0,.25);color:var(--color-text);
+      font-family:var(--font-sans);font-size:.92rem}
+    .link-input:focus{outline:none;border-color:var(--hw-accent);box-shadow:0 0 0 3px var(--hw-accent-glow)}
+    .link-input::placeholder{color:var(--color-muted)}
+
+    /* --- riêng buổi 07 --- */
+    .parts-list{list-style:none;margin:.2rem 0 0;padding:0;counter-reset:pt;
+      display:grid;grid-template-columns:1fr;gap:.35rem}
+    @media (min-width:560px){.parts-list{grid-template-columns:1fr 1fr}}
+    .parts-list li{position:relative;padding-left:1.9rem;color:var(--color-muted);
+      font-size:.92rem;line-height:1.5}
+    .parts-list li::before{counter-increment:pt;content:counter(pt);position:absolute;left:0;top:.08rem;
+      width:1.35rem;height:1.35rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.07);border:1px solid var(--color-border);
+      color:var(--color-muted);font-weight:700;font-size:.72rem}
+    .parts-list li strong{color:var(--color-text);font-weight:600}
+    .task-card.proto{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.06)}
+    .task-card.proto .task-num{background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.45);color:#c4b5fd}
+    .slide-ref{display:inline-block;margin-top:.8rem;padding:.3rem .7rem;border-radius:999px;
+      border:1px solid var(--color-border);background:rgba(255,255,255,.04);
+      font-size:.8rem;color:var(--color-muted)}
+    .slide-ref code{color:#b8d4ff;font-family:var(--font-mono)}
+    .uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin:.6rem 0 0}
+    .uc-chip{padding:.65rem .9rem;border-radius:9px;background:rgba(0,0,0,.25);
+      border:1px solid rgba(167,139,250,.3)}
+    .uc-chip b{display:block;font-family:var(--font-mono);font-size:.86rem;color:#c4b5fd}
+    .uc-chip span{color:var(--color-muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header class="hw-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Điều hướng">
+        <a href="../../index.html">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">Workshop 07 · Chốt yêu cầu cùng Minipower</a>
+        <span aria-hidden="true">/</span>
+        <span>Bài tập về nhà</span>
+      </nav>
+      <h1>Bài tập về nhà</h1>
+      <p class="intro">
+        Tại lớp cả nhóm mổ module <strong>Hoá đơn đầu ra</strong> — tám quy tắc, một ma trận,
+        một kịch bản tám bước, năm chức năng. Bài tập là <strong>phân tích module
+        <code>REG</code> — Đăng ký phát hành</strong> theo đúng mạch đó, rồi
+        <strong>dựng màn hình</strong> từ chính tài liệu mình viết.
+      </p>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="container">
+      <div class="progress-row">
+        <span id="prog-text">0 / 4 bước đã xong</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+        <button class="copy-btn" id="btn-clear" type="button">Xoá hết</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="hw-main">
+    <div class="container">
+
+      <div class="sect"><h2>Module phải làm</h2><span>cả lớp cùng một module — chấm chung, so bài được</span></div>
+      <div class="ref-card">
+        <p><strong>REG — Đăng ký phát hành.</strong> Ba chức năng trong BRD §5.2:
+          <code>REG-FR-01</code> mẫu hoá đơn · <code>REG-FR-02</code> tờ khai đăng ký NĐ 123/2020 ·
+          <code>REG-FR-03</code> tờ khai NĐ 70/2025. Đây là module <strong>đứng ngay trước
+          <code>INV</code></strong> trong luồng phát hành hoá đơn — chưa đăng ký phát hành thì
+          hoá đơn lập ra không hợp lệ.</p>
+      </div>
+
+      <div class="sect"><h2>Mở sẵn hai thư mục này</h2><span>một cái để sửa, một cái để đối chiếu</span></div>
+      <pre class="cmd">einvoice-sample/docs/03-modules/register/   ← thư mục bài làm
+einvoice-sample/docs/03-modules/invoice/    ← mẫu cả lớp vừa mổ, dùng đối chiếu</pre>
+      <div class="callout">
+        <strong>Vì sao chọn <code>REG</code>?</strong> Vì nó đang mỏng nhất.
+        <code>DOC-04</code> của <code>register</code> chỉ có <strong>15 dòng</strong> — đúng một bảng
+        ba quy tắc, không có phần chi tiết; trong khi <code>DOC-04</code> của <code>invoice</code>
+        có <strong>185 dòng</strong>. Chỗ trống đó là phần việc của bạn.
+      </div>
+
+      <div class="sect"><h2>Bốn bước</h2><span>đánh dấu khi làm xong từng bước</span></div>
+      <ul class="task-list">
+
+        <li class="task-card" data-task="1">
+          <span class="task-num">1</span>
+          <h3>DOC-04 — làm dày ba quy tắc</h3>
+          <p class="task-desc">Mỗi <code>REG-BR-01…03</code> viết đủ <strong>sáu phần</strong>,
+            đúng khuôn <code>INV-BR-01</code> cả lớp đã mổ tại slide 14.</p>
+          <ul class="parts-list">
+            <li><strong>Mã &amp; tên</strong> — gọi nó là gì</li>
+            <li><strong>Loại · ưu tiên</strong> — nhóm nào, bắt buộc không</li>
+            <li><strong>Trỏ về đâu</strong> — chạm <code>FR</code> nào, <code>UC</code> nào</li>
+            <li><strong>Phạm vi áp dụng</strong> — áp dụng lúc nào</li>
+            <li><strong>Hành vi hệ thống</strong> + điều kiện máy đọc được</li>
+            <li><strong>Báo lỗi &amp; ngoại lệ</strong> — người dùng thấy gì</li>
+          </ul>
+          <div class="callout">
+            Phần thứ năm tốn công nhất và cũng là phần phân biệt <strong>một quy tắc</strong>
+            với <strong>một câu mô tả</strong>. Nhớ khối <code>IF / THEN</code> của
+            <code>INV-BR-01</code>. Nguồn tra luật: NĐ 123/2020 và NĐ 70/2025 đã dẫn sẵn trong BRD.
+          </div>
+          <span class="slide-ref">Mẫu đầy đủ: slide 14 · <code>INV-BR-01</code></span>
+          <textarea class="answer-area" data-note="1" placeholder="Ghi lại ba quy tắc bạn viết ra, hoặc chỗ đang vướng…"></textarea>
+        </li>
+
+        <li class="task-card" data-task="2">
+          <span class="task-num">2</span>
+          <h3>DOC-05 — điền đủ sáu phần cho ba kịch bản</h3>
+          <p class="task-desc">Ba kịch bản <code>REG-UC-001…003</code> đã có luồng chính,
+            nhưng thiếu tiền điều kiện và hậu điều kiện. Điền nốt theo khuôn
+            <code>INV-UC-002</code> ở slide 16.</p>
+          <ul class="parts-list">
+            <li><strong>Tác nhân</strong> — ai làm việc này</li>
+            <li><strong>Kích hoạt</strong> — bắt đầu bằng gì</li>
+            <li><strong>Tiền điều kiện</strong> — phải có sẵn gì <em>(cả quyền)</em></li>
+            <li><strong>Hậu điều kiện</strong> — xong thì ra cái gì</li>
+            <li><strong>Luồng chính</strong> — đánh số từng bước</li>
+            <li><strong>Luồng thay thế</strong> — nhánh lỗi, nhánh bỏ dở</li>
+          </ul>
+          <div class="callout">
+            Hai chỗ hay sót: <strong>tiền điều kiện</strong> — đừng quên quyền, như câu thực hành 2
+            tại lớp; và <strong>luồng thay thế</strong> — nhánh lỗi là chỗ tốn tiền nhất nếu quên,
+            vì prototype sẽ không có màn hình cho tình huống đó.
+          </div>
+          <span class="slide-ref">Mẫu đầy đủ: slide 16 · <code>INV-UC-002</code></span>
+          <textarea class="answer-area" data-note="2" placeholder="Tiền điều kiện và hậu điều kiện bạn điền cho từng kịch bản…"></textarea>
+        </li>
+
+        <li class="task-card" data-task="3">
+          <span class="task-num">3</span>
+          <h3>DOC-06 — soi lại ba chức năng</h3>
+          <p class="task-desc">File này đã khá đầy, nên việc nhẹ hơn: kiểm mỗi
+            <code>REG-FR-01…03</code> có đủ sáu phần chưa, đúng khuôn <code>INV-FR-05</code> ở slide 18.</p>
+          <ul class="parts-list">
+            <li><strong>Mã &amp; tên</strong> — gọi nó là gì</li>
+            <li><strong>Ưu tiên</strong> — bắt buộc hay để sau</li>
+            <li><strong>Thuộc kịch bản nào</strong> — <code>UC</code> nào, bước mấy</li>
+            <li><strong>Chịu quy tắc nào</strong> — <code>BR</code> nào ràng buộc</li>
+            <li><strong>Câu phát biểu</strong> — &ldquo;Hệ thống <strong>phải</strong>…&rdquo;, đúng một câu</li>
+            <li><strong>Nằm ở đâu trên màn hình</strong> — ô nhập, nút, bảng</li>
+          </ul>
+          <div class="callout good">
+            <strong>Đúng một câu &ldquo;phải&rdquo; cho mỗi chức năng.</strong> Gộp hai việc vào một câu
+            thì không đo được là đã làm xong hay chưa — buổi 08 viết tiêu chí nghiệm thu sẽ vướng ngay chỗ này.
+          </div>
+          <span class="slide-ref">Mẫu đầy đủ: slide 18 · <code>INV-FR-05</code></span>
+          <textarea class="answer-area" data-note="3" placeholder="Chức năng nào còn thiếu cột UC hoặc BR?…"></textarea>
+        </li>
+
+        <li class="task-card proto" data-task="4">
+          <span class="task-num">4</span>
+          <h3>Prototype — dựng màn hình cho module REG</h3>
+          <p class="task-desc">Ba bước trên ra tài liệu; bước này <strong>ra sản phẩm</strong>.
+            Đúng mạch buổi 06 — nhưng lần này dựng từ <strong>tài liệu chính mình viết</strong>.
+            Mỗi kịch bản ít nhất một màn hình.</p>
+          <div class="uc-grid">
+            <div class="uc-chip"><b>REG-UC-001</b><span>Quản lý mẫu hoá đơn</span></div>
+            <div class="uc-chip"><b>REG-UC-002</b><span>Tờ khai đăng ký NĐ 123</span></div>
+            <div class="uc-chip"><b>REG-UC-003</b><span>Tờ khai đăng ký NĐ 70</span></div>
+          </div>
+          <div class="callout">
+            Dựng xong thì <strong>soi ngược theo luật slide 19</strong>: đếm vùng trên màn hình,
+            đối chiếu đủ từng <code>REG-FR</code> chưa. Thiếu vùng nào thì hoặc quên dựng,
+            hoặc chức năng đó thừa ngay từ đầu. Tài liệu mỏng chỗ nào, màn hình sẽ hụt đúng chỗ đó —
+            đây là lúc bạn tự chấm bài mình, không cần ai chấm hộ.
+          </div>
+          <span class="slide-ref">Soi lại theo slide 19 · <code>BR · UC · FR trên giao diện</code></span>
+          <textarea class="answer-area" data-note="4" placeholder="Dựng được mấy màn? Chỗ nào tài liệu không đủ để dựng?…"></textarea>
+        </li>
+      </ul>
+
+      <div class="sect"><h2>Phần tính điểm — mối liên quan</h2><span>ba danh sách rời thì ai cũng làm được</span></div>
+      <div class="ref-card">
+        <p>Nối ba danh sách lại, đúng hai chiều đã học tại lớp:</p>
+      </div>
+      <table class="hw">
+        <thead><tr><th style="width:26%">Bảng</th><th>Phải trả lời được câu gì</th><th style="width:16%">Mẫu</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Quy tắc ↔ kịch bản</strong></td>
+              <td>Mỗi <code>REG-BR</code> có hiệu lực trong những <code>REG-UC</code> nào?
+                  Đọc theo <strong>hàng</strong> và theo <strong>cột</strong> đều phải ra nghĩa.</td>
+              <td>slide 15</td></tr>
+          <tr><td><strong>Kịch bản → chức năng</strong></td>
+              <td>Mỗi <code>REG-UC</code> dùng những <code>REG-FR</code> nào, ở bước thứ mấy?</td>
+              <td>slide 17</td></tr>
+          <tr><td><strong>Chức năng → quy tắc</strong></td>
+              <td>Mỗi <code>REG-FR</code> chịu những <code>REG-BR</code> nào ràng buộc?</td>
+              <td>slide 18</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Ba câu tự kiểm trước khi nộp.</strong>
+        Có <code>FR</code> nào không trỏ về <code>UC</code> nào không? → chức năng mồ côi, nhiều khả năng thừa.
+        Có <code>BR</code> nào không cắm vào bước <code>UC</code> nào không? → luật viết ra mà không ai thi hành.
+        Có bước <code>UC</code> nào không có <code>FR</code> nào làm không? → prototype sẽ gãy đúng chỗ đó.
+      </div>
+
+      <div class="sect"><h2>Nộp bài</h2><span>hai phần</span></div>
+      <ul class="check-list">
+        <li class="check-item">
+          <input type="checkbox" data-check="doc" id="ck-doc">
+          <div class="ci-body">
+            <label class="ci-t" for="ck-doc">① Tài liệu</label>
+            <p class="ci-d">Ba file đã sửa trong <code>docs/03-modules/register/</code>, <strong>giữ nguyên tên</strong>:
+              <code>DOC-04-business-rules.md</code> · <code>DOC-05-use-cases.md</code> · <code>DOC-06-srs.md</code>.
+              Kèm bảng mối liên quan ở trên.</p>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-check="img" id="ck-img">
+          <div class="ci-body">
+            <label class="ci-t" for="ck-img">② Ảnh chụp màn hình prototype</label>
+            <p class="ci-d">Mỗi màn một ảnh, <strong>đặt tên theo mã kịch bản</strong>:
+              <code>REG-UC-001.png</code> · <code>REG-UC-002.png</code> · <code>REG-UC-003.png</code>.
+              Đặt tên như vậy để lúc chữa bài mở ảnh ra là đối chiếu thẳng được với kịch bản.</p>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-check="link" id="ck-link">
+          <div class="ci-body">
+            <label class="ci-t" for="ck-link">Đã gửi link bài làm</label>
+            <p class="ci-d">Dán link repo hoặc thư mục bài nộp để tự lưu lại:</p>
+            <input class="link-input" type="url" data-link="repo" placeholder="https://…">
+          </div>
+        </li>
+      </ul>
+
+      <div class="submit-note">
+        <strong>Buổi 08 — Thiết kế giải pháp</strong> lấy chính kết quả này làm đầu vào:
+        viết <strong>tiêu chí nghiệm thu</strong> (<code>AC</code>), <strong>ca kiểm thử</strong>
+        (<code>TC</code>) và <strong>kế hoạch thực thi</strong> (<code>Plan</code>).
+        <code>AC</code> đo từng <code>FR</code> · <code>TC</code> đi theo từng bước <code>UC</code>
+        và từng nhánh thay thế · <code>Plan</code> chia việc theo <code>UC</code>.
+        Làm cẩu thả hôm nay thì buổi sau phải quay về sửa, mất gấp đôi thời gian.
+      </div>
+
+      <div class="callout good" style="margin-top:1.5rem">
+        <strong>Đừng đẩy khoá bí mật lên GitHub.</strong> Kiểm lại file cấu hình trước khi commit —
+        không có mật khẩu, không có khoá API.
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "minipower-hw-07";
+    const TOTAL = 4;
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    let luuDuoc = true;
+    function saveState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { if (luuDuoc) { luuDuoc = false; canhBaoKhongLuuDuoc(); } }
+    }
+    function canhBaoKhongLuuDuoc() {
+      const box = document.createElement("div");
+      box.setAttribute("role", "status");
+      box.style.cssText =
+        "position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:99;max-width:38rem;" +
+        "margin:0 auto;padding:.85rem 1rem;border-radius:.6rem;line-height:1.5;" +
+        "background:#4a2c00;color:#ffe0b2;border:1px solid #8a5200;font-size:.95rem";
+      box.innerHTML =
+        "⚠️ <strong>Trình duyệt đang chặn lưu tự động.</strong> Bài làm sẽ mất khi tải lại trang.";
+      document.body.appendChild(box);
+    }
+    let state = loadState();
+
+    const progText = document.getElementById("prog-text");
+    const progFill = document.getElementById("prog-fill");
+
+    function veTienDo() {
+      const xong = (state.notes ? Object.values(state.notes).filter((v) => v && v.trim()).length : 0);
+      progText.textContent = xong + " / " + TOTAL + " bước đã xong";
+      progFill.style.width = (xong / TOTAL) * 100 + "%";
+    }
+
+    document.querySelectorAll("[data-note]").forEach((ta) => {
+      const k = ta.dataset.note;
+      if (state.notes && state.notes[k]) ta.value = state.notes[k];
+      ta.addEventListener("input", () => {
+        state.notes = state.notes || {};
+        state.notes[k] = ta.value;
+        saveState(state); veTienDo();
+      });
+    });
+
+    document.querySelectorAll("[data-check]").forEach((cb) => {
+      const k = cb.dataset.check;
+      if (state.checks && state.checks[k]) cb.checked = true;
+      cb.addEventListener("change", () => {
+        state.checks = state.checks || {};
+        state.checks[k] = cb.checked;
+        saveState(state);
+      });
+    });
+
+    document.querySelectorAll("[data-link]").forEach((inp) => {
+      const k = inp.dataset.link;
+      if (state.links && state.links[k]) inp.value = state.links[k];
+      inp.addEventListener("input", () => {
+        state.links = state.links || {};
+        state.links[k] = inp.value;
+        saveState(state);
+      });
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      if (!confirm("Xoá hết bài làm đã lưu trên trình duyệt này?")) return;
+      state = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      document.querySelectorAll("[data-note]").forEach((t) => (t.value = ""));
+      document.querySelectorAll("[data-check]").forEach((c) => (c.checked = false));
+      document.querySelectorAll("[data-link]").forEach((i) => (i.value = ""));
+      veTienDo();
+    });
+
+    veTienDo();
+  </script>
+</body>
+</html>

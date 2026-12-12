@@ -3,17 +3,1619 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buổi 07 — Chốt yêu cầu cùng Minipower — MiniPower Academy</title>
+  <title>W7 · Chốt yêu cầu cùng Minipower — MiniPower Academy</title>
   <link rel="stylesheet" href="../_shared/css/slides.css">
+  <style>
+    /* ===== Mở rộng cho buổi 04 (giữ hệ màu _shared) ===== */
+    .slide.dense{justify-content:safe center;padding-top:clamp(1.1rem,3vh,2.1rem);padding-bottom:4.4rem;overflow-y:auto}
+    .slide.dense h2{margin-bottom:.7rem}
+    .slide.dense .prompt{margin:.6rem 0}
+    .slide.dense table.cmp{margin:.35rem 0}
+    .kicker{color:var(--slide-accent);letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+      font-size:clamp(.72rem,1.4vw,.95rem);margin:0 0 .6rem}
+    .grad{background:linear-gradient(135deg,#fff 30%,var(--slide-accent));-webkit-background-clip:text;
+      background-clip:text;-webkit-text-fill-color:transparent}
+    .muted{color:var(--slide-muted)} .danger{color:#f87171} .good{color:#34d399} .warn{color:#f5a623}
+    .accent-text{color:var(--slide-accent)}
+    .slide strong,.slide b{color:var(--slide-text)}
+    .slide h3{margin:.9rem 0 .4rem;font-size:clamp(1rem,2.2vw,1.35rem);color:var(--slide-text)}
+    .lead-in{margin-top:1rem;font-style:italic;color:var(--slide-text)}
+    .note{color:var(--slide-muted);font-size:.9em;margin:.7rem 0 0}
+    .cover-tag{margin-top:1.4rem;color:var(--slide-accent);font-weight:700;
+      letter-spacing:.3em;font-size:clamp(.82rem,1.6vw,1.05rem)}
+    .title-slide h1{max-width:24ch;margin-left:auto;margin-right:auto}
+    /* Nền minh hoạ cho cover — theo lối buổi 03 */
+    .cover-bg{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none}
+    .cover-bg svg{width:min(92vw,1050px);opacity:.09}
+    .slide.title-slide{overflow:hidden}
+    .slide.title-slide>:not(.cover-bg){position:relative;z-index:1}
+
+    /* Badge nhịp */
+    .beat{display:inline-flex;align-items:center;gap:.45rem;font-size:clamp(.7rem,1.3vw,.85rem);
+      font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;
+      padding:.28rem .8rem;margin:0 .4rem .8rem 0}
+    .beat.demo{background:rgba(59,130,246,.14);color:#7ab3ff;border:1px solid rgba(59,130,246,.4)}
+    .beat.hands{background:rgba(245,166,35,.12);color:#f5a623;border:1px solid rgba(245,166,35,.4)}
+    .beat.must{background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.4)}
+    .beat.cut{background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.35)}
+    .beat.key{background:rgba(167,139,250,.14);color:#a78bfa;border:1px solid rgba(167,139,250,.4)}
+
+    /* Khối mốc kiểm tra */
+    .moc{max-width:940px;margin:0 auto;border:1px solid rgba(52,211,153,.4);border-radius:14px;
+      background:rgba(52,211,153,.07);padding:1.8rem 2.2rem;text-align:center}
+    .moc-label{color:#34d399;text-transform:uppercase;letter-spacing:.18em;font-weight:700;
+      font-size:.82rem;margin:0 0 .9rem}
+    .moc-text{font-size:clamp(1.1rem,2.4vw,1.6rem);line-height:1.45;color:var(--slide-text);margin:0}
+    .moc-sub{margin:1.2rem 0 0;padding-top:1rem;border-top:1px dashed rgba(52,211,153,.28);
+      color:var(--slide-muted);font-size:clamp(.85rem,1.6vw,1rem)}
+
+    /* Khối prompt copy được */
+    .prompt{position:relative;background:#0b0f16;border:1px solid rgba(59,130,246,.3);border-radius:10px;
+      padding:1.5rem 1.2rem 1.1rem;margin:.8rem 0;max-width:960px}
+    .prompt::before{content:"PROMPT";position:absolute;top:.5rem;left:1.2rem;font-size:.62rem;
+      letter-spacing:.14em;color:var(--slide-accent);font-weight:700}
+    .prompt code{display:block;background:none;padding:0;color:var(--slide-text);
+      font-family:var(--slide-mono);font-size:clamp(.82rem,1.55vw,1.02rem);line-height:1.55;
+      white-space:pre-wrap}
+    .prompt .ph{color:#f5a623;font-weight:700}
+
+    /* Chốt */
+    .chot{max-width:920px;margin:0 auto;text-align:center;border-left:4px solid var(--slide-accent);
+      background:var(--slide-surface);border-radius:12px;padding:1.8rem 2.2rem}
+    .chot-label{color:var(--slide-accent);text-transform:uppercase;letter-spacing:.16em;font-weight:700;
+      font-size:.78rem;margin:0 0 .8rem}
+    .chot-text{font-size:clamp(1.25rem,2.8vw,1.95rem);line-height:1.4;color:var(--slide-text);margin:0}
+
+    /* Bảng */
+    table.cmp{border-collapse:collapse;margin:.5rem 0;width:100%;max-width:1000px;
+      font-size:clamp(.82rem,1.55vw,1.05rem)}
+    table.cmp th,table.cmp td{border:1px solid rgba(139,156,179,.2);padding:.48rem .75rem;text-align:left;
+      color:var(--slide-muted);vertical-align:top}
+    table.cmp th{color:var(--slide-text);background:var(--slide-surface);font-weight:600}
+    table.cmp td:first-child{color:var(--slide-text);font-weight:500}
+    table.cmp tr.hi td{background:rgba(59,130,246,.08)}
+    table.cmp tr.hi td:first-child{color:var(--slide-accent)}
+
+    /* Thẻ & lưới */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.5rem 0}
+    .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.9rem 0}
+    .card{background:var(--slide-surface);border:1px solid rgba(139,156,179,.18);border-radius:12px;
+      padding:.9rem 1.1rem}
+    .card p{margin:.3rem 0 0;font-size:clamp(.88rem,1.6vw,1.08rem)}
+    .tag{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;
+      color:var(--slide-accent);font-weight:700;margin-bottom:.15rem}
+
+    /* Mạch 3 bước */
+    .flow{display:flex;align-items:stretch;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;justify-content:center}
+    .flow .step{flex:1;min-width:180px;background:var(--slide-surface);border-radius:12px;
+      padding:1.1rem 1.2rem;border:1px solid rgba(139,156,179,.18);text-align:center}
+    .flow .step b{display:block;color:var(--slide-text);font-size:clamp(.98rem,2vw,1.25rem)}
+    .flow .step span{display:block;margin-top:.35rem;color:var(--slide-muted);font-size:.86em}
+    .flow .step.on{border-color:var(--slide-accent);background:rgba(59,130,246,.1)}
+    .flow .step em{display:block;margin-top:.3rem;font-style:normal;color:var(--slide-accent);font-weight:600}
+    .flow .arrow{align-self:center;color:var(--slide-accent);font-size:1.6rem;flex:0 0 auto}
+
+    /* Cây thư mục */
+    pre.tree{font-size:clamp(.76rem,1.45vw,.98rem);line-height:1.62}
+    pre.tree b{color:var(--slide-accent)}
+    pre.tree i{color:var(--slide-muted);font-style:normal}
+
+    /* Cảnh báo */
+    .warnbox{border:1px solid rgba(245,166,35,.4);background:rgba(245,166,35,.07);border-radius:12px;
+      padding:.9rem 1.2rem;margin:.9rem 0;max-width:960px}
+    .warnbox p{margin:0;color:var(--slide-text)}
+    .dangerbox{border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.06);border-radius:12px;
+      padding:.9rem 1.2rem;margin:.9rem 0;max-width:960px}
+    .dangerbox p{margin:0;color:var(--slide-text)}
+    .goodbox{border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.06);border-radius:12px;
+      padding:.9rem 1.2rem;margin:.9rem 0;max-width:960px}
+    .goodbox p{margin:0;color:var(--slide-text)}
+
+    ol.steps{max-width:960px;margin:.5rem 0 0} ol.steps li{color:var(--slide-text);margin-top:.42rem}
+    ul.plain{list-style:none;padding-left:0;max-width:960px}
+    ul.plain li{margin-top:.45rem;color:var(--slide-text)}
+    .x{color:#f87171;font-weight:700} .v{color:#34d399;font-weight:700}
+    .sectlabel{font-size:clamp(.75rem,1.4vw,.9rem);color:var(--slide-muted);margin:0 0 .3rem;
+      letter-spacing:.1em;text-transform:uppercase}
+    .stack{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%}
+    .stack .txt{width:auto}
+    table.cmp.nowrap-1 td:nth-child(1),table.cmp.nowrap-1 th:nth-child(1),
+    table.cmp.nowrap-1 td:nth-child(2),table.cmp.nowrap-1 th:nth-child(2){white-space:nowrap}
+
+    /* ===== Căn giữa toàn bộ nội dung + phóng chữ ===== */
+    .slide{align-items:center;text-align:center}
+    .slide > *{margin-left:auto;margin-right:auto}
+
+    /* Chữ to hơn */
+    .slide h1{font-size:clamp(2.2rem,5.4vw,4rem)}
+    .slide h2{font-size:clamp(1.7rem,4vw,2.7rem)}
+    .slide h3{font-size:clamp(1.15rem,2.5vw,1.6rem)}
+    .slide p,.slide li{font-size:clamp(1.12rem,2.35vw,1.6rem);line-height:1.55}
+    .slide .subtitle{font-size:clamp(1.1rem,2.3vw,1.5rem)}
+    .kicker{font-size:clamp(.82rem,1.6vw,1.1rem)}
+    table.cmp{font-size:clamp(.98rem,1.9vw,1.32rem)}
+    table.cmp th,table.cmp td{padding:.6rem .9rem}
+    .prompt code{font-size:clamp(.95rem,1.8vw,1.25rem)}
+    .slide pre code{font-size:clamp(.95rem,1.8vw,1.25rem)}
+    .card p{font-size:clamp(1.02rem,2vw,1.38rem)}
+    .tag{font-size:.8rem}
+    .note{font-size:.92em}
+    .moc-text{font-size:clamp(1.3rem,2.9vw,2rem)}
+    .moc-sub{font-size:clamp(1rem,1.95vw,1.3rem)}
+    .moc-label{font-size:.95rem}
+    .afternote{font-size:clamp(1.05rem,2.1vw,1.45rem)}
+    .beat{font-size:clamp(.8rem,1.5vw,1rem)}
+    .stepper .st .stt{font-size:clamp(.95rem,1.8vw,1.18rem)}
+    .stepper .st .sts{font-size:clamp(.82rem,1.5vw,1rem)}
+    .stepper .st{padding:.6rem .9rem}
+    .ask{font-size:clamp(1.05rem,2.1vw,1.42rem)}
+    .chot-text{font-size:clamp(1.45rem,3.2vw,2.3rem)}
+    .cover-tag{font-size:clamp(.9rem,1.8vw,1.2rem)}
+
+    /* Chỗ BẮT BUỘC canh trái để đọc được: code, ô bảng, mục danh sách */
+    .slide pre,.slide .prompt{text-align:left}
+    .slide pre code,.slide .prompt code{text-align:left}
+    table.cmp th,table.cmp td{text-align:left}
+    ol.steps,ul.plain{text-align:left;display:inline-block}
+    ol.steps li,ul.plain li{text-align:left}
+    .slide ul,.slide ol{text-align:left}
+    .card{text-align:left}
+    .concept{text-align:left}
+    .moc{text-align:center}
+    .afternote{text-align:left}
+    .warnbox,.dangerbox,.goodbox{text-align:left}
+
+    /* ===== Ngôn ngữ hình ảnh học từ buổi 03 ===== */
+    .stepper{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem;max-width:1000px;width:100%}
+    .stepper .st{flex:1;min-width:150px;background:var(--slide-surface);border:1px solid rgba(139,156,179,.15);
+      border-radius:9px;padding:.45rem .7rem;opacity:.4;transition:opacity .2s}
+    .stepper .st .stn{color:var(--slide-muted);font-weight:800;margin-right:.35rem}
+    .stepper .st .stt{color:var(--slide-text);font-weight:600;font-size:.9rem}
+    .stepper .st .sts{display:block;color:var(--slide-muted);font-size:.76rem;margin-top:.05rem}
+    .stepper .st.on{opacity:1;border-color:var(--slide-accent);background:rgba(59,130,246,.12)}
+    .stepper .st.on .stn{color:var(--slide-accent)}
+
+    .concept{display:flex;gap:2rem;align-items:center;max-width:1100px;margin:.4rem 0;width:100%}
+    .concept .txt{flex:1;min-width:0}
+    .concept .txt p{margin:.5rem 0 0}
+    .concept .fig{flex:0 0 auto;width:clamp(260px,38vw,430px)}
+    .fig svg{width:100%;height:auto;display:block;background:#0b0f16;
+      border:1px solid rgba(139,156,179,.2);border-radius:12px}
+    .fig svg text{font-family:var(--slide-font)}
+
+    .reveal{opacity:0;transition:opacity .3s ease;pointer-events:none}
+    .reveal.shown{opacity:1;pointer-events:auto}
+    .ask{color:var(--slide-muted);font-style:italic;margin-top:.3rem}
+    .ask .cue{color:var(--slide-accent);font-style:normal;font-weight:600}
+
+    .afternote{max-width:1120px;margin:.85rem 0 0;color:var(--slide-text);
+      border-left:4px solid var(--slide-accent);background:var(--slide-surface);
+      border-radius:10px;padding:.9rem 1.1rem}
+    .afternote b{color:var(--slide-accent)}
+    .big-q{font-size:clamp(1.5rem,4vw,2.8rem);line-height:1.22;max-width:26ch;margin:0 auto}
+
+    @media (max-height: 900px){
+      .slide.dense .stepper{margin-bottom:.6rem}
+      .slide.dense .stepper .st{padding:.32rem .55rem}
+      .slide.dense .stepper .st{padding:.4rem .6rem}
+      .slide.dense .concept{gap:1.2rem}
+      .slide.dense .afternote{padding:.7rem .9rem;margin-top:.6rem}
+    }
+
+    /* Màn hình thấp (1024x640 · 1280x720 · 1440x810 · laptop 13") — thu gọn slide dày */
+    @media (max-height: 900px){
+      .slide.dense{padding-top:.9rem;padding-bottom:4rem;padding-left:clamp(1.5rem,4vw,3rem);
+        padding-right:clamp(1.5rem,4vw,3rem)}
+      .slide.dense h2{margin-bottom:.5rem}
+      .slide.dense h3{margin:.6rem 0 .3rem}
+      .slide.dense p,.slide.dense li{line-height:1.45}
+      .slide.dense table.cmp th,.slide.dense table.cmp td{padding:.42rem .65rem}
+      .slide.dense pre{padding:.85rem 1rem;margin-top:.55rem}
+      .slide.dense .prompt{padding:1.05rem .95rem .7rem;margin:.32rem 0}
+      .slide.dense .ask{margin-top:.45rem}
+      .slide.dense .card{padding:.7rem .9rem}
+      .slide.dense .warnbox,.slide.dense .dangerbox,.slide.dense .goodbox{padding:.7rem 1rem;margin:.6rem 0}
+      .slide.dense .lead-in{margin-top:.7rem}
+      .slide.dense .note{margin-top:.5rem}
+      .slide.dense ol.steps li{margin-top:.34rem}
+    }
+
+    /* Màn rất thấp (≤700px): co nhẹ để không cắt chữ — vẫn to hơn hẳn bản cũ */
+    @media (max-height: 700px){
+      .slide h2{font-size:clamp(1.45rem,3.4vw,2.1rem)}
+      .slide p,.slide li{font-size:clamp(1rem,2vw,1.3rem)}
+      table.cmp{font-size:clamp(.9rem,1.7vw,1.12rem)}
+      table.cmp th,table.cmp td{padding:.4rem .6rem}
+      .prompt code,.slide pre code{font-size:clamp(.88rem,1.65vw,1.08rem)}
+      .afternote{font-size:clamp(.95rem,1.85vw,1.2rem);padding:.65rem .85rem}
+      .ask{font-size:clamp(.95rem,1.85vw,1.2rem)}
+      .stepper .st .stt{font-size:clamp(.86rem,1.6vw,1.02rem)}
+      .stepper .st .sts{font-size:clamp(.76rem,1.4vw,.9rem)}
+      .moc-text{font-size:clamp(1.15rem,2.5vw,1.65rem)}
+      .moc-sub{font-size:clamp(.92rem,1.8vw,1.12rem)}
+    }
+  
+    /* ===== Riêng buổi 07 ===== */
+    .cite{max-width:1100px;margin:.5rem auto;text-align:left;width:100%}
+    .cite-src{font-family:var(--slide-mono);font-size:clamp(.7rem,1.3vw,.9rem);color:var(--slide-accent);
+      margin:0 0 .2rem}
+    .cite-src .ln{color:var(--slide-muted)}
+    .cite pre{margin:0;background:#0b0f16;border:1px solid rgba(59,130,246,.28);border-radius:9px;
+      padding:.65rem .85rem;overflow-x:auto}
+    .cite pre code{font-size:clamp(.72rem,1.35vw,.95rem);line-height:1.5;white-space:pre}
+    .cite.bad pre{border-color:rgba(248,113,113,.45)} .cite.bad .cite-src{color:#f87171}
+    .cite mark{background:rgba(248,113,113,.22);color:#ffd9d9;padding:0 .15em;border-radius:3px}
+    .cite mark.uc{background:rgba(59,130,246,.28);color:#cfe3ff;padding:0 .15em;border-radius:3px}
+    .cite mark.br{background:rgba(245,166,35,.28);color:#ffe9c2;padding:0 .15em;border-radius:3px}
+    .cite mark.ok{background:rgba(52,211,153,.2);color:#c8f7e4;padding:0 .15em;border-radius:3px}
+
+    .risk{max-width:1060px;margin:.7rem auto 0;border:1px solid rgba(248,113,113,.45);
+      background:rgba(248,113,113,.08);border-radius:12px;padding:.85rem 1.15rem;text-align:left}
+    .risk-label{color:#f87171;text-transform:uppercase;letter-spacing:.16em;font-weight:800;
+      font-size:.78rem;margin:0 0 .4rem}
+    .risk p{margin:0;color:var(--slide-text)}
+    .risk p b{color:#f87171}
+
+    .figwide{width:100%;max-width:1480px;margin:.5rem auto}
+    .figwide.big{max-width:1760px}
+    .slide.figslide{padding-top:clamp(.7rem,2vh,1.3rem)}
+    .slide.figslide h2{margin-bottom:.35rem}
+    .figwide svg{width:100%;height:auto;display:block;background:#0b0f16;
+      border:1px solid rgba(139,156,179,.2);border-radius:12px}
+    .figwide svg text{font-family:var(--slide-font)}
+
+    .toc{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;max-width:960px;margin:1.2rem auto}
+    .toc .ti{background:var(--slide-surface);border:1px solid rgba(139,156,179,.2);border-radius:12px;
+      padding:.9rem 1.1rem;text-align:left}
+    .toc .ti b{display:block;color:var(--slide-accent);font-size:clamp(.95rem,1.8vw,1.2rem)}
+    .toc .ti span{display:block;margin-top:.2rem;color:var(--slide-muted);font-size:clamp(.85rem,1.6vw,1.05rem)}
+
+    .defbox{max-width:1000px;margin:.5rem auto;border-left:4px solid var(--slide-accent);
+      background:var(--slide-surface);border-radius:10px;padding:1rem 1.25rem;text-align:left}
+    .defbox .dt{color:var(--slide-accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+      font-size:.8rem;margin:0 0 .35rem}
+    .defbox p{margin:0;font-size:clamp(1.05rem,2.1vw,1.45rem);color:var(--slide-text)}
+    table.cmp tr.key td{background:rgba(167,139,250,.12)}
+    table.cmp tr.key td:first-child{color:#a78bfa;font-weight:700}
+  
+    /* ===== Phóng hình gần full màn hình ===== */
+    .slide.figslide{padding-left:clamp(.7rem,1.8vw,1.8rem);padding-right:clamp(.7rem,1.8vw,1.8rem);
+      padding-top:clamp(.5rem,1.4vh,1rem);padding-bottom:3.6rem}
+    .slide.figslide h2{font-size:clamp(1.05rem,2.3vw,1.72rem);margin-bottom:.3rem;line-height:1.22}
+    .slide.figslide .figwide svg{max-height:calc(100vh - 9rem)}
+    .slide.figslide .quote,.slide.figslide .cite{max-width:1480px}
+    /* Bản dịch tiếng Việt dưới trích dẫn gốc */
+    /* Trích dẫn — khối có nền, nguồn xuống dòng riêng */
+    .quote{max-width:1180px;width:100%;margin:.9rem auto 0;text-align:left;
+      background:var(--slide-surface);border-left:4px solid var(--slide-accent);
+      border-radius:0 12px 12px 0;padding:.9rem 1.3rem}
+    .quote p{margin:0;color:var(--slide-text);font-style:italic;line-height:1.46;
+      font-size:clamp(.95rem,1.8vw,1.24rem)}
+    .quote p strong{color:var(--slide-accent);font-style:normal}
+    .quote .src{display:block;margin-top:.45rem;color:var(--slide-muted);
+      font-style:normal;font-size:clamp(.76rem,1.35vw,.95rem)}
+    .quote .dich{margin:.55rem 0 0;padding-top:.55rem;border-top:1px dashed rgba(139,156,179,.3);
+      color:var(--slide-muted);font-style:normal}
+    .quote .dich b{color:var(--slide-text)}
+
+    /* Lộ trình 10 buổi (đồng bộ deck 05 · 06) */
+    .roadmap{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.1rem 0;max-width:1060px;width:100%}
+    .rm-node{flex:1 1 175px;min-width:150px;background:var(--slide-surface);
+      border:1px solid rgba(139,156,179,.18);border-radius:14px;padding:.85rem 1rem;text-align:left}
+    .rm-node .rm-n{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--slide-muted);text-transform:uppercase}
+    .rm-node .rm-t{font-size:clamp(.92rem,1.65vw,1.14rem);color:var(--slide-text);font-weight:600;margin-top:.3rem;line-height:1.3}
+    .rm-node.done{border-color:rgba(52,211,153,.35)}
+    .rm-node.done .rm-n{color:#34d399}
+    .rm-node.current{border-color:var(--slide-accent);background:rgba(59,130,246,.15);
+      transform:scale(1.05);animation:rmPulse 2s ease-in-out infinite}
+    @keyframes rmPulse{
+      0%,100%{box-shadow:0 0 0 1px var(--slide-accent),0 0 16px rgba(59,130,246,.22)}
+      50%{box-shadow:0 0 0 2px var(--slide-accent),0 0 34px rgba(59,130,246,.55)}}
+    .rm-node.current .rm-n{color:var(--slide-accent)}
+    .rm-here{display:inline-block;margin-top:.4rem;font-size:.66rem;font-weight:800;color:var(--slide-accent);
+      text-transform:uppercase;letter-spacing:.09em}
+    .rm-node.dim{opacity:.38;border-style:dashed}
+    .rm-node.dim .rm-t{color:var(--slide-muted);font-weight:500}
+    .rm-node.next{opacity:.85;border-color:rgba(245,166,35,.55);background:rgba(245,166,35,.07)}
+    .rm-node.next .rm-n{color:#f5a623}
+    .rm-node.next .rm-t{color:var(--slide-text);font-weight:600}
+
+    /* Làn đặc tả — ngôn ngữ thẻ đồng bộ deck 05 · 06 */
+    .specgrid{display:flex;flex-direction:column;gap:.7rem;width:100%;max-width:1800px;margin:0 auto}
+    .spechead{display:grid;grid-template-columns:16rem 1fr 13.5rem;gap:.9rem;padding:0 1.1rem}
+    .spechead span{font-size:clamp(.74rem,1.4vw,.98rem);font-weight:800;letter-spacing:.14em;
+      text-transform:uppercase;text-align:center}
+    .spechead .h-spec{color:var(--slide-muted);grid-column:2}
+    .spechead .h-code{color:#34d399;grid-column:3}
+    .speclane{display:grid;grid-template-columns:16rem 1fr 13.5rem;gap:.9rem;align-items:center;
+      background:var(--slide-surface);border:1px solid rgba(139,156,179,.18);
+      border-radius:16px;padding:clamp(.7rem,1.7vh,1.25rem) 1.1rem}
+    .speclane.mp{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.09)}
+    .lane-id b{display:block;color:var(--slide-text);font-weight:700;line-height:1.25;
+      font-size:clamp(1rem,1.85vw,1.4rem)}
+    .lane-id span{display:block;color:var(--slide-muted);font-size:clamp(.76rem,1.35vw,1rem);margin-top:.15rem}
+    .speclane.mp .lane-id b{color:#c4b5fd}
+    .lane-steps{display:flex;align-items:stretch;gap:.4rem}
+    .chip{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;
+      border:1px solid rgba(139,156,179,.34);border-radius:12px;
+      padding:clamp(.5rem,1.3vh,.9rem) .55rem;
+      background:rgba(255,255,255,.025);color:var(--slide-text);line-height:1.24;
+      font-size:clamp(.88rem,1.62vw,1.26rem)}
+    .chip em{font-style:normal;color:var(--slide-muted);font-size:.8em;margin-top:.1rem}
+    .speclane.mp .chip{border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.13)}
+    .arw{align-self:center;color:#5d6b7e;flex:0 0 auto;font-size:clamp(1.05rem,1.7vw,1.4rem);line-height:1}
+    .lane-code{display:flex;align-items:stretch;border-left:1px dashed rgba(139,156,179,.4);padding-left:.95rem}
+    .lane-code .chip{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.11);
+      color:#34d399;font-weight:700}
+
+
+    /* Slide trải rộng — nội dung chạy gần mép màn hình */
+    .slide.wideslide{padding-left:clamp(.7rem,1.8vw,1.8rem);padding-right:clamp(.7rem,1.8vw,1.8rem);
+      padding-top:clamp(.6rem,1.6vh,1.2rem);padding-bottom:3.6rem;justify-content:safe center}
+    .slide.wideslide .quote{max-width:1800px;margin-top:clamp(.8rem,2.2vh,1.5rem)}
+
+    /* Slide mở chương */
+    .chapter{text-align:center;max-width:1180px;margin:0 auto}
+    .chapter .cnum{display:block;font-size:clamp(3.4rem,11vw,8rem);font-weight:800;line-height:.95;
+      color:transparent;-webkit-text-stroke:2px var(--slide-accent);opacity:.45;letter-spacing:-.02em}
+    .chapter .chead{margin:clamp(.6rem,2vh,1.4rem) 0 0;line-height:1.2;
+      font-size:clamp(1.5rem,3.9vw,2.85rem);font-weight:600;color:var(--slide-text)}
+
+    /* Slide câu hỏi thực hành */
+    .qslide{max-width:1240px;margin:0 auto;width:100%;text-align:center}
+    .qslide .qtxt{font-size:clamp(1.3rem,3.2vw,2.3rem);line-height:1.28;font-weight:600;
+      color:var(--slide-text);max-width:26ch;margin:.2rem auto 0}
+    .qslide.wide .qtxt{max-width:46ch}
+    .qopt{display:grid;grid-template-columns:1fr auto 1fr;gap:1.1rem;align-items:stretch;
+      max-width:900px;margin:clamp(1.3rem,4vh,2.6rem) auto 0}
+    .qbox{border-radius:14px;padding:clamp(.9rem,2.4vh,1.4rem) 1.2rem;text-align:center}
+    .qbox b{display:block;font-size:clamp(1.15rem,2.6vw,1.75rem);letter-spacing:.04em}
+    .qbox span{display:block;margin-top:.3rem;color:var(--slide-muted);
+      font-size:clamp(.82rem,1.5vw,1.02rem)}
+    .qbox.uc{border:2px solid #3b82f6;background:rgba(59,130,246,.1)} .qbox.uc b{color:#7ab3ff}
+    .qbox.fr{border:2px solid #3b82f6;background:rgba(59,130,246,.1)} .qbox.fr b{color:#7ab3ff}
+    .qbox.br{border:2px solid #f5a623;background:rgba(245,166,35,.1)} .qbox.br b{color:#f5a623}
+    .qor{align-self:center;color:var(--slide-muted);font-weight:700;
+      font-size:clamp(.9rem,1.7vw,1.15rem)}
+    .qcue{margin:clamp(1rem,3vh,1.8rem) 0 0;color:var(--slide-muted);font-style:italic;
+      font-size:clamp(.9rem,1.7vw,1.15rem)}
+    .qcue b{color:var(--slide-accent);font-style:normal}
+
+    /* Danh sách thành phần trong thẻ bài tập */
+    .card ol.parts{margin:.4rem 0 0;padding-left:1.15rem}
+    .card ol.parts li{color:var(--slide-text);line-height:1.34;margin-top:.2rem;
+      font-size:clamp(.78rem,1.4vw,.98rem)}
+    .card ol.parts li b{color:var(--slide-text);font-weight:700}
+    .card .ref{display:block;margin-top:.4rem;font-size:clamp(.7rem,1.25vw,.86rem);
+      color:var(--slide-muted);font-style:italic}
+
+    /* Slide bài tập — bốn bước cân nhau */
+    .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:.8rem 0 0;
+      max-width:1480px;width:100%}
+    .four-col .card{display:flex;flex-direction:column;padding:.8rem .95rem}
+    .four-col .card ol.parts li{font-size:clamp(.72rem,1.28vw,.92rem);margin-top:.16rem}
+    .four-col .card .ref{margin-top:auto;padding-top:.45rem}
+    .card.proto{border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.08)}
+    .card.proto ol.parts li b{color:#c4b5fd;font-family:var(--slide-mono);font-size:.94em}
+    .submit{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0 0;
+      max-width:1480px;width:100%}
+    .submit > div{border-radius:12px;padding:.8rem 1rem;text-align:left;
+      border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
+    .submit .snum{color:#34d399;font-weight:800;font-size:clamp(.95rem,1.7vw,1.2rem)}
+    .submit p{margin:.25rem 0 0;color:var(--slide-text);
+      font-size:clamp(.8rem,1.45vw,1rem);line-height:1.42}
+  </style>
 </head>
 <body>
   <div id="deck" class="deck">
 
-    <section class="slide title-slide active">
-      <h1>Buổi 07 — Chốt yêu cầu cùng Minipower</h1>
-      <p class="subtitle">Chữa bài 32 tài liệu · dựng prototype · tự ký ba cổng</p>
-      <p class="subtitle" style="margin-top:1.5rem;">⏱ 120 phút · 🎯 Phase yêu cầu đóng — ba chữ ký có tên người</p>
-      <p class="subtitle" style="margin-top:2rem;opacity:.6;">✍️ Nội dung chi tiết đang được biên soạn — sẽ cập nhật sau.</p>
+    <section class="slide title-slide">
+      <div class="cover-bg" aria-hidden="true">
+        <svg viewBox="0 0 900 420" fill="none">
+          <rect x="60" y="150" width="150" height="110" rx="14" stroke="#3b82f6" stroke-width="3"/>
+          <rect x="265" y="150" width="150" height="110" rx="14" stroke="#3b82f6" stroke-width="3"/>
+          <rect x="470" y="150" width="150" height="110" rx="14" stroke="#3b82f6" stroke-width="3"/>
+          <rect x="675" y="150" width="150" height="110" rx="14" stroke="#34d399" stroke-width="3"/>
+          <path d="M210 205 H265 M415 205 H470 M620 205 H675" stroke="#3b82f6" stroke-width="3"/>
+        </svg>
+      </div>
+      <p class="kicker">Buổi 07 · MiniPower Academy</p>
+      <h1>Chốt yêu cầu cùng Minipower<br><span class="grad">BR · UC · FR</span></h1>
+      <p class="cover-tag">VIBE CODING</p>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense">
+      <p class="kicker">Lộ trình khoá học · 10 buổi</p>
+      <h2>Chúng ta đang ở đâu?</h2>
+      <div class="roadmap">
+        <div class="rm-node done"><div class="rm-n">&#10003; Buổi 01</div><div class="rm-t">12 nỗi đau &amp; Minipower</div></div>
+        <div class="rm-node done"><div class="rm-n">&#10003; Buổi 02</div><div class="rm-t">Minipower là ai?</div></div>
+        <div class="rm-node done"><div class="rm-n">&#10003; Buổi 03</div><div class="rm-t">AI Foundation</div></div>
+        <div class="rm-node done"><div class="rm-n">&#10003; Buổi 04</div><div class="rm-t">Khám phá cùng Minipower</div></div>
+        <div class="rm-node done"><div class="rm-n">&#10003; Buổi 05</div><div class="rm-t">Chuẩn bị môi trường</div></div>
+        <div class="rm-node done"><div class="rm-n">&#10003; Buổi 06</div><div class="rm-t">Từ tài liệu đến prototype</div></div>
+        <div class="rm-node current"><div class="rm-n">Buổi 07</div><div class="rm-t">Chốt yêu cầu</div><span class="rm-here">&#9654; Bạn đang ở đây</span></div>
+        <div class="rm-node next"><div class="rm-n">Buổi 08</div><div class="rm-t">Thiết kế giải pháp</div></div>
+        <div class="rm-node dim"><div class="rm-n">Buổi 09</div><div class="rm-t">Xây dựng kế hoạch</div></div>
+        <div class="rm-node dim"><div class="rm-n">Buổi 10</div><div class="rm-t">Vibe code &amp; Demo</div></div>
+      </div>
+    
+    </section>
+
+    <section class="slide ">
+      <div class="chapter">
+        <span class="cnum">01</span>
+        <p class="chead">Tôi làm prototype cứ <span class="accent-text">thoải mái sáng tạo</span>,<br>
+          tại sao phải làm <span class="warn">nhiều tài liệu</span> vậy?</p>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense wideslide">
+      <div class="specgrid">
+        <div class="spechead"><span class="h-spec">Tài liệu / đặc tả trước</span><span class="h-code">Code sau</span></div>
+        <div class="speclane">
+          <div class="lane-id"><b>GitHub Spec Kit</b><span>MIT · 9/2025</span></div>
+          <div class="lane-steps"><span class="chip">constitution<em>hiến pháp dự án</em></span><span class="arw">&#8594;</span><span class="chip">specify<em>đặc tả</em></span><span class="arw">&#8594;</span><span class="chip">plan<em>kế hoạch</em></span><span class="arw">&#8594;</span><span class="chip">tasks<em>chia việc</em></span></div>
+          <div class="lane-code"><span class="chip">implement</span></div>
+        </div>
+        <div class="speclane">
+          <div class="lane-id"><b>AWS Kiro</b><span>IDE · 7/2025</span></div>
+          <div class="lane-steps"><span class="chip">requirements.md<em>EARS</em></span><span class="arw">&#8594;</span><span class="chip">design.md<em>thiết kế</em></span><span class="arw">&#8594;</span><span class="chip">tasks.md<em>chia việc</em></span></div>
+          <div class="lane-code"><span class="chip">code</span></div>
+        </div>
+        <div class="speclane">
+          <div class="lane-id"><b>BMAD-METHOD</b><span>cộng đồng</span></div>
+          <div class="lane-steps"><span class="chip">Analysis<em>PRD: FR · NFR</em></span><span class="arw">&#8594;</span><span class="chip">Planning<em>story + tiêu chí</em></span><span class="arw">&#8594;</span><span class="chip">Solutioning<em>architecture</em></span></div>
+          <div class="lane-code"><span class="chip">Implementation</span></div>
+        </div>
+        <div class="speclane mp">
+          <div class="lane-id"><b>Minipower</b><span>khoá này</span></div>
+          <div class="lane-steps"><span class="chip">DOC-03 BRD<em>yêu cầu nghiệp vụ</em></span><span class="arw">&#8594;</span><span class="chip">BR · UC · FR<em>chốt yêu cầu</em></span><span class="arw">&#8594;</span><span class="chip">ADR · kế hoạch<em>chốt cách làm</em></span></div>
+          <div class="lane-code"><span class="chip">vibe code</span></div>
+        </div>
+      </div>
+      <div class="quote">
+        <p>"Ask Claude to make a plan before coding. <strong>Explicitly tell it not to code until
+          you've confirmed its plan looks good.</strong>"</p>
+        <p class="dich">&ldquo;Bảo Claude <b>lập kế hoạch trước khi viết code</b>. Nói thẳng với nó là
+          <b>không được viết code cho tới khi bạn xác nhận kế hoạch đã ổn.</b>&rdquo;<span class="src">— Anthropic · Claude Code Best Practices</span></p>
+      </div>
+   
+    </section>
+
+    <section class="slide">
+      <div class="chapter">
+        <span class="cnum">02</span>
+        <p class="chead">Vậy &ldquo;đặc tả trước&rdquo; — với Minipower<br>là <span class="accent-text">những tài liệu nào</span>?</p>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Ba tài liệu mở đầu một dự án</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 440" fill="none">
+          <rect x="40" y="48" width="430" height="150" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+          <text x="62" y="78" fill="#7ab3ff" font-size="17" font-weight="700">DOC-01 — Tầm nhìn</text>
+          <text x="62" y="106" fill="#e8edf4" font-size="15">"Vì sao làm dự án này?"</text>
+          <text x="62" y="134" fill="#8b9cb3" font-size="12.5">OBJ-01…05 mục tiêu · C-01…04 ràng buộc</text>
+          <text x="62" y="156" fill="#8b9cb3" font-size="12.5">A-01…04 giả định</text>
+          <text x="448" y="182" fill="#5d6b7e" font-size="12" text-anchor="end">159 dòng · 11 mục</text>
+
+          <rect x="40" y="228" width="430" height="150" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+          <text x="62" y="258" fill="#7ab3ff" font-size="17" font-weight="700">DOC-02 — Stakeholder</text>
+          <text x="62" y="286" fill="#e8edf4" font-size="15">"Ai liên quan? Ai quyết?"</text>
+          <text x="62" y="314" fill="#8b9cb3" font-size="12.5">STK-01…12 · ma trận ảnh hưởng · RACI</text>
+          <text x="62" y="336" fill="#8b9cb3" font-size="12.5">Q-01…05 câu hỏi mở</text>
+          <text x="448" y="362" fill="#5d6b7e" font-size="12" text-anchor="end">149 dòng · 9 mục</text>
+
+          <path d="M474 123 C 540 123, 560 160, 616 170" stroke="#8b9cb3" stroke-width="2.2"/>
+          <path d="M628 172 l-16 -7 v15 z" fill="#8b9cb3"/>
+          <text x="545" y="112" fill="#8b9cb3" font-size="12" text-anchor="middle">mục tiêu · ràng buộc</text>
+          <path d="M474 303 C 540 303, 560 266, 616 256" stroke="#8b9cb3" stroke-width="2.2"/>
+          <path d="M628 254 l-16 7 v-15 z" fill="#8b9cb3"/>
+          <text x="545" y="330" fill="#8b9cb3" font-size="12" text-anchor="middle">tác nhân · người duyệt</text>
+
+          <rect x="632" y="62" width="568" height="300" rx="12" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,.1)"/>
+          <text x="656" y="96" fill="#c4b5fd" font-size="19" font-weight="700">DOC-03 — BRD</text>
+          <text x="656" y="126" fill="#e8edf4" font-size="16">"Khách cần gì?"</text>
+          <text x="656" y="160" fill="#8b9cb3" font-size="13">Gom lại tất cả, rồi thêm phần của riêng nó:</text>
+          <text x="672" y="188" fill="#c4b5fd" font-size="13">§2 OBJ   ·   §3 STK   ·   §4 phạm vi 9 module</text>
+          <text x="672" y="214" fill="#c4b5fd" font-size="13">§5 {MOD}-FR + BR-{MOD}   ·   §6 NFR-01…08</text>
+          <text x="672" y="240" fill="#c4b5fd" font-size="13">§8 Module index → cây docs/03-modules/</text>
+          <path d="M656 264 H1176" stroke="rgba(167,139,250,.35)" stroke-width="1"/>
+          <text x="656" y="288" fill="#f5a623" font-size="13" font-weight="700" letter-spacing=".8">ĐỌC BRD THÌ HỎI GÌ?</text>
+          <text x="656" y="312" fill="#e8edf4" font-size="13.5">Phạm vi tới đâu — cái gì dự án <tspan font-weight="700">không làm</tspan>?</text>
+          <text x="656" y="334" fill="#e8edf4" font-size="13.5">Chức năng nào <tspan font-weight="700">bắt buộc</tspan>, cái nào để phase sau?</text>
+          <text x="656" y="356" fill="#e8edf4" font-size="13.5">Chỗ nào khách <tspan font-weight="700">chưa chốt</tspan> — ai là người chốt?</text>
+
+          <path d="M916 366 V 396" stroke="#a78bfa" stroke-width="2.5"/>
+          <path d="M916 408 l-9 -16 h18 z" fill="#a78bfa"/>
+          <text x="900" y="424" fill="#c4b5fd" font-size="14" text-anchor="end">chỉ BRD đi tiếp xuống</text>
+          <text x="934" y="424" fill="#e8edf4" font-size="14" font-weight="700">9 module</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>BRD gồm những gì?</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 510" fill="none">
+          <text x="40" y="30" fill="#c4b5fd" font-size="15" font-weight="700">DOC-03 BRD — dự án hoá đơn điện tử · <tspan font-size="18">397</tspan> dòng · <tspan font-size="18">12</tspan> mục</text>
+          <text x="1182" y="30" fill="#8b9cb3" font-size="12" text-anchor="end">xanh = đi tiếp xuống cấp module · xám = bối cảnh</text>
+            <rect x="40" y="56" width="1160" height="32" rx="7" stroke="#5d6b7e" stroke-width="1.1" fill="none"/>
+            <text x="58" y="77" fill="#5d6b7e" font-size="13" font-weight="700">§1</text>
+            <text x="100" y="77" fill="#5d6b7e" font-size="13">Tóm tắt điều hành</text>
+            <text x="470" y="77" fill="#4a5666" font-size="12">16 dòng</text>
+            <text x="1182" y="77" fill="#5d6b7e" font-size="12" text-anchor="end">bối cảnh</text>
+            <rect x="40" y="92" width="1160" height="32" rx="7" stroke="#3b82f6" stroke-width="1.8" fill="rgba(59,130,246,.05)"/>
+            <text x="58" y="113" fill="#7ab3ff" font-size="13" font-weight="700">§2</text>
+            <text x="100" y="113" fill="#e8edf4" font-size="13">Mục tiêu kinh doanh</text>
+            <text x="470" y="113" fill="#8b9cb3" font-size="12">OBJ-01…05</text>
+            <text x="1182" y="113" fill="#7ab3ff" font-size="12" text-anchor="end">vì sao làm dự án</text>
+            <rect x="40" y="128" width="1160" height="32" rx="7" stroke="#3b82f6" stroke-width="1.8" fill="rgba(59,130,246,.05)"/>
+            <text x="58" y="149" fill="#7ab3ff" font-size="13" font-weight="700">§3</text>
+            <text x="100" y="149" fill="#e8edf4" font-size="13">Stakeholder</text>
+            <text x="470" y="149" fill="#8b9cb3" font-size="12">STK-01…12</text>
+            <text x="1182" y="149" fill="#7ab3ff" font-size="12" text-anchor="end">→ tác nhân của UC</text>
+            <rect x="40" y="164" width="1160" height="32" rx="7" stroke="#3b82f6" stroke-width="1.8" fill="rgba(59,130,246,.05)"/>
+            <text x="58" y="185" fill="#7ab3ff" font-size="13" font-weight="700">§4</text>
+            <text x="100" y="185" fill="#e8edf4" font-size="13">Phạm vi sản phẩm</text>
+            <text x="470" y="185" fill="#8b9cb3" font-size="12">9 module · in/out scope</text>
+            <text x="1182" y="185" fill="#7ab3ff" font-size="12" text-anchor="end">→ làm gì, không làm gì</text>
+            <rect x="40" y="200" width="1160" height="32" rx="7" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,.12)"/>
+            <text x="58" y="221" fill="#c4b5fd" font-size="13" font-weight="700">§5</text>
+            <text x="100" y="221" fill="#e8edf4" font-size="13">Yêu cầu chức năng theo module</text>
+            <text x="470" y="221" fill="#8b9cb3" font-size="12">185 dòng · {MOD}-FR · BR-{MOD}</text>
+            <text x="1182" y="221" fill="#c4b5fd" font-size="12" text-anchor="end">→ DOC-04 · 05 · 06</text>
+            <rect x="40" y="236" width="1160" height="32" rx="7" stroke="#3b82f6" stroke-width="1.8" fill="rgba(59,130,246,.05)"/>
+            <text x="58" y="257" fill="#7ab3ff" font-size="13" font-weight="700">§6</text>
+            <text x="100" y="257" fill="#e8edf4" font-size="13">Yêu cầu phi chức năng</text>
+            <text x="470" y="257" fill="#8b9cb3" font-size="12">NFR-01…08</text>
+            <text x="1182" y="257" fill="#7ab3ff" font-size="12" text-anchor="end">→ ràng buộc chất lượng</text>
+            <rect x="40" y="272" width="1160" height="32" rx="7" stroke="#5d6b7e" stroke-width="1.1" fill="none"/>
+            <text x="58" y="293" fill="#5d6b7e" font-size="13" font-weight="700">§7</text>
+            <text x="100" y="293" fill="#5d6b7e" font-size="13">Luồng nghiệp vụ chính</text>
+            <text x="470" y="293" fill="#4a5666" font-size="12">sơ đồ mermaid</text>
+            <text x="1182" y="293" fill="#5d6b7e" font-size="12" text-anchor="end">bối cảnh</text>
+            <rect x="40" y="308" width="1160" height="32" rx="7" stroke="#3b82f6" stroke-width="1.8" fill="rgba(59,130,246,.05)"/>
+            <text x="58" y="329" fill="#7ab3ff" font-size="13" font-weight="700">§8</text>
+            <text x="100" y="329" fill="#e8edf4" font-size="13">Module index (traceability)</text>
+            <text x="470" y="329" fill="#8b9cb3" font-size="12">9 dòng MOD → folder</text>
+            <text x="1182" y="329" fill="#7ab3ff" font-size="12" text-anchor="end">→ cây docs/03-modules/</text>
+            <rect x="40" y="344" width="1160" height="32" rx="7" stroke="#5d6b7e" stroke-width="1.1" fill="none"/>
+            <text x="58" y="365" fill="#5d6b7e" font-size="13" font-weight="700">§9</text>
+            <text x="100" y="365" fill="#5d6b7e" font-size="13">Giả định</text>
+            <text x="470" y="365" fill="#4a5666" font-size="12">11 dòng</text>
+            <text x="1182" y="365" fill="#5d6b7e" font-size="12" text-anchor="end">bối cảnh</text>
+            <rect x="40" y="380" width="1160" height="32" rx="7" stroke="#5d6b7e" stroke-width="1.1" fill="none"/>
+            <text x="58" y="401" fill="#5d6b7e" font-size="13" font-weight="700">§10</text>
+            <text x="100" y="401" fill="#5d6b7e" font-size="13">Câu hỏi mở</text>
+            <text x="470" y="401" fill="#4a5666" font-size="12">Q-01…05</text>
+            <text x="1182" y="401" fill="#5d6b7e" font-size="12" text-anchor="end">→ nợ chưa rõ</text>
+            <rect x="40" y="416" width="1160" height="32" rx="7" stroke="#5d6b7e" stroke-width="1.1" fill="none"/>
+            <text x="58" y="437" fill="#5d6b7e" font-size="13" font-weight="700">§11</text>
+            <text x="100" y="437" fill="#5d6b7e" font-size="13">Nguồn discovery</text>
+            <text x="470" y="437" fill="#4a5666" font-size="12">10 dòng</text>
+            <text x="1182" y="437" fill="#5d6b7e" font-size="12" text-anchor="end">bối cảnh</text>
+            <rect x="40" y="452" width="1160" height="32" rx="7" stroke="#5d6b7e" stroke-width="1.1" fill="none"/>
+            <text x="58" y="473" fill="#5d6b7e" font-size="13" font-weight="700">§12</text>
+            <text x="100" y="473" fill="#5d6b7e" font-size="13">Phụ lục — cây menu khảo sát</text>
+            <text x="470" y="473" fill="#4a5666" font-size="12">35 dòng</text>
+            <text x="1182" y="473" fill="#5d6b7e" font-size="12" text-anchor="end">bối cảnh</text>
+          <path d="M40 496 H1200" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Từ tài liệu yêu cầu đến <span class="accent-text">màn hình</span>, phải đi qua ba thứ</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 505" fill="none">
+          <defs><filter id="glow" x="-30%" y="-80%" width="160%" height="300%">
+            <feDropShadow dx="0" dy="0" stdDeviation="11" flood-color="#a78bfa" flood-opacity=".75"/>
+          </filter></defs>
+          <rect x="360" y="20" width="520" height="86" rx="12" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,.11)"/>
+          <text x="620" y="52" fill="#c4b5fd" font-size="19" font-weight="700" text-anchor="middle">DOC-03 — Tài liệu yêu cầu nghiệp vụ</text>
+          <text x="620" y="74" fill="#8b9cb3" font-size="12.5" text-anchor="middle">Business Requirements Document — khách hàng cần gì</text>
+          <text x="620" y="95" fill="#8b9cb3" font-size="12.5" text-anchor="middle">§5 Yêu cầu chức năng theo từng module</text>
+          <path d="M620 108 V 142" stroke="#a78bfa" stroke-width="2.5"/>
+          <path d="M225 142 H1015" stroke="#a78bfa" stroke-width="2.5"/>
+          <path d="M225 142 V 168 M620 142 V 168 M1015 142 V 168" stroke="#a78bfa" stroke-width="2.5"/>
+          <g fill="#a78bfa"><path d="M225 180 l-9 -16 h18 z"/><path d="M620 180 l-9 -16 h18 z"/><path d="M1015 180 l-9 -16 h18 z"/></g>
+          <rect x="60" y="188" width="330" height="178" rx="12" stroke="#f5a623" stroke-width="3" fill="rgba(245,166,35,.1)"/>
+          <text x="225" y="219" font-size="16.5" font-weight="700" text-anchor="middle"><tspan fill="#f5a623">BR</tspan><tspan fill="#e8edf4"> — QUY TẮC NGHIỆP VỤ</tspan></text>
+          <text x="225" y="241" fill="#8b9cb3" font-size="13" text-anchor="middle">Nghiệp vụ cấm gì, buộc gì</text>
+          <path d="M80 257 H370" stroke="rgba(139,156,179,.3)" stroke-width="1"/>
+          <text x="225" y="281" fill="#e8edf4" font-size="13.5" text-anchor="middle">Hoá đơn đã ký thì</text>
+          <text x="225" y="302" fill="#e8edf4" font-size="13.5" text-anchor="middle">không được sửa nội dung</text>
+          <path d="M80 320 H370" stroke="rgba(248,113,113,.4)" stroke-width="1"/>
+          <text x="225" y="338" fill="#f87171" font-size="12" font-weight="700" text-anchor="middle">thiếu nó thì &#8594;</text>
+          <text x="225" y="356" fill="#ffd9d9" font-size="12" text-anchor="middle">Màn hình cho sửa cả hoá đơn đã phát hành</text>
+          <rect x="455" y="188" width="330" height="178" rx="12" stroke="#3b82f6" stroke-width="3" fill="rgba(59,130,246,.1)"/>
+          <text x="620" y="219" font-size="16.5" font-weight="700" text-anchor="middle"><tspan fill="#7ab3ff">UC</tspan><tspan fill="#e8edf4"> — KỊCH BẢN SỬ DỤNG</tspan></text>
+          <text x="620" y="241" fill="#8b9cb3" font-size="13" text-anchor="middle">Ai làm gì, qua mấy bước</text>
+          <path d="M475 257 H765" stroke="rgba(139,156,179,.3)" stroke-width="1"/>
+          <text x="620" y="281" fill="#e8edf4" font-size="13.5" text-anchor="middle">Kế toán lập hoá đơn mới:</text>
+          <text x="620" y="302" fill="#e8edf4" font-size="13.5" text-anchor="middle">chọn khách → thêm hàng → ký</text>
+          <path d="M475 320 H765" stroke="rgba(248,113,113,.4)" stroke-width="1"/>
+          <text x="620" y="338" fill="#f87171" font-size="12" font-weight="700" text-anchor="middle">thiếu nó thì &#8594;</text>
+          <text x="620" y="356" fill="#ffd9d9" font-size="12" text-anchor="middle">Đủ màn hình nhưng không đi được đến cuối</text>
+          <rect x="850" y="188" width="330" height="178" rx="12" stroke="#3b82f6" stroke-width="3" fill="rgba(59,130,246,.1)"/>
+          <text x="1015" y="219" font-size="16.5" font-weight="700" text-anchor="middle"><tspan fill="#7ab3ff">FR</tspan><tspan fill="#e8edf4"> — CHỨC NĂNG HỆ THỐNG</tspan></text>
+          <text x="1015" y="241" fill="#8b9cb3" font-size="13" text-anchor="middle">Máy phải làm được gì</text>
+          <path d="M870 257 H1160" stroke="rgba(139,156,179,.3)" stroke-width="1"/>
+          <text x="1015" y="281" fill="#e8edf4" font-size="13.5" text-anchor="middle">Thêm dòng hàng hoá:</text>
+          <text x="1015" y="302" fill="#e8edf4" font-size="13.5" text-anchor="middle">tên · số lượng · đơn giá · %VAT</text>
+          <path d="M870 320 H1160" stroke="rgba(248,113,113,.4)" stroke-width="1"/>
+          <text x="1015" y="338" fill="#f87171" font-size="12" font-weight="700" text-anchor="middle">thiếu nó thì &#8594;</text>
+          <text x="1015" y="356" fill="#ffd9d9" font-size="12" text-anchor="middle">Máy tự bịa thêm màn hình không ai cần</text>
+          <path d="M225 368 V 396 M620 368 V 396 M1015 368 V 396" stroke="#a78bfa" stroke-width="2.5"/>
+          <path d="M225 396 H1015" stroke="#a78bfa" stroke-width="2.5"/>
+          <path d="M620 396 V 424" stroke="#a78bfa" stroke-width="3.5"/>
+          <path d="M620 438 l-11 -18 h22 z" fill="#a78bfa"/>
+          <rect x="330" y="438" width="580" height="62" rx="14" fill="rgba(167,139,250,.30)" filter="url(#glow)"/>
+          <rect x="330" y="438" width="580" height="62" rx="14" stroke="#c4b5fd" stroke-width="4" fill="rgba(167,139,250,.22)"/>
+          <text x="620" y="478" fill="#ffffff" font-size="26" font-weight="800" letter-spacing="2.5" text-anchor="middle">PROTOTYPE</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2><span class="accent-text">Bộ câu hỏi</span> mang đi khai thác — mỗi thứ ba câu</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 450" fill="none">
+          <rect x="50" y="44" width="410" height="170" rx="12" stroke="#f5a623" stroke-width="3" fill="rgba(245,166,35,.1)"/>
+          <text x="74" y="76" font-size="16" font-weight="700"><tspan fill="#f5a623">BR</tspan><tspan fill="#e8edf4"> — QUY TẮC NGHIỆP VỤ</tspan></text>
+          <path d="M70 90 H440" stroke="rgba(139,156,179,.3)" stroke-width="1"/>
+          <text x="74" y="118" fill="#e8edf4" font-size="12.5">&#8226; Trường hợp nào tuyệt đối không được làm?</text>
+          <text x="74" y="140" fill="#e8edf4" font-size="12.5">&#8226; Nghị định, thông tư bắt buộc điều gì?</text>
+          <text x="74" y="162" fill="#e8edf4" font-size="12.5">&#8226; Làm sai thì hệ thống phải xử lý ra sao?</text>
+          <text x="74" y="196" fill="#34d399" font-size="11.5">Trả lời được ngay cả khi chưa có phần mềm</text>
+          <rect x="50" y="240" width="410" height="170" rx="12" stroke="#3b82f6" stroke-width="3" fill="rgba(59,130,246,.1)"/>
+          <text x="74" y="272" font-size="16" font-weight="700"><tspan fill="#7ab3ff">UC</tspan><tspan fill="#e8edf4"> — KỊCH BẢN SỬ DỤNG</tspan></text>
+          <path d="M70 286 H440" stroke="rgba(139,156,179,.3)" stroke-width="1"/>
+          <text x="74" y="314" fill="#e8edf4" font-size="12.5">&#8226; Ai là người làm việc này?</text>
+          <text x="74" y="336" fill="#e8edf4" font-size="12.5">&#8226; Làm qua mấy bước, bước nào trước sau?</text>
+          <text x="74" y="358" fill="#e8edf4" font-size="12.5">&#8226; Đang giữa chừng mà bỏ dở thì sao?</text>
+          <text x="74" y="392" fill="#34d399" font-size="11.5">Chỉ cần danh sách tác nhân từ DOC-02</text>
+          <rect x="700" y="132" width="470" height="170" rx="12" stroke="#3b82f6" stroke-width="3" fill="rgba(59,130,246,.1)"/>
+          <text x="724" y="164" font-size="16" font-weight="700"><tspan fill="#7ab3ff">FR</tspan><tspan fill="#e8edf4"> — CHỨC NĂNG HỆ THỐNG</tspan></text>
+          <path d="M720 178 H1150" stroke="rgba(139,156,179,.3)" stroke-width="1"/>
+          <text x="724" y="206" fill="#e8edf4" font-size="12.5">&#8226; Ở bước này máy phải làm giúp việc gì?</text>
+          <text x="724" y="228" fill="#e8edf4" font-size="12.5">&#8226; Cần ô nhập nào, nút nào, bảng mấy cột?</text>
+          <text x="724" y="250" fill="#e8edf4" font-size="12.5">&#8226; Quy tắc nào chi phối chức năng này?</text>
+          <text x="724" y="284" fill="#f87171" font-size="12">Mỗi chức năng <tspan font-weight="700">phải đáp ứng được</tspan> quy tắc và kịch bản sinh ra nó</text>
+          <path d="M466 129 C 560 129, 600 176, 686 194" stroke="#f5a623" stroke-width="2.5"/>
+          <path d="M698 196 l-16 -8 v16 z" fill="#f5a623"/>
+          <text x="575" y="142" fill="#f5a623" font-size="13" font-weight="700" text-anchor="middle">ràng buộc</text>
+          <path d="M466 325 C 560 325, 600 272, 686 251" stroke="#3b82f6" stroke-width="2.5"/>
+          <path d="M698 248 l-16 9 v-16 z" fill="#3b82f6"/>
+          <text x="575" y="312" fill="#7ab3ff" font-size="13" font-weight="700" text-anchor="middle">rút ra</text>
+          <path d="M1150 302 V 432 H 26 V 129 H 40" stroke="#f5a623" stroke-width="2" stroke-dasharray="7 6"/>
+          <path d="M44 129 l-16 -8 v16 z" fill="#f5a623"/>
+          <text x="588" y="424" fill="#f5a623" font-size="13" font-weight="700" text-anchor="middle">thực thi</text>
+          <text x="935" y="340" fill="#8b9cb3" font-size="13" text-anchor="middle">Trái &#8594; phải là thứ tự <tspan fill="#e8edf4" font-weight="700">BẮT ĐẦU</tspan></text>
+          <text x="935" y="364" fill="#8b9cb3" font-size="13" text-anchor="middle">không phải thứ tự <tspan fill="#e8edf4" font-weight="700">HOÀN THÀNH</tspan></text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide">
+      <div class="chapter">
+        <span class="cnum">03</span>
+        <p class="chead"><span class="accent-text">Dự án thật</span> khai thác<br>
+          BR · UC · FR thế nào?</p>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2><span class="accent-text">BRD</span> chia sản phẩm thành chín module — và chức năng của từng cái</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 460" fill="none">
+            <rect x="40" y="32" width="380" height="120" rx="11" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="62" y="72" fill="#7ab3ff" font-size="26" font-weight="700">AUTH</text>
+            <text x="398" y="70" fill="#7ab3ff" font-size="14" text-anchor="end">6 chức năng</text>
+            <text x="62" y="102" fill="#e8edf4" font-size="15">Xác thực &amp; truy cập</text>
+            <text x="62" y="128" fill="#8b9cb3" font-size="12.5">Đăng nhập, đăng ký, quên MK</text>
+            <rect x="440" y="32" width="380" height="120" rx="11" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="462" y="72" fill="#7ab3ff" font-size="26" font-weight="700">REG</text>
+            <text x="798" y="70" fill="#7ab3ff" font-size="14" text-anchor="end">3 chức năng</text>
+            <text x="462" y="102" fill="#e8edf4" font-size="15">Đăng ký phát hành</text>
+            <text x="462" y="128" fill="#8b9cb3" font-size="12.5">Mẫu HĐ, tờ khai NĐ123 / NĐ70</text>
+            <rect x="840" y="32" width="380" height="120" rx="11" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,.12)"/>
+            <text x="862" y="72" fill="#c4b5fd" font-size="26" font-weight="700">INV</text>
+            <text x="1198" y="70" fill="#c4b5fd" font-size="14" text-anchor="end">20 chức năng</text>
+            <text x="862" y="102" fill="#e8edf4" font-size="15">Hóa đơn đầu ra</text>
+            <text x="862" y="128" fill="#8b9cb3" font-size="12.5">Lập, ký, gửi CQT, email, chiết khấu</text>
+            <rect x="40" y="164" width="380" height="120" rx="11" stroke="#5d6b7e" stroke-width="1.2" fill="none"/>
+            <text x="62" y="204" fill="#5d6b7e" font-size="26" font-weight="700">ERR</text>
+            <text x="398" y="202" fill="#5d6b7e" font-size="14" text-anchor="end">11 chức năng</text>
+            <text x="62" y="234" fill="#5d6b7e" font-size="15">Xử lý sai sót</text>
+            <text x="62" y="260" fill="#4a5666" font-size="12.5">04/SS, thay thế, điều chỉnh, hủy</text>
+            <text x="398" y="274" fill="#5d6b7e" font-size="11" text-anchor="end">ngoài MVP v1.0</text>
+            <rect x="440" y="164" width="380" height="120" rx="11" stroke="#5d6b7e" stroke-width="1.2" fill="none"/>
+            <text x="462" y="204" fill="#5d6b7e" font-size="26" font-weight="700">TXN</text>
+            <text x="798" y="202" fill="#5d6b7e" font-size="14" text-anchor="end">5 chức năng</text>
+            <text x="462" y="234" fill="#5d6b7e" font-size="15">Lịch sử truyền nhận</text>
+            <text x="462" y="260" fill="#4a5666" font-size="12.5">Tờ khai, HĐ, 04/SS, bảng tổng hợp, QR</text>
+            <text x="798" y="274" fill="#5d6b7e" font-size="11" text-anchor="end">ngoài MVP v1.0</text>
+            <rect x="840" y="164" width="380" height="120" rx="11" stroke="#5d6b7e" stroke-width="1.2" fill="none"/>
+            <text x="862" y="204" fill="#5d6b7e" font-size="26" font-weight="700">RPT</text>
+            <text x="1198" y="202" fill="#5d6b7e" font-size="14" text-anchor="end">9 chức năng</text>
+            <text x="862" y="234" fill="#5d6b7e" font-size="15">Báo cáo</text>
+            <text x="862" y="260" fill="#4a5666" font-size="12.5">THSD HĐ, chi tiết, PMKT, PL101</text>
+            <text x="1198" y="274" fill="#5d6b7e" font-size="11" text-anchor="end">ngoài MVP v1.0</text>
+            <rect x="40" y="296" width="380" height="120" rx="11" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="62" y="336" fill="#7ab3ff" font-size="26" font-weight="700">CAT</text>
+            <text x="398" y="334" fill="#7ab3ff" font-size="14" text-anchor="end">9 chức năng</text>
+            <text x="62" y="366" fill="#e8edf4" font-size="15">Danh mục</text>
+            <text x="62" y="392" fill="#8b9cb3" font-size="12.5">KH, HH/DV, UOM, tiền tệ, email</text>
+            <rect x="440" y="296" width="380" height="120" rx="11" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="462" y="336" fill="#7ab3ff" font-size="26" font-weight="700">SYS</text>
+            <text x="798" y="334" fill="#7ab3ff" font-size="14" text-anchor="end">9 chức năng</text>
+            <text x="462" y="366" fill="#e8edf4" font-size="15">Hệ thống</text>
+            <text x="462" y="392" fill="#8b9cb3" font-size="12.5">DN, user, quyền, chứng thư số</text>
+            <rect x="840" y="296" width="380" height="120" rx="11" stroke="#5d6b7e" stroke-width="1.2" fill="none"/>
+            <text x="862" y="336" fill="#5d6b7e" font-size="26" font-weight="700">SUP</text>
+            <text x="1198" y="334" fill="#5d6b7e" font-size="14" text-anchor="end">4 chức năng</text>
+            <text x="862" y="366" fill="#5d6b7e" font-size="15">Hỗ trợ</text>
+            <text x="862" y="392" fill="#4a5666" font-size="12.5">Chat, hướng dẫn, tải xuống, thông báo</text>
+            <text x="1198" y="406" fill="#5d6b7e" font-size="11" text-anchor="end">ngoài MVP v1.0</text>
+          <path d="M40 434 H1200" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="40" y="454" fill="#e8edf4" font-size="14"><tspan font-weight="700">9 module · 76 chức năng</tspan> <tspan fill="#8b9cb3">trong BRD §5</tspan></text>
+          <text x="1200" y="454" fill="#f5a623" font-size="14" text-anchor="end">MVP v1.0 chỉ nhận <tspan font-weight="700">31</tspan> — năm module sáng</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Quy trình <span class="accent-text">đăng ký và phát hành hoá đơn</span></h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 530" fill="none">
+          <text x="20" y="34" fill="#8b9cb3" font-size="13.5" font-weight="700" letter-spacing="1">BRD §7.1 — PHÁT HÀNH HOÁ ĐƠN MỚI</text>
+          <rect x="20" y="70" width="1200" height="80" rx="10" fill="rgba(139,156,179,.05)"/>
+          <path d="M20 70 H1220 M20 150 H1220" stroke="rgba(139,156,179,.16)" stroke-width="1"/>
+          <text x="38" y="108" fill="#8b9cb3" font-size="15" font-weight="700">SYS</text>
+          <text x="38" y="127" fill="#8b9cb3" font-size="11.5">Hệ thống</text>
+          <rect x="20" y="158" width="1200" height="80" rx="10" fill="rgba(167,139,250,.07)"/>
+          <path d="M20 158 H1220 M20 238 H1220" stroke="rgba(139,156,179,.16)" stroke-width="1"/>
+          <text x="38" y="196" fill="#c4b5fd" font-size="15" font-weight="700">REG</text>
+          <text x="38" y="215" fill="#8b9cb3" font-size="11.5">Đăng ký phát hành</text>
+          <rect x="20" y="246" width="1200" height="140" rx="10" fill="rgba(59,130,246,.09)"/>
+          <path d="M20 246 H1220 M20 386 H1220" stroke="rgba(139,156,179,.16)" stroke-width="1"/>
+          <text x="38" y="314" fill="#7ab3ff" font-size="15" font-weight="700">INV</text>
+          <text x="38" y="333" fill="#8b9cb3" font-size="11.5">Hoá đơn đầu ra</text>
+          <rect x="20" y="394" width="1200" height="80" rx="10" fill="rgba(52,211,153,.07)"/>
+          <path d="M20 394 H1220 M20 474 H1220" stroke="rgba(139,156,179,.16)" stroke-width="1"/>
+          <text x="38" y="432" fill="#34d399" font-size="15" font-weight="700">TXN</text>
+          <text x="38" y="451" fill="#8b9cb3" font-size="11.5">Lịch sử truyền nhận</text>
+          <rect x="190" y="82" width="186" height="56" rx="10" stroke="#8b9cb3" stroke-width="1.8" fill="rgba(11,15,22,.85)"/>
+          <text x="283" y="106" fill="#e8edf4" font-size="14" text-anchor="middle">Đăng ký chứng thư số</text>
+          <text x="283" y="126" fill="#8b9cb3" font-size="11.5" text-anchor="middle">SYS-FR-05</text>
+          <rect x="396" y="170" width="186" height="56" rx="10" stroke="#a78bfa" stroke-width="2" fill="rgba(11,15,22,.85)"/>
+          <text x="489" y="194" fill="#e8edf4" font-size="14" text-anchor="middle">Đăng ký phát hành</text>
+          <text x="489" y="214" fill="#c4b5fd" font-size="11.5" text-anchor="middle">REG-FR-02 · tờ khai NĐ 123</text>
+          <rect x="602" y="258" width="186" height="56" rx="10" stroke="#3b82f6" stroke-width="2.6" fill="rgba(11,15,22,.85)"/>
+          <text x="695" y="282" fill="#e8edf4" font-size="14" text-anchor="middle">Lập hoá đơn mới</text>
+          <text x="695" y="302" fill="#7ab3ff" font-size="11.5" text-anchor="middle">INV-UC-002 · FR-02…06</text>
+          <rect x="808" y="258" width="186" height="56" rx="10" stroke="#3b82f6" stroke-width="2.6" fill="rgba(11,15,22,.85)"/>
+          <text x="901" y="282" fill="#e8edf4" font-size="14" text-anchor="middle">Ký gửi Cơ quan thuế</text>
+          <text x="901" y="302" fill="#7ab3ff" font-size="11.5" text-anchor="middle">INV-UC-007 · FR-11</text>
+          <rect x="1014" y="406" width="186" height="56" rx="10" stroke="#34d399" stroke-width="2" fill="rgba(11,15,22,.85)"/>
+          <text x="1107" y="430" fill="#e8edf4" font-size="14" text-anchor="middle">Ghi log truyền nhận</text>
+          <text x="1107" y="450" fill="#34d399" font-size="11.5" text-anchor="middle">TXN-FR-02</text>
+          <rect x="808" y="330" width="186" height="46" rx="10" stroke="#f87171" stroke-width="2" stroke-dasharray="6 5" fill="rgba(248,113,113,.06)"/>
+          <text x="901" y="349" fill="#ffd9d9" font-size="13" text-anchor="middle">Có lỗi → Lấy lại mã</text>
+          <text x="901" y="367" fill="#f87171" font-size="11.5" text-anchor="middle">INV-UC-010 · FR-14</text>
+          <g stroke-width="2.2" fill="none">
+            <path d="M376 110 H386 V198 H390" stroke="#8b9cb3"/>
+            <path d="M582 198 H592 V286 H596" stroke="#a78bfa"/>
+            <path d="M788 286 H802" stroke="#3b82f6" stroke-width="2.6"/>
+            <path d="M994 286 H1107 V428" stroke="#34d399"/>
+            <path d="M901 314 V324" stroke="#f87171" stroke-dasharray="5 4"/>
+          </g>
+          <g><path d="M396 198 l-13 -7 v14 z" fill="#8b9cb3"/>
+            <path d="M602 286 l-13 -7 v14 z" fill="#a78bfa"/>
+            <path d="M808 286 l-13 -7 v14 z" fill="#3b82f6"/>
+            <path d="M1107 434 l-7 -13 h14 z" fill="#34d399"/>
+            <path d="M901 330 l-7 -12 h14 z" fill="#f87171"/></g>
+          <text x="700" y="268" fill="#f5a623" font-size="12" text-anchor="middle">Lưu → Chờ ký <tspan fill="#8b9cb3">(INV-BR-06)</tspan></text>
+          <text x="1052" y="336" fill="#34d399" font-size="12" text-anchor="middle">Thành công</text>
+          <text x="1052" y="354" fill="#8b9cb3" font-size="12" text-anchor="middle">nhận mã CQT</text>
+          <path d="M20 494 H1220" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="20" y="518" fill="#e8edf4" font-size="14">Một hoá đơn hợp lệ cần <tspan font-weight="700">bốn module</tspan> cùng chạy — không module nào tự làm trọn việc</text>
+          <text x="1220" y="518" fill="#8b9cb3" font-size="12" text-anchor="end">nguồn: BRD §7.1 · DOC-05 invoice · DOC-03 §5.2, §5.8</text>
+        </svg>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Module hoá đơn có những quy tắc <span class="warn">(BR)</span> nào — và chúng từ đâu ra</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 580" fill="none">
+          <text x="40" y="26" fill="#c4b5fd" font-size="15" font-weight="700">BRD §5.3 — <tspan font-size="19">4</tspan> quy tắc</text>
+          <text x="700" y="26" fill="#f5a623" font-size="15" font-weight="700">DOC-04 §2 — <tspan font-size="19">8</tspan> quy tắc</text>
+          <g>
+            <rect x="40" y="42" width="440" height="52" rx="9" stroke="#a78bfa" stroke-width="1.8" fill="rgba(167,139,250,.06)"/>
+            <text x="56" y="63" fill="#c4b5fd" font-size="14" font-weight="700">BR-INV-01</text>
+            <text x="56" y="84" fill="#8b9cb3" font-size="13">HĐ đã ký không sửa trực tiếp</text>
+            <rect x="40" y="120" width="440" height="52" rx="9" stroke="#a78bfa" stroke-width="1.8" fill="rgba(167,139,250,.06)"/>
+            <text x="56" y="141" fill="#c4b5fd" font-size="14" font-weight="700">BR-INV-02</text>
+            <text x="56" y="162" fill="#8b9cb3" font-size="13">Hai hình thức sinh số: (a) khi lập · (b) khi ký</text>
+            <rect x="40" y="198" width="440" height="52" rx="9" stroke="#a78bfa" stroke-width="1.8" fill="rgba(167,139,250,.06)"/>
+            <text x="56" y="219" fill="#c4b5fd" font-size="14" font-weight="700">BR-INV-03</text>
+            <text x="56" y="240" fill="#8b9cb3" font-size="13">HĐ chiết khấu có tổng tiền âm</text>
+            <rect x="40" y="276" width="440" height="52" rx="9" stroke="#a78bfa" stroke-width="1.8" fill="rgba(167,139,250,.06)"/>
+            <text x="56" y="297" fill="#c4b5fd" font-size="14" font-weight="700">BR-INV-04</text>
+            <text x="56" y="318" fill="#8b9cb3" font-size="13">Tra MST người mua từ dữ liệu CQT</text>
+            <rect x="40" y="356" width="600" height="116" rx="10" stroke="#34d399" stroke-width="2.5" fill="rgba(52,211,153,.07)"/>
+            <text x="58" y="380" fill="#34d399" font-size="15" font-weight="700">BA bổ sung khi viết DOC-04 — ba nguồn, đều có bằng chứng</text>
+            <text x="58" y="406" fill="#e8edf4" font-size="12.5">&#9312; BRD §5.3 <tspan fill="#8b9cb3">đã có bảng</tspan> "Trạng thái HĐ quan sát" <tspan fill="#8b9cb3">— chỉ không đánh số</tspan></text>
+            <text x="58" y="430" fill="#e8edf4" font-size="12.5">&#9313; BRD tả grid <tspan fill="#f5a623" font-weight="700">5 cột</tspan> <tspan fill="#8b9cb3">&#8594; wireframe vẽ ra</tspan> <tspan fill="#f5a623" font-weight="700">12 cột</tspan><tspan fill="#8b9cb3">, 4 cột phải tính</tspan></text>
+            <text x="58" y="454" fill="#e8edf4" font-size="12.5">&#9314; BRD nhắc <tspan fill="#8b9cb3">NĐ 123 · TT 78/88/32 — nhưng chữ</tspan> "CTS" <tspan fill="#f87171" font-weight="700">0 lần</tspan></text>
+          </g>
+            <rect x="700" y="42" width="490" height="54" rx="8" stroke="#8b9cb3" stroke-width="2" fill="rgba(255,255,255,.02)"/>
+            <text x="722" y="64" fill="#f5a623" font-size="14.5" font-weight="700">INV-BR-01</text>
+            <text x="834" y="64" fill="#e8edf4" font-size="14">Không sửa HĐ đã ký</text>
+            <text x="1176" y="64" fill="#8b9cb3" font-size="11.5" text-anchor="end">Validation</text>
+            <text x="722" y="85" fill="#8b9cb3" font-size="12.5">Nút Sửa disabled · API PUT trả 403</text>
+            <rect x="700" y="104" width="490" height="54" rx="8" stroke="#8b9cb3" stroke-width="2" fill="rgba(255,255,255,.02)"/>
+            <text x="722" y="126" fill="#f5a623" font-size="14.5" font-weight="700">INV-BR-02</text>
+            <text x="834" y="126" fill="#e8edf4" font-size="14">Sinh số khi lập — xóa tuần tự</text>
+            <text x="1176" y="126" fill="#8b9cb3" font-size="11.5" text-anchor="end">Process</text>
+            <text x="722" y="147" fill="#8b9cb3" font-size="12.5">Số cấp ngay khi Lưu · xóa phải từ số lớn nhất trước</text>
+            <rect x="700" y="166" width="490" height="54" rx="8" stroke="#8b9cb3" stroke-width="2" fill="rgba(255,255,255,.02)"/>
+            <text x="722" y="188" fill="#f5a623" font-size="14.5" font-weight="700">INV-BR-03</text>
+            <text x="834" y="188" fill="#e8edf4" font-size="14">Sinh số khi ký — xóa tự do</text>
+            <text x="1176" y="188" fill="#8b9cb3" font-size="11.5" text-anchor="end">Process</text>
+            <text x="722" y="209" fill="#8b9cb3" font-size="12.5">HĐ Chờ ký chưa có số · xóa bất kỳ cái nào</text>
+            <rect x="700" y="228" width="490" height="54" rx="8" stroke="#8b9cb3" stroke-width="2" fill="rgba(255,255,255,.02)"/>
+            <text x="722" y="250" fill="#f5a623" font-size="14.5" font-weight="700">INV-BR-04</text>
+            <text x="834" y="250" fill="#e8edf4" font-size="14">Tra MST CQT</text>
+            <text x="1176" y="250" fill="#8b9cb3" font-size="11.5" text-anchor="end">Integration</text>
+            <text x="722" y="271" fill="#8b9cb3" font-size="12.5">Nhập MST 10/13 số &#8594; tự điền tên, địa chỉ</text>
+            <rect x="700" y="290" width="490" height="54" rx="8" stroke="#8b9cb3" stroke-width="2" fill="rgba(255,255,255,.02)"/>
+            <text x="722" y="312" fill="#f5a623" font-size="14.5" font-weight="700">INV-BR-05</text>
+            <text x="834" y="312" fill="#e8edf4" font-size="14">HĐ chiết khấu âm</text>
+            <text x="1176" y="312" fill="#8b9cb3" font-size="11.5" text-anchor="end">Calculation</text>
+            <text x="722" y="333" fill="#8b9cb3" font-size="12.5">Loại Chiết khấu được mang tổng tiền âm</text>
+            <rect x="700" y="352" width="490" height="54" rx="8" stroke="#34d399" stroke-width="2" fill="rgba(52,211,153,.07)"/>
+            <text x="722" y="374" fill="#34d399" font-size="14.5" font-weight="700">INV-BR-06</text>
+            <text x="834" y="374" fill="#e8edf4" font-size="14">Trạng thái gửi CQT</text>
+            <text x="1176" y="374" fill="#8b9cb3" font-size="11.5" text-anchor="end">State</text>
+            <text x="722" y="395" fill="#8b9cb3" font-size="12.5">Lưu &#8594; Chờ ký &#8594; Thành công / Có lỗi</text>
+            <rect x="700" y="414" width="490" height="54" rx="8" stroke="#34d399" stroke-width="2" fill="rgba(52,211,153,.07)"/>
+            <rect x="700" y="414" width="6" height="54" rx="3" fill="#f87171"/>
+            <text x="722" y="436" fill="#34d399" font-size="14.5" font-weight="700">INV-BR-07</text>
+            <text x="834" y="436" fill="#e8edf4" font-size="14">Tính tiền dòng HHDV</text>
+            <text x="1176" y="436" fill="#8b9cb3" font-size="11.5" text-anchor="end">Calculation</text>
+            <text x="722" y="457" fill="#8b9cb3" font-size="12.5">Tự tính lại khi đổi SL · đơn giá · %CK · %VAT</text>
+            <rect x="700" y="476" width="490" height="54" rx="8" stroke="#34d399" stroke-width="2" fill="rgba(52,211,153,.07)"/>
+            <rect x="700" y="476" width="6" height="54" rx="3" fill="#f87171"/>
+            <text x="722" y="498" fill="#34d399" font-size="14.5" font-weight="700">INV-BR-08</text>
+            <text x="834" y="498" fill="#e8edf4" font-size="14">Ký gửi bắt buộc CTS</text>
+            <text x="1176" y="498" fill="#8b9cb3" font-size="11.5" text-anchor="end">Validation</text>
+            <text x="722" y="519" fill="#8b9cb3" font-size="12.5">Không có chứng thư số thì không ký gửi được</text>
+          <path d="M484 68 H690" stroke="#8b9cb3" stroke-width="2"/>
+          <path d="M484 146 H560 M560 131 V193 M560 131 H690 M560 193 H690" stroke="#f5a623" stroke-width="2.5"/>
+          <path d="M484 224 C 580 224, 600 317, 690 317" stroke="#8b9cb3" stroke-width="2"/>
+          <path d="M484 302 C 580 302, 600 255, 690 255" stroke="#8b9cb3" stroke-width="2"/>
+          <g stroke="#34d399" stroke-width="2" stroke-dasharray="6 5">
+            <path d="M644 414 C 668 414, 672 379, 690 379"/>
+            <path d="M644 414 H690"/>
+            <path d="M644 414 C 668 414, 672 503, 690 503"/>
+          </g>
+          <g><path d="M694 68 l-12 -7 v14 z" fill="#8b9cb3"/>
+            <path d="M694 131 l-12 -7 v14 z" fill="#f5a623"/><path d="M694 193 l-12 -7 v14 z" fill="#f5a623"/>
+            <path d="M694 317 l-12 -7 v14 z" fill="#8b9cb3"/><path d="M694 255 l-12 -7 v14 z" fill="#8b9cb3"/>
+            <path d="M694 379 l-12 -7 v14 z" fill="#34d399"/><path d="M694 414 l-12 -7 v14 z" fill="#34d399"/>
+            <path d="M694 503 l-12 -7 v14 z" fill="#34d399"/></g>
+          <text x="588" y="60" fill="#8b9cb3" font-size="12" text-anchor="middle">1 : 1</text>
+          <text x="566" y="121" fill="#f5a623" font-size="12" text-anchor="middle">tách đôi</text>
+          <text x="600" y="282" fill="#8b9cb3" font-size="12" text-anchor="middle">1 : 1</text>
+          <path d="M40 542 H1190" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <rect x="40" y="554" width="6" height="16" rx="3" fill="#f87171"/>
+          <text x="58" y="567" fill="#f87171" font-size="13">vạch đỏ = mã này vắng trong bảng truy vết</text>
+          <text x="1190" y="567" fill="#8b9cb3" font-size="12" text-anchor="end">số hai bên không chạy song song — lần theo nội dung, đừng lần theo số</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Một <span class="warn">quy tắc nghiệp vụ (BR)</span> gồm những phần nào?</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 540" fill="none">
+          <rect x="20" y="10" width="1200" height="38" rx="9" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="6 5" fill="rgba(167,139,250,.06)"/>
+          <text x="44" y="34" fill="#c4b5fd" font-size="12.5">BRD §5.3 dòng 151 — <tspan fill="#8b9cb3">cả quy tắc chỉ có một dòng:</tspan> “HĐ đã ký không sửa trực tiếp”</text>
+          <text x="1196" y="34" fill="#8b9cb3" font-size="12" text-anchor="end">DOC-04 chẻ ra sáu phần &#8595;</text>
+          <rect x="20" y="60" width="1200" height="46" rx="11" stroke="#f5a623" stroke-width="2.5" fill="rgba(245,166,35,.10)"/>
+          <text x="44" y="89" fill="#f5a623" font-size="16" font-weight="700">INV-BR-01</text>
+          <text x="168" y="89" fill="#e8edf4" font-size="15">Không sửa hoá đơn đã ký</text>
+          <text x="1196" y="89" fill="#8b9cb3" font-size="12" text-anchor="end">DOC-04 §3 — mẫu này lặp lại cho mọi quy tắc</text>
+          <rect x="20" y="124" width="290" height="96" rx="12" stroke="#f5a623" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="40" y="150" fill="#f5a623" font-size="12.5" font-weight="800" letter-spacing=".7">1 · MÃ &amp; TÊN</text>
+          <text x="40" y="170" fill="#8b9cb3" font-size="12">Gọi nó là gì?</text>
+          <text x="40" y="194" fill="#e8edf4" font-size="12.5">INV-BR-01</text>
+          <text x="40" y="212" fill="#8b9cb3" font-size="12.5">Không sửa hoá đơn đã ký</text>
+          <rect x="320" y="124" width="290" height="96" rx="12" stroke="#f5a623" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="340" y="150" fill="#f5a623" font-size="12.5" font-weight="800" letter-spacing=".7">2 · LOẠI · ƯU TIÊN</text>
+          <text x="340" y="170" fill="#8b9cb3" font-size="12">Thuộc nhóm nào?</text>
+          <text x="340" y="194" fill="#e8edf4" font-size="12.5">Validation · Must</text>
+          <text x="340" y="212" fill="#8b9cb3" font-size="12.5">nhóm quy tắc chặn, bắt buộc có</text>
+          <rect x="620" y="124" width="290" height="96" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="640" y="150" fill="#7ab3ff" font-size="12.5" font-weight="800" letter-spacing=".7">3 · TRỎ VỀ ĐÂU</text>
+          <text x="640" y="170" fill="#8b9cb3" font-size="12">Dính tới cái gì?</text>
+          <text x="640" y="194" fill="#e8edf4" font-size="12.5">INV-FR-07 · INV-UC-003</text>
+          <text x="640" y="212" fill="#8b9cb3" font-size="12.5">chức năng nào · kịch bản nào</text>
+          <rect x="920" y="124" width="300" height="96" rx="12" stroke="#34d399" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="940" y="150" fill="#34d399" font-size="12.5" font-weight="800" letter-spacing=".7">4 · PHẠM VI ÁP DỤNG</text>
+          <text x="940" y="170" fill="#8b9cb3" font-size="12">Áp dụng lúc nào?</text>
+          <text x="940" y="194" fill="#e8edf4" font-size="12.5">Hoá đơn ở trạng thái</text>
+          <text x="940" y="212" fill="#8b9cb3" font-size="12.5">Thành công · Có lỗi</text>
+          <rect x="20" y="240" width="740" height="248" rx="12" stroke="#f5a623" stroke-width="2.5" fill="rgba(245,166,35,.06)"/>
+          <text x="44" y="268" fill="#f5a623" font-size="14.5" font-weight="800" letter-spacing=".6">5 · HÀNH VI HỆ THỐNG — máy phải làm gì</text>
+          <text x="44" y="300" fill="#e8edf4" font-size="13.5">&#8226; Nút <tspan font-weight="700">Sửa</tspan> và row <tspan font-weight="700">Sửa</tspan> &#8594; <tspan fill="#f87171" font-weight="700">disabled</tspan></text>
+          <text x="44" y="326" fill="#e8edf4" font-size="13.5">&#8226; API <tspan font-family="ui-monospace,monospace">PUT</tspan> trả <tspan fill="#f87171" font-weight="700">403</tspan> kèm mã quy tắc</text>
+          <text x="44" y="362" fill="#8b9cb3" font-size="12" font-weight="700" letter-spacing=".6">ĐIỀU KIỆN MÁY ĐỌC ĐƯỢC</text>
+          <rect x="44" y="374" width="692" height="96" rx="9" fill="#0b0f16" stroke="rgba(245,166,35,.35)" stroke-width="1.4"/>
+          <text x="64" y="400" fill="#c8f7e4" font-size="13" font-family="ui-monospace,monospace">IF   cqtStatus IN ('Thành công', 'Có lỗi')</text>
+          <text x="64" y="424" fill="#c8f7e4" font-size="13" font-family="ui-monospace,monospace">AND  signed = true</text>
+          <text x="64" y="448" fill="#c8f7e4" font-size="13" font-family="ui-monospace,monospace">THEN deny edit</text>
+          <rect x="790" y="240" width="430" height="248" rx="12" stroke="#f87171" stroke-width="2.5" fill="rgba(248,113,113,.05)"/>
+          <text x="814" y="268" fill="#f87171" font-size="14.5" font-weight="800" letter-spacing=".6">6 · BÁO LỖI &amp; NGOẠI LỆ</text>
+          <text x="814" y="298" fill="#8b9cb3" font-size="12" font-weight="700" letter-spacing=".5">NGƯỜI DÙNG NHÌN THẤY GÌ</text>
+          <rect x="814" y="310" width="382" height="76" rx="9" fill="#0b0f16" stroke="rgba(248,113,113,.4)" stroke-width="1.4"/>
+          <text x="832" y="334" fill="#ffd9d9" font-size="12">[INV-BR-01] Hoá đơn đã ký không</text>
+          <text x="832" y="354" fill="#ffd9d9" font-size="12">được chỉnh sửa. Vui lòng dùng nghiệp</text>
+          <text x="832" y="374" fill="#ffd9d9" font-size="12">vụ thay thế / điều chỉnh.</text>
+          <text x="814" y="414" fill="#8b9cb3" font-size="12" font-weight="700" letter-spacing=".5">NGOẠI LỆ TRONG MVP</text>
+          <text x="814" y="440" fill="#e8edf4" font-size="12.5">Module Xử lý sai sót ngoài phạm vi —</text>
+          <text x="814" y="460" fill="#e8edf4" font-size="12.5">chỉ chặn sửa, chưa có luồng thay thế</text>
+          <path d="M20 508 H1220" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="20" y="532" fill="#e8edf4" font-size="14">Viết đủ sáu phần thì <tspan font-weight="700">máy thi hành được</tspan> — thiếu thì chỉ là một câu mô tả</text>
+          <text x="1220" y="532" fill="#8b9cb3" font-size="12" text-anchor="end">nguồn: DOC-04 invoice · INV-BR-01</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Quy tắc <span class="warn">(BR)</span> dùng cho những kịch bản <span class="accent-text">(UC)</span> nào?</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 500" fill="none">
+          <text x="40" y="34" fill="#f5a623" font-size="14.5" font-weight="700">DOC-04 — 8 quy tắc</text>
+          <text x="460" y="34" fill="#7ab3ff" font-size="14.5" font-weight="700">DOC-05 — 5 kịch bản</text>
+          <rect x="608" y="96" width="148" height="352" fill="rgba(245,166,35,.11)"/>
+          <rect x="40" y="316" width="1160" height="44" fill="rgba(52,211,153,.12)"/>
+          <rect x="40" y="272" width="1160" height="44" fill="rgba(248,113,113,.07)"/>
+          <text x="534" y="56" fill="#7ab3ff" font-size="12.5" font-weight="700" text-anchor="middle">INV-UC-001</text>
+          <text x="534" y="74" fill="#8b9cb3" font-size="11.5" text-anchor="middle">Tra cứu danh sách</text>
+          <text x="534" y="89" fill="#8b9cb3" font-size="11.5" text-anchor="middle">hoá đơn</text>
+          <text x="682" y="56" fill="#f5a623" font-size="12.5" font-weight="700" text-anchor="middle">INV-UC-002</text>
+          <text x="682" y="74" fill="#8b9cb3" font-size="11.5" text-anchor="middle">Lập hoá đơn mới</text>
+          <text x="830" y="56" fill="#7ab3ff" font-size="12.5" font-weight="700" text-anchor="middle">INV-UC-003</text>
+          <text x="830" y="74" fill="#8b9cb3" font-size="11.5" text-anchor="middle">Sửa hoá đơn</text>
+          <text x="830" y="89" fill="#8b9cb3" font-size="11.5" text-anchor="middle">chờ ký</text>
+          <text x="978" y="56" fill="#7ab3ff" font-size="12.5" font-weight="700" text-anchor="middle">INV-UC-004</text>
+          <text x="978" y="74" fill="#8b9cb3" font-size="11.5" text-anchor="middle">Xoá hoá đơn</text>
+          <text x="978" y="89" fill="#8b9cb3" font-size="11.5" text-anchor="middle">chờ ký</text>
+          <text x="1126" y="56" fill="#7ab3ff" font-size="12.5" font-weight="700" text-anchor="middle">INV-UC-007</text>
+          <text x="1126" y="74" fill="#8b9cb3" font-size="11.5" text-anchor="middle">Ký gửi</text>
+          <text x="1126" y="89" fill="#8b9cb3" font-size="11.5" text-anchor="middle">Cơ quan thuế</text>
+          <path d="M608 96 V448" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M756 96 V448" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M904 96 V448" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M1052 96 V448" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M460 96 V448" stroke="rgba(139,156,179,.45)" stroke-width="1.5"/>
+          <path d="M40 96 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 140 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 184 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 228 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 272 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 316 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 360 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 404 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <path d="M40 448 H1200" stroke="rgba(139,156,179,.18)" stroke-width="1"/>
+          <text x="56" y="123" fill="#f5a623" font-size="13" font-weight="700">INV-BR-01</text>
+          <text x="168" y="123" fill="#e8edf4" font-size="12.5">Không sửa hoá đơn đã ký</text>
+          <circle cx="830" cy="118" r="9" fill="#8b9cb3"/>
+          <text x="56" y="167" fill="#f5a623" font-size="13" font-weight="700">INV-BR-02</text>
+          <text x="168" y="167" fill="#e8edf4" font-size="12.5">Sinh số khi lập — xoá tuần tự</text>
+          <circle cx="978" cy="162" r="9" fill="#8b9cb3"/>
+          <text x="56" y="211" fill="#f5a623" font-size="13" font-weight="700">INV-BR-03</text>
+          <text x="168" y="211" fill="#e8edf4" font-size="12.5">Sinh số khi ký — xoá tự do</text>
+          <circle cx="978" cy="206" r="9" fill="#8b9cb3"/>
+          <text x="56" y="255" fill="#f5a623" font-size="13" font-weight="700">INV-BR-04</text>
+          <text x="168" y="255" fill="#e8edf4" font-size="12.5">Tra MST Cơ quan thuế</text>
+          <circle cx="682" cy="250" r="9" fill="#f5a623"/>
+          <text x="56" y="299" fill="#f87171" font-size="13" font-weight="700">INV-BR-05</text>
+          <text x="168" y="299" fill="#e8edf4" font-size="12.5">Hoá đơn chiết khấu âm</text>
+          <text x="830" y="299" fill="#f87171" font-size="12.5" text-anchor="middle">ngoài phạm vi MVP — chưa có kịch bản nào</text>
+          <text x="56" y="343" fill="#34d399" font-size="13" font-weight="700">INV-BR-06</text>
+          <text x="168" y="343" fill="#e8edf4" font-size="12.5">Trạng thái gửi Cơ quan thuế</text>
+          <circle cx="534" cy="338" r="9" fill="#34d399"/>
+          <circle cx="1126" cy="338" r="9" fill="#34d399"/>
+          <text x="56" y="387" fill="#f5a623" font-size="13" font-weight="700">INV-BR-07</text>
+          <text x="168" y="387" fill="#e8edf4" font-size="12.5">Tính tiền dòng hàng hoá</text>
+          <circle cx="682" cy="382" r="9" fill="#f5a623"/>
+          <text x="56" y="431" fill="#f5a623" font-size="13" font-weight="700">INV-BR-08</text>
+          <text x="168" y="431" fill="#e8edf4" font-size="12.5">Ký gửi bắt buộc chứng thư số</text>
+          <circle cx="1126" cy="426" r="9" fill="#8b9cb3"/>
+          <rect x="608" y="96" width="148" height="352" stroke="#f5a623" stroke-width="2.5" fill="none"/>
+          <rect x="40" y="316" width="1160" height="44" stroke="#34d399" stroke-width="2.5" fill="none"/>
+          <path d="M40 470 H1190" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="50" cy="489" r="7" fill="#f5a623"/>
+          <text x="66" y="494" fill="#f5a623" font-size="13">đọc theo <tspan font-weight="700">cột</tspan> — một kịch bản chịu nhiều quy tắc</text>
+          <circle cx="640" cy="489" r="7" fill="#34d399"/>
+          <text x="656" y="494" fill="#34d399" font-size="13">đọc theo <tspan font-weight="700">hàng</tspan> — một quy tắc chi phối nhiều kịch bản</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Một <span class="accent-text">kịch bản sử dụng (UC)</span> gồm những phần nào?</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 500" fill="none">
+          <rect x="20" y="12" width="1200" height="46" rx="11" stroke="#3b82f6" stroke-width="2.5" fill="rgba(59,130,246,.10)"/>
+          <text x="44" y="41" fill="#7ab3ff" font-size="16" font-weight="700">INV-UC-002</text>
+          <text x="168" y="41" fill="#e8edf4" font-size="15">Lập hoá đơn mới</text>
+          <text x="1196" y="41" fill="#8b9cb3" font-size="12" text-anchor="end">DOC-05 §3 — mẫu này lặp lại cho mọi kịch bản</text>
+          <rect x="20" y="76" width="290" height="96" rx="12" stroke="#a78bfa" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="40" y="102" fill="#c4b5fd" font-size="12.5" font-weight="800" letter-spacing=".7">1 · TÁC NHÂN</text>
+          <text x="40" y="122" fill="#8b9cb3" font-size="12">Ai làm việc này?</text>
+          <text x="40" y="146" fill="#e8edf4" font-size="12.5">ACT-INV-01 — Kế toán</text>
+          <rect x="320" y="76" width="290" height="96" rx="12" stroke="#a78bfa" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="340" y="102" fill="#c4b5fd" font-size="12.5" font-weight="800" letter-spacing=".7">2 · KÍCH HOẠT</text>
+          <text x="340" y="122" fill="#8b9cb3" font-size="12">Bắt đầu bằng gì?</text>
+          <text x="340" y="146" fill="#e8edf4" font-size="12.5">Bấm Tạo mới trên danh sách</text>
+          <rect x="620" y="76" width="290" height="96" rx="12" stroke="#a78bfa" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="640" y="102" fill="#c4b5fd" font-size="12.5" font-weight="800" letter-spacing=".7">3 · TIỀN ĐIỀU KIỆN</text>
+          <text x="640" y="122" fill="#8b9cb3" font-size="12">Phải có sẵn gì?</text>
+          <text x="640" y="146" fill="#e8edf4" font-size="12.5">Quyền invoice.create · ≥1 ký hiệu</text>
+          <text x="640" y="164" fill="#e8edf4" font-size="12.5">· danh mục hàng hoá sẵn sàng</text>
+          <rect x="920" y="76" width="300" height="96" rx="12" stroke="#34d399" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="940" y="102" fill="#34d399" font-size="12.5" font-weight="800" letter-spacing=".7">4 · HẬU ĐIỀU KIỆN</text>
+          <text x="940" y="122" fill="#8b9cb3" font-size="12">Xong thì ra cái gì?</text>
+          <text x="940" y="146" fill="#e8edf4" font-size="12.5">Hoá đơn mới ở trạng thái</text>
+          <text x="940" y="164" fill="#e8edf4" font-size="12.5">Chờ ký, hiện trên danh sách</text>
+          <rect x="20" y="192" width="740" height="252" rx="12" stroke="#3b82f6" stroke-width="2.5" fill="rgba(59,130,246,.06)"/>
+          <text x="44" y="220" fill="#7ab3ff" font-size="14.5" font-weight="800" letter-spacing=".6">5 · LUỒNG CHÍNH — tám bước, đúng thứ tự</text>
+          <text x="44" y="248" fill="#8b9cb3" font-size="12.5">1</text>
+          <text x="68" y="248" fill="#e8edf4" font-size="12.5">Chọn ký hiệu hoá đơn</text>
+          <text x="44" y="272" fill="#8b9cb3" font-size="12.5">2</text>
+          <text x="68" y="272" fill="#e8edf4" font-size="12.5">Bấm Tạo mới &#8594; mở form lập hoá đơn</text>
+          <text x="44" y="296" fill="#8b9cb3" font-size="12.5">3</text>
+          <text x="68" y="296" fill="#e8edf4" font-size="12.5">Thông tin chung: ký hiệu · ngày · tiền tệ · tỷ giá · hình thức thanh toán</text>
+          <text x="44" y="320" fill="#8b9cb3" font-size="12.5">4</text>
+          <text x="68" y="320" fill="#e8edf4" font-size="12.5">Bên bán: hệ thống tự điền, cho sửa lại</text>
+          <text x="44" y="344" fill="#8b9cb3" font-size="12.5">5</text>
+          <text x="68" y="344" fill="#e8edf4" font-size="12.5">Người mua: nhập mã số thuế &#8594; Tìm kiếm</text>
+          <text x="736" y="344" fill="#f5a623" font-size="11.5" text-anchor="end">INV-BR-04</text>
+          <text x="44" y="368" fill="#8b9cb3" font-size="12.5">6</text>
+          <text x="68" y="368" fill="#e8edf4" font-size="12.5">Lưới hàng hoá: thêm dòng, nhập số lượng · đơn giá · %VAT</text>
+          <text x="736" y="368" fill="#f5a623" font-size="11.5" text-anchor="end">INV-BR-07</text>
+          <text x="44" y="392" fill="#8b9cb3" font-size="12.5">7</text>
+          <text x="68" y="392" fill="#e8edf4" font-size="12.5">Kiểm tra vùng Tổng cộng và số tiền bằng chữ</text>
+          <text x="44" y="416" fill="#8b9cb3" font-size="12.5">8</text>
+          <text x="68" y="416" fill="#e8edf4" font-size="12.5">Lưu &#8594; kiểm tra hợp lệ &#8594; hoá đơn vào Chờ ký</text>
+          <text x="736" y="416" fill="#f5a623" font-size="11.5" text-anchor="end">INV-BR-06</text>
+          <rect x="790" y="192" width="430" height="252" rx="12" stroke="#f87171" stroke-width="2.5" stroke-dasharray="7 6" fill="rgba(248,113,113,.05)"/>
+          <text x="814" y="220" fill="#f87171" font-size="14.5" font-weight="800" letter-spacing=".6">6 · LUỒNG THAY THẾ</text>
+          <text x="1196" y="220" fill="#8b9cb3" font-size="11.5" text-anchor="end">chỗ hay quên nhất</text>
+          <text x="814" y="254" fill="#f87171" font-size="12.5" font-weight="700">2a</text>
+          <text x="850" y="254" fill="#e8edf4" font-size="12.5">Lưu &amp; ký</text>
+          <text x="850" y="273" fill="#8b9cb3" font-size="12">chuyển thẳng sang kịch bản ký gửi</text>
+          <text x="814" y="302" fill="#f87171" font-size="12.5" font-weight="700">2b</text>
+          <text x="850" y="302" fill="#e8edf4" font-size="12.5">Xem trước</text>
+          <text x="850" y="321" fill="#8b9cb3" font-size="12">xem bản in, không lưu gì cả</text>
+          <text x="814" y="350" fill="#f87171" font-size="12.5" font-weight="700">2c</text>
+          <text x="850" y="350" fill="#e8edf4" font-size="12.5">Nhập sai</text>
+          <text x="850" y="369" fill="#8b9cb3" font-size="12">báo lỗi tại chỗ, không đóng form</text>
+          <text x="814" y="398" fill="#f87171" font-size="12.5" font-weight="700">2d</text>
+          <text x="850" y="398" fill="#e8edf4" font-size="12.5">Đóng khi đang sửa dở</text>
+          <text x="850" y="417" fill="#8b9cb3" font-size="12">hỏi lại “Bỏ thay đổi?”</text>
+          <path d="M20 466 H1220" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="20" y="490" fill="#e8edf4" font-size="14">Sáu phần — <tspan font-weight="700">thiếu phần nào thì prototype hụt đúng chỗ đó</tspan></text>
+          <text x="1220" y="490" fill="#8b9cb3" font-size="12" text-anchor="end">nguồn: DOC-05 invoice · INV-UC-002</text>
+        </svg>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Một kịch bản <span class="accent-text">(UC)</span> sử dụng những chức năng <span class="accent-text">(FR)</span> nào?</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 470" fill="none">
+          <text x="40" y="30" fill="#7ab3ff" font-size="15" font-weight="700">INV-UC-002 — 8 bước luồng chính</text>
+          <text x="640" y="30" fill="#7ab3ff" font-size="15" font-weight="700">DOC-06 — 5 chức năng</text>
+            <rect x="40" y="66" width="430" height="36" rx="7" stroke="#8b9cb3" stroke-width="1.2" fill="rgba(255,255,255,.015)"/>
+            <text x="58" y="89" fill="#5d6b7e" font-size="13">1 · Chọn Ký hiệu HĐ  (tuỳ chọn)</text>
+            <rect x="40" y="110" width="430" height="36" rx="7" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="58" y="133" fill="#e8edf4" font-size="13">2 · Bấm Tạo mới → mở modal</text>
+            <rect x="40" y="154" width="430" height="36" rx="7" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="58" y="177" fill="#e8edf4" font-size="13">3 · Thông tin chung: ký hiệu · ngày · tiền tệ · HTTT</text>
+            <rect x="40" y="198" width="430" height="36" rx="7" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.06)"/>
+            <text x="58" y="221" fill="#e8edf4" font-size="13">4 · Bên bán: pre-fill SYS-FR-01</text>
+            <rect x="40" y="242" width="430" height="36" rx="7" stroke="#f5a623" stroke-width="2" fill="rgba(245,166,35,.07)"/>
+            <text x="58" y="265" fill="#e8edf4" font-size="13">5 · Người mua: nhập MST → Tìm kiếm</text>
+            <rect x="40" y="286" width="430" height="36" rx="7" stroke="#f5a623" stroke-width="2" fill="rgba(245,166,35,.07)"/>
+            <text x="58" y="309" fill="#e8edf4" font-size="13">6 · Grid HHDV: thêm dòng</text>
+            <rect x="40" y="330" width="430" height="36" rx="7" stroke="#8b9cb3" stroke-width="1.2" fill="rgba(255,255,255,.015)"/>
+            <text x="58" y="353" fill="#5d6b7e" font-size="13">7 · Kiểm tra vùng Tổng cộng</text>
+            <rect x="40" y="374" width="430" height="36" rx="7" stroke="#f5a623" stroke-width="2" fill="rgba(245,166,35,.07)"/>
+            <text x="58" y="397" fill="#e8edf4" font-size="13">8 · Lưu → validate → Chờ ký</text>
+            <rect x="640" y="66" width="560" height="56" rx="9" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.07)"/>
+            <text x="660" y="90" fill="#7ab3ff" font-size="14" font-weight="700">INV-FR-02</text>
+            <text x="760" y="90" fill="#e8edf4" font-size="13">Lập hoá đơn mới: ký hiệu · ngày · tiền tệ · HTTT</text>
+            <text x="1182" y="110" fill="#5d6b7e" font-size="12" text-anchor="end">không có luật riêng</text>
+            <rect x="640" y="138" width="560" height="56" rx="9" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.07)"/>
+            <text x="660" y="162" fill="#7ab3ff" font-size="14" font-weight="700">INV-FR-03</text>
+            <text x="760" y="162" fill="#e8edf4" font-size="13">Pre-fill bên bán từ SYS-FR-01</text>
+            <text x="1182" y="182" fill="#5d6b7e" font-size="12" text-anchor="end">không có luật riêng</text>
+            <rect x="640" y="210" width="560" height="56" rx="9" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.07)"/>
+            <text x="660" y="234" fill="#7ab3ff" font-size="14" font-weight="700">INV-FR-04</text>
+            <text x="760" y="234" fill="#e8edf4" font-size="13">Tra cứu người mua theo MST (CQT + danh mục)</text>
+            <text x="1182" y="254" fill="#f5a623" font-size="12" text-anchor="end">luật: BR-04</text>
+            <rect x="640" y="282" width="560" height="56" rx="9" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.07)"/>
+            <text x="660" y="306" fill="#7ab3ff" font-size="14" font-weight="700">INV-FR-05</text>
+            <text x="760" y="306" fill="#e8edf4" font-size="13">Grid HHDV; tính tiền, thuế, tổng tự động</text>
+            <text x="1182" y="326" fill="#f5a623" font-size="12" text-anchor="end">luật: BR-07</text>
+            <rect x="640" y="354" width="560" height="56" rx="9" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.07)"/>
+            <text x="660" y="378" fill="#7ab3ff" font-size="14" font-weight="700">INV-FR-06</text>
+            <text x="760" y="378" fill="#e8edf4" font-size="13">Lưu HĐ trạng thái Chờ ký trước ký gửi</text>
+            <text x="1182" y="398" fill="#f5a623" font-size="12" text-anchor="end">luật: BR-06</text>
+          <g fill="none" stroke-width="2">
+            <path d="M474 128 C 540 128, 570 94, 636 94" stroke="#3b82f6"/>
+            <path d="M474 172 C 540 172, 570 94, 636 94" stroke="#3b82f6"/>
+            <path d="M474 216 C 540 216, 570 166, 636 166" stroke="#3b82f6"/>
+            <path d="M474 260 C 540 260, 570 238, 636 238" stroke="#f5a623" stroke-width="2.5"/>
+            <path d="M474 304 C 540 304, 570 310, 636 310" stroke="#f5a623" stroke-width="2.5"/>
+            <path d="M474 392 C 540 392, 570 382, 636 382" stroke="#f5a623" stroke-width="2.5"/>
+          </g>
+          <g><path d="M640 94 l-13 -7 v14 z" fill="#3b82f6"/><path d="M640 166 l-13 -7 v14 z" fill="#3b82f6"/>
+             <path d="M640 238 l-13 -7 v14 z" fill="#f5a623"/><path d="M640 310 l-13 -7 v14 z" fill="#f5a623"/>
+             <path d="M640 382 l-13 -7 v14 z" fill="#f5a623"/></g>
+          <text x="556" y="112" fill="#8b9cb3" font-size="12" text-anchor="middle">2 bước → 1 chức năng</text>
+          <path d="M40 430 H1190" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="40" y="450" fill="#5d6b7e" font-size="13">Bước 1 và 7 <tspan fill="#8b9cb3">không đẻ ra chức năng riêng</tspan> — bước 1 tuỳ chọn, bước 7 do FR-05 tự tính</text>
+          <text x="1190" y="450" fill="#f5a623" font-size="13" text-anchor="end">ba chức năng mang theo luật đã gặp ở slide trước</text>
+        </svg>
+      </div>
+    
+    
+    
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Một <span class="accent-text">chức năng (FR)</span> gồm những phần nào?</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 540" fill="none">
+          <rect x="20" y="10" width="1200" height="38" rx="9" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="6 5" fill="rgba(167,139,250,.06)"/>
+          <text x="44" y="34" fill="#c4b5fd" font-size="12.5">BRD §5.3 dòng 124 — <tspan fill="#8b9cb3">một ô trong bảng:</tspan> “Chi tiết HHDV — thêm dòng: tên, SL, đơn giá, %VAT, thành tiền”</text>
+          <text x="1196" y="34" fill="#8b9cb3" font-size="12" text-anchor="end">DOC-06 chẻ ra &#8595;</text>
+          <rect x="20" y="60" width="1200" height="46" rx="11" stroke="#3b82f6" stroke-width="2.5" fill="rgba(59,130,246,.10)"/>
+          <text x="44" y="89" fill="#7ab3ff" font-size="16" font-weight="700">INV-FR-05</text>
+          <text x="168" y="89" fill="#e8edf4" font-size="15">Lưới hàng hoá dịch vụ</text>
+          <text x="1196" y="89" fill="#8b9cb3" font-size="12" text-anchor="end">DOC-06 §2 + §6.2 — mẫu lặp lại cho mọi chức năng</text>
+          <rect x="20" y="124" width="290" height="96" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="40" y="150" fill="#7ab3ff" font-size="12.5" font-weight="800" letter-spacing=".7">1 · MÃ &amp; TÊN</text>
+          <text x="40" y="170" fill="#8b9cb3" font-size="12">Gọi nó là gì?</text>
+          <text x="40" y="194" fill="#e8edf4" font-size="12.5">INV-FR-05</text>
+          <text x="40" y="212" fill="#8b9cb3" font-size="12.5">Lưới hàng hoá dịch vụ</text>
+          <rect x="320" y="124" width="290" height="96" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="340" y="150" fill="#7ab3ff" font-size="12.5" font-weight="800" letter-spacing=".7">2 · ƯU TIÊN</text>
+          <text x="340" y="170" fill="#8b9cb3" font-size="12">Bắt buộc không?</text>
+          <text x="340" y="194" fill="#e8edf4" font-size="12.5">Must</text>
+          <text x="340" y="212" fill="#8b9cb3" font-size="12.5">không có thì không chạy được MVP</text>
+          <rect x="620" y="124" width="290" height="96" rx="12" stroke="#3b82f6" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="640" y="150" fill="#7ab3ff" font-size="12.5" font-weight="800" letter-spacing=".7">3 · THUỘC KỊCH BẢN NÀO</text>
+          <text x="640" y="170" fill="#8b9cb3" font-size="12">Người dùng gặp lúc nào?</text>
+          <text x="640" y="194" fill="#e8edf4" font-size="12.5">INV-UC-002 — bước 6</text>
+          <text x="640" y="212" fill="#8b9cb3" font-size="12.5">lập hoá đơn mới</text>
+          <rect x="920" y="124" width="300" height="96" rx="12" stroke="#f5a623" stroke-width="2" fill="rgba(255,255,255,.025)"/>
+          <text x="940" y="150" fill="#f5a623" font-size="12.5" font-weight="800" letter-spacing=".7">4 · CHỊU QUY TẮC NÀO</text>
+          <text x="940" y="170" fill="#8b9cb3" font-size="12">Luật nào ràng buộc?</text>
+          <text x="940" y="194" fill="#e8edf4" font-size="12.5">INV-BR-07</text>
+          <text x="940" y="212" fill="#8b9cb3" font-size="12.5">tính tiền dòng hàng hoá</text>
+          <rect x="20" y="240" width="560" height="248" rx="12" stroke="#3b82f6" stroke-width="2.5" fill="rgba(59,130,246,.06)"/>
+          <text x="44" y="268" fill="#7ab3ff" font-size="14.5" font-weight="800" letter-spacing=".6">5 · CÂU PHÁT BIỂU — hệ thống phải làm gì</text>
+          <rect x="44" y="286" width="512" height="92" rx="9" fill="#0b0f16" stroke="rgba(59,130,246,.4)" stroke-width="1.4"/>
+          <text x="64" y="314" fill="#e8edf4" font-size="13.5">Hệ thống <tspan fill="#7ab3ff" font-weight="700">PHẢI</tspan> hiển thị lưới nhiều dòng</text>
+          <text x="64" y="338" fill="#e8edf4" font-size="13.5">hàng hoá dịch vụ; <tspan fill="#f5a623">tính tiền, thuế và tổng</tspan></text>
+          <text x="64" y="362" fill="#e8edf4" font-size="13.5"><tspan fill="#f5a623">tự động</tspan></text>
+          <text x="44" y="406" fill="#8b9cb3" font-size="12.5">Một chức năng &#8212; <tspan fill="#e8edf4" font-weight="700">đúng một câu &ldquo;phải&rdquo;</tspan>.</text>
+          <text x="44" y="428" fill="#8b9cb3" font-size="12.5">Gộp hai việc vào một câu thì không đo được</text>
+          <text x="44" y="450" fill="#8b9cb3" font-size="12.5">là đã làm xong hay chưa.</text>
+          <text x="44" y="474" fill="#5d6b7e" font-size="11.5">tài liệu gốc ghi bằng từ tiếng Anh <tspan font-family="ui-monospace,monospace">SHALL</tspan> &#8212; cùng nghĩa &ldquo;phải&rdquo;</text>
+          <rect x="610" y="240" width="610" height="248" rx="12" stroke="#34d399" stroke-width="2.5" fill="rgba(52,211,153,.06)"/>
+          <text x="634" y="268" fill="#34d399" font-size="14.5" font-weight="800" letter-spacing=".6">6 · NẰM Ở ĐÂU TRÊN MÀN HÌNH</text>
+          <text x="1196" y="268" fill="#8b9cb3" font-size="11.5" text-anchor="end">SCR-INV-FORM</text>
+          <text x="634" y="296" fill="#34d399" font-size="11.5" font-family="ui-monospace,monospace">UI-INV-FRM-043</text>
+          <text x="800" y="296" fill="#e8edf4" font-size="12.5">Tên hàng</text>
+          <text x="940" y="296" fill="#8b9cb3" font-size="12">Text · bắt buộc</text>
+          <text x="634" y="327" fill="#34d399" font-size="11.5" font-family="ui-monospace,monospace">UI-INV-FRM-045</text>
+          <text x="800" y="327" fill="#e8edf4" font-size="12.5">Số lượng</text>
+          <text x="940" y="327" fill="#8b9cb3" font-size="12">Number · &gt; 0</text>
+          <text x="634" y="358" fill="#34d399" font-size="11.5" font-family="ui-monospace,monospace">UI-INV-FRM-046</text>
+          <text x="800" y="358" fill="#e8edf4" font-size="12.5">Đơn giá</text>
+          <text x="940" y="358" fill="#8b9cb3" font-size="12">Number · &#8805; 0</text>
+          <text x="634" y="389" fill="#34d399" font-size="11.5" font-family="ui-monospace,monospace">UI-INV-FRM-050</text>
+          <text x="800" y="389" fill="#e8edf4" font-size="12.5">%VAT</text>
+          <text x="940" y="389" fill="#8b9cb3" font-size="12">Select · theo danh mục</text>
+          <text x="634" y="420" fill="#34d399" font-size="11.5" font-family="ui-monospace,monospace">UI-INV-FRM-051</text>
+          <text x="800" y="420" fill="#e8edf4" font-size="12.5">Tiền thuế</text>
+          <text x="940" y="420" fill="#8b9cb3" font-size="12">Tính tự động · chỉ đọc</text>
+          <text x="634" y="451" fill="#34d399" font-size="11.5" font-family="ui-monospace,monospace">UI-INV-FRM-052</text>
+          <text x="800" y="451" fill="#e8edf4" font-size="12.5">Thêm dòng</text>
+          <text x="940" y="451" fill="#8b9cb3" font-size="12">Nút thêm dòng mới</text>
+          <path d="M20 508 H1220" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="20" y="532" fill="#e8edf4" font-size="14">Có mã ô nhập thì <tspan font-weight="700">prototype dựng đúng ngay</tspan> — không có thì mỗi người vẽ một kiểu</text>
+          <text x="1220" y="532" fill="#8b9cb3" font-size="12" text-anchor="end">nguồn: DOC-06 invoice · INV-FR-05 · §6.2.4</text>
+        </svg>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2><span class="warn">BR</span> · <span class="accent-text">UC</span> · <span class="accent-text">FR</span> trên giao diện màn hình</h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 356" fill="none">
+          <path d="M416 24 V332 M826 24 V332" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="4 6"/>
+
+          <text x="36" y="28" font-size="16" font-weight="700"><tspan fill="#f5a623">BR</tspan><tspan fill="#e8edf4"> — QUY TẮC NGHIỆP VỤ</tspan></text>
+          <text x="36" y="50" fill="#8b9cb3" font-size="13">Quyết định màn hình cư xử ra sao</text>
+          <rect x="36" y="72" width="348" height="74" rx="8" stroke="#8b9cb3" stroke-width="1.4"/>
+          <rect x="50" y="82" width="64" height="22" rx="5" stroke="#3b82f6" stroke-width="1.8" fill="rgba(59,130,246,.18)"/>
+          <text x="82" y="98" fill="#cfe3ff" font-size="12" text-anchor="middle">Sửa</text>
+          <rect x="50" y="112" width="320" height="24" rx="4" stroke="#5d6b7e" stroke-width="1"/>
+          <text x="62" y="129" fill="#8b9cb3" font-size="12">HĐ-0001</text>
+          <rect x="266" y="116" width="62" height="16" rx="8" fill="rgba(245,166,35,.35)"/>
+          <text x="297" y="128" fill="#ffe9c2" font-size="10" text-anchor="middle">Chờ ký</text>
+
+          <rect x="36" y="158" width="348" height="74" rx="8" stroke="#8b9cb3" stroke-width="1.4"/>
+          <rect x="50" y="168" width="64" height="22" rx="5" stroke="#5d6b7e" stroke-width="1.4"/>
+          <text x="82" y="184" fill="#5d6b7e" font-size="12" text-anchor="middle">Sửa</text>
+          <path d="M122 172 l12 14 M134 172 l-12 14" stroke="#f87171" stroke-width="2"/>
+          <rect x="50" y="198" width="320" height="24" rx="4" stroke="#5d6b7e" stroke-width="1"/>
+          <text x="62" y="215" fill="#8b9cb3" font-size="12">HĐ-0002</text>
+          <rect x="250" y="202" width="78" height="16" rx="8" fill="rgba(52,211,153,.35)"/>
+          <text x="289" y="214" fill="#c8f7e4" font-size="10" text-anchor="middle">Thành công</text>
+
+          <text x="36" y="260" fill="#f5a623" font-size="13" font-weight="700">INV-BR-01 — HĐ đã ký → không cho sửa</text>
+          <text x="36" y="282" fill="#8b9cb3" font-size="12.5">Cùng một màn hình, <tspan fill="#e8edf4">hai cư xử khác nhau</tspan>.</text>
+          <text x="36" y="302" fill="#8b9cb3" font-size="12.5">Luật quyết định nút nào sáng, nút nào mờ.</text>
+
+          <text x="446" y="28" font-size="16" font-weight="700"><tspan fill="#7ab3ff">UC</tspan><tspan fill="#e8edf4"> — KỊCH BẢN SỬ DỤNG</tspan></text>
+          <text x="446" y="50" fill="#8b9cb3" font-size="13">Quyết định đường đi giữa các màn hình</text>
+          <g stroke="#8b9cb3" stroke-width="1.4">
+            <rect x="446" y="84" width="96" height="76" rx="7"/>
+            <rect x="572" y="84" width="96" height="76" rx="7"/>
+            <rect x="698" y="84" width="96" height="76" rx="7"/>
+          </g>
+          <g stroke="#5d6b7e" stroke-width="1">
+            <path d="M456 108 H532 M456 122 H532 M456 136 H532"/>
+            <path d="M582 110 H658 M582 126 H658"/>
+            <path d="M708 108 H784 M708 136 H784"/>
+          </g>
+          <rect x="708" y="116" width="76" height="14" rx="3" fill="rgba(52,211,153,.3)"/>
+          <g stroke="#3b82f6" stroke-width="2"><path d="M548 122 H564"/><path d="M674 122 H690"/></g>
+          <g fill="#3b82f6"><path d="M570 122 l-10 -6 v12 z"/><path d="M696 122 l-10 -6 v12 z"/></g>
+          <text x="494" y="178" fill="#8b9cb3" font-size="11.5" text-anchor="middle">1 · danh sách</text>
+          <text x="620" y="178" fill="#8b9cb3" font-size="11.5" text-anchor="middle">2 · lập hoá đơn</text>
+          <text x="746" y="178" fill="#8b9cb3" font-size="11.5" text-anchor="middle">3 · dòng mới</text>
+          <text x="446" y="260" fill="#7ab3ff" font-size="13" font-weight="700">INV-UC-002 — Lập hoá đơn mới · 8 bước</text>
+          <text x="446" y="282" fill="#8b9cb3" font-size="12.5">Ba màn hình <tspan fill="#e8edf4">nối thành một việc</tspan>.</text>
+          <text x="446" y="302" fill="#8b9cb3" font-size="12.5">Không có UC thì chúng rời nhau.</text>
+
+          <text x="856" y="28" font-size="16" font-weight="700"><tspan fill="#7ab3ff">FR</tspan><tspan fill="#e8edf4"> — CHỨC NĂNG HỆ THỐNG</tspan></text>
+          <text x="856" y="50" fill="#8b9cb3" font-size="13">Quyết định trên màn hình có gì</text>
+          <rect x="856" y="72" width="348" height="160" rx="8" stroke="#8b9cb3" stroke-width="1.4"/>
+          <rect x="868" y="82" width="324" height="26" rx="5" stroke="#f5a623" stroke-width="2"/>
+          <text x="880" y="100" fill="#ffe9c2" font-size="11">Tạo mới    Sửa    Xoá</text>
+          <rect x="868" y="116" width="324" height="26" rx="5" stroke="#34d399" stroke-width="2"/>
+          <text x="880" y="134" fill="#c8f7e4" font-size="11">MST người mua  [              ]  Tìm</text>
+          <rect x="868" y="150" width="324" height="70" rx="5" stroke="#a78bfa" stroke-width="2"/>
+          <text x="880" y="168" fill="#c4b5fd" font-size="11">Mã HH  SL  Đơn giá  %CK  Thuế  Thành tiền</text>
+          <g stroke="#5d6b7e" stroke-width="1"><path d="M876 178 H1184 M876 194 H1184"/></g>
+          <text x="880" y="214" fill="#8b9cb3" font-size="11">Tổng cộng</text>
+          <rect x="856" y="246" width="12" height="12" rx="3" stroke="#f5a623" stroke-width="2"/>
+          <text x="876" y="256" fill="#8b9cb3" font-size="12"><tspan fill="#e8edf4">INV-FR-02</tspan> — lập hoá đơn mới</text>
+          <rect x="856" y="268" width="12" height="12" rx="3" stroke="#34d399" stroke-width="2"/>
+          <text x="876" y="278" fill="#8b9cb3" font-size="12"><tspan fill="#e8edf4">INV-FR-04</tspan> — tra MST người mua</text>
+          <rect x="856" y="290" width="12" height="12" rx="3" stroke="#a78bfa" stroke-width="2"/>
+          <text x="876" y="300" fill="#8b9cb3" font-size="12"><tspan fill="#e8edf4">INV-FR-05</tspan> — grid HHDV, tính tiền</text>
+          <text x="856" y="324" fill="#8b9cb3" font-size="12.5">Mỗi vùng trên màn hình <tspan fill="#e8edf4">là một FR</tspan>.</text>
+        </svg>
+      </div>
+    
+    
+    
+    </section>
+
+    <section class="slide">
+      <div class="chapter">
+        <span class="cnum">04</span>
+        <p class="chead">Vậy có được <span class="accent-text">thoải mái sáng tạo</span> không?</p>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <h2>Được — nhưng phải <span class="good">đúng</span> và <span class="accent-text">đủ</span></h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 478" fill="none">
+          <rect x="20" y="14" width="1200" height="52" rx="12" stroke="#34d399" stroke-width="2.5" fill="rgba(52,211,153,.12)"/>
+          <text x="620" y="47" font-size="21" font-weight="800" text-anchor="middle"><tspan fill="#34d399">ĐƯỢC SÁNG TẠO</tspan><tspan fill="#e8edf4"> — nhưng trong phạm vi yêu cầu</tspan></text>
+          <rect x="20" y="86" width="280" height="244" rx="14" stroke="#f87171" stroke-width="2.2" stroke-dasharray="7 6" fill="rgba(248,113,113,.07)"/>
+          <text x="160" y="120" fill="#f87171" font-size="18" font-weight="800" letter-spacing="1.2" text-anchor="middle">THIẾU</text>
+          <text x="160" y="142" fill="#8b9cb3" font-size="12" text-anchor="middle">sáng tạo bớt đi</text>
+          <text x="42" y="180" fill="#ffd9d9" font-size="12.5">&#10007; Bỏ sót một quy tắc</text>
+          <text x="58" y="199" fill="#8b9cb3" font-size="12">màn hình không chặn gì cả</text>
+          <text x="42" y="231" fill="#ffd9d9" font-size="12.5">&#10007; Bỏ sót một bước</text>
+          <text x="58" y="250" fill="#8b9cb3" font-size="12">luồng gãy giữa chừng</text>
+          <text x="42" y="282" fill="#ffd9d9" font-size="12.5">&#10007; Bỏ sót một chức năng</text>
+          <text x="58" y="301" fill="#8b9cb3" font-size="12">người dùng làm không xong việc</text>
+          <rect x="320" y="86" width="600" height="244" rx="16" stroke="#34d399" stroke-width="3" fill="rgba(52,211,153,.09)"/>
+          <text x="620" y="122" fill="#34d399" font-size="19" font-weight="800" letter-spacing="1.2" text-anchor="middle">TRONG PHẠM VI YÊU CẦU</text>
+          <text x="620" y="144" fill="#8b9cb3" font-size="12.5" text-anchor="middle">chỗ này tài liệu không đụng tới — bay thoải mái</text>
+          <text x="356" y="184" fill="#e8edf4" font-size="14.5">Bố cục · chia cột · khoảng trắng</text>
+          <text x="356" y="216" fill="#e8edf4" font-size="14.5">Màu sắc · font · icon</text>
+          <text x="356" y="248" fill="#e8edf4" font-size="14.5">Nút để đâu · bảng hay thẻ</text>
+          <text x="356" y="280" fill="#e8edf4" font-size="14.5">Hiệu ứng · thông báo trông thế nào</text>
+          <text x="620" y="312" fill="#34d399" font-size="13.5" font-weight="700" text-anchor="middle">= CÁCH THỂ HIỆN</text>
+          <rect x="940" y="86" width="280" height="244" rx="14" stroke="#f87171" stroke-width="2.2" stroke-dasharray="7 6" fill="rgba(248,113,113,.07)"/>
+          <text x="1080" y="120" fill="#f87171" font-size="18" font-weight="800" letter-spacing="1.2" text-anchor="middle">THỪA</text>
+          <text x="1080" y="142" fill="#8b9cb3" font-size="12" text-anchor="middle">sáng tạo quá tay</text>
+          <text x="962" y="180" fill="#ffd9d9" font-size="12.5">&#10007; Bịa thêm màn hình</text>
+          <text x="978" y="199" fill="#8b9cb3" font-size="12">không ai yêu cầu, vẫn phải bảo trì</text>
+          <text x="962" y="231" fill="#ffd9d9" font-size="12.5">&#10007; Thêm nút ngoài danh sách</text>
+          <text x="978" y="250" fill="#8b9cb3" font-size="12">không có chức năng nào đỡ lưng</text>
+          <text x="962" y="282" fill="#ffd9d9" font-size="12.5">&#10007; Tự nới quy tắc cho tiện</text>
+          <text x="978" y="301" fill="#8b9cb3" font-size="12">chạy được nhưng sai luật</text>
+          <rect x="20" y="352" width="590" height="84" rx="14" stroke="#f5a623" stroke-width="2.5" fill="rgba(245,166,35,.08)"/>
+          <text x="46" y="388" fill="#f5a623" font-size="24" font-weight="800">ĐÚNG</text>
+          <text x="150" y="381" fill="#e8edf4" font-size="14.5">Làm theo <tspan font-weight="700">quy tắc</tspan> và <tspan font-weight="700">kịch bản</tspan> đã chốt</text>
+          <text x="150" y="404" fill="#8b9cb3" font-size="12.5">không tự nghĩ ra luật riêng, không đổi thứ tự bước</text>
+          <rect x="630" y="352" width="590" height="84" rx="14" stroke="#3b82f6" stroke-width="2.5" fill="rgba(59,130,246,.08)"/>
+          <text x="656" y="388" fill="#7ab3ff" font-size="24" font-weight="800">ĐỦ</text>
+          <text x="730" y="381" fill="#e8edf4" font-size="14.5">Đúng <tspan font-weight="700">danh sách chức năng</tspan> — không hơn, không kém</text>
+          <text x="730" y="404" fill="#8b9cb3" font-size="12.5">đếm vùng trên màn hình, đối chiếu đủ từng dòng</text>
+          <text x="620" y="466" fill="#e8edf4" font-size="16.5" text-anchor="middle">Sáng tạo nằm ở <tspan font-weight="700">cách thể hiện</tspan> — không nằm ở <tspan font-weight="700">phạm vi</tspan>.</text>
+        </svg>
+      </div>
+    
+    </section>
+
+    <section class="slide">
+      <div class="chapter">
+        <span class="cnum">05</span>
+        <p class="chead">Đến lượt các bạn —<br>
+          <span class="accent-text">UC</span> hay <span class="accent-text">FR</span>?</p>
+      </div>
+    
+    </section>
+
+    <section class="slide">
+      <p class="kicker">Thực hành · Câu hỏi 1</p>
+      <div class="qslide">
+        <p class="qtxt">Tạo hoá đơn <span class="accent-text">qua API</span><br>là UC hay FR? Vì sao?</p>
+        <div class="qopt">
+          <div class="qbox uc"><b>UC</b><span>kịch bản sử dụng</span></div>
+          <span class="qor">hay</span>
+          <div class="qbox fr"><b>FR</b><span>chức năng hệ thống</span></div>
+        </div>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <p class="kicker">Thực hành · Trả lời 1</p>
+      <h2>Còn tuỳ — tuỳ <span class="warn">có tác nhân mới hay không</span></h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 416" fill="none">
+          <rect x="420" y="12" width="400" height="50" rx="11" stroke="#8b9cb3" stroke-width="2" fill="rgba(255,255,255,.03)"/>
+          <text x="620" y="43" fill="#e8edf4" font-size="15.5" text-anchor="middle">Tạo hoá đơn qua API</text>
+          <path d="M620 62 V 84" stroke="#8b9cb3" stroke-width="2"/><path d="M620 94 l-8 -14 h16 z" fill="#8b9cb3"/>
+          <rect x="390" y="94" width="460" height="54" rx="11" stroke="#f5a623" stroke-width="2.6" fill="rgba(245,166,35,.11)"/>
+          <text x="620" y="127" fill="#f5a623" font-size="16.5" font-weight="700" text-anchor="middle">Có <tspan letter-spacing="1">TÁC NHÂN MỚI</tspan> không?</text>
+          <path d="M620 148 V 172 M300 172 H940 M300 172 V 188 M940 172 V 188" stroke="#8b9cb3" stroke-width="2"/>
+          <path d="M300 196 l-8 -14 h16 z" fill="#3b82f6"/><path d="M940 196 l-8 -14 h16 z" fill="#3b82f6"/>
+          <text x="352" y="166" fill="#8b9cb3" font-size="13.5" font-weight="700">KHÔNG</text>
+          <text x="900" y="166" fill="#8b9cb3" font-size="13.5" font-weight="700" text-anchor="end">CÓ</text>
+          <rect x="40" y="196" width="520" height="150" rx="13" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,.07)"/>
+          <text x="64" y="222" fill="#8b9cb3" font-size="12.5">Vẫn kế toán đó — chỉ đổi cách gọi</text>
+          <rect x="64" y="236" width="96" height="46" rx="10" stroke="#3b82f6" stroke-width="2.4" fill="rgba(59,130,246,.18)"/>
+          <text x="112" y="267" fill="#7ab3ff" font-size="22" font-weight="800" text-anchor="middle">FR</text>
+          <text x="180" y="256" fill="#e8edf4" font-size="13.5">Một chức năng của <tspan fill="#7ab3ff">INV-UC-002</tspan></text>
+          <text x="180" y="277" fill="#8b9cb3" font-size="12.5">&ldquo;Hệ thống phải cung cấp API tạo hoá đơn…&rdquo;</text>
+          <path d="M64 300 H536" stroke="rgba(139,156,179,.25)" stroke-width="1"/>
+          <path d="M40 368 H1200" stroke="#8b9cb3" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="64" y="324" fill="#8b9cb3" font-size="12.5">Tác nhân không đổi · mục tiêu không đổi · tám bước không đổi</text>
+          <rect x="680" y="196" width="520" height="150" rx="13" stroke="#3b82f6" stroke-width="2.8" fill="rgba(59,130,246,.13)"/>
+          <text x="704" y="222" fill="#8b9cb3" font-size="12.5">Hệ thống ngoài gọi vào: ERP · POS · máy tính tiền</text>
+          <rect x="704" y="236" width="130" height="46" rx="10" stroke="#3b82f6" stroke-width="2.4" fill="rgba(59,130,246,.22)"/>
+          <text x="769" y="267" fill="#7ab3ff" font-size="20" font-weight="800" text-anchor="middle">UC mới</text>
+          <text x="854" y="256" fill="#e8edf4" font-size="13.5">Tác nhân loại <tspan fill="#7ab3ff">External</tspan></text>
+          <text x="854" y="277" fill="#8b9cb3" font-size="12.5">kéo theo cả chùm FR của riêng nó</text>
+          <path d="M704 300 H1176" stroke="rgba(139,156,179,.25)" stroke-width="1"/>
+          <text x="704" y="324" fill="#8b9cb3" font-size="12.5">Luồng lỗi riêng: token hết hạn · gọi trùng · mạng đứt</text>
+          <text x="620" y="400" fill="#e8edf4" font-size="16.5" text-anchor="middle">Đừng hỏi <tspan font-style="italic">&ldquo;làm bằng cách nào&rdquo;</tspan> — hỏi <tspan font-weight="700">&ldquo;có tác nhân mới không&rdquo;</tspan></text>
+        </svg>
+      </div>
+    
+    </section>
+
+    <section class="slide">
+      <p class="kicker">Thực hành · Câu hỏi 2</p>
+      <div class="qslide wide">
+        <p class="qtxt"><span class="warn">Admin</span> ký hoá đơn và <span class="warn">User</span> ký hoá đơn<br>là hai UC hay hai FR? Vì sao?</p>
+        <div class="qopt">
+          <div class="qbox uc"><b>Hai UC</b><span>hai kịch bản riêng</span></div>
+          <span class="qor">hay</span>
+          <div class="qbox fr"><b>Hai FR</b><span>hai chức năng riêng</span></div>
+        </div>
+        <p class="qcue">Nếu là <b>một</b> — thì cái khác nhau nằm ở <b>phần nào</b> của kịch bản?</p>
+      </div>
+    
+    </section>
+
+    <section class="slide dense figslide">
+      <p class="kicker">Thực hành · Trả lời 2</p>
+      <h2>Không phải hai — chỉ là <span class="accent-text">một kịch bản</span></h2>
+      <div class="figwide big">
+        <svg viewBox="0 0 1240 470" fill="none">
+          <rect x="140" y="14" width="300" height="50" rx="11" stroke="#f5a623" stroke-width="2" fill="rgba(245,166,35,.09)"/>
+          <text x="290" y="45" fill="#e8edf4" font-size="15" text-anchor="middle">Admin ký hoá đơn</text>
+          <rect x="800" y="14" width="300" height="50" rx="11" stroke="#f5a623" stroke-width="2" fill="rgba(245,166,35,.09)"/>
+          <text x="950" y="45" fill="#e8edf4" font-size="15" text-anchor="middle">User ký hoá đơn</text>
+          <path d="M290 64 V 84 M950 64 V 84 M290 84 H950 M620 84 V 98" stroke="#8b9cb3" stroke-width="2"/>
+          <path d="M620 108 l-8 -14 h16 z" fill="#3b82f6"/>
+          <rect x="380" y="108" width="480" height="58" rx="12" stroke="#3b82f6" stroke-width="3" fill="rgba(59,130,246,.14)"/>
+          <text x="620" y="134" fill="#7ab3ff" font-size="16" font-weight="700" text-anchor="middle">INV-UC-007 — Ký gửi Cơ quan thuế</text>
+          <text x="620" y="156" fill="#8b9cb3" font-size="12.5" text-anchor="middle">cùng mục tiêu · cùng các bước &#8658; <tspan fill="#e8edf4" font-weight="700">MỘT kịch bản</tspan></text>
+          <rect x="40" y="196" width="560" height="146" rx="13" stroke="#34d399" stroke-width="2.4" fill="rgba(52,211,153,.07)"/>
+          <text x="64" y="222" fill="#34d399" font-size="13.5" font-weight="800" letter-spacing=".6">KHÁC NHAU NẰM Ở ĐÂU?</text>
+          <text x="64" y="245" fill="#e8edf4" font-size="13.5">Ở ô <tspan fill="#34d399" font-weight="700">tiền điều kiện</tspan> — không đẻ ra kịch bản mới</text>
+          <rect x="64" y="258" width="512" height="62" rx="9" fill="#0b0f16" stroke="rgba(52,211,153,.32)" stroke-width="1.3"/>
+          <text x="82" y="281" fill="#c8f7e4" font-size="12" font-family="ui-monospace,monospace">INV-UC-001  Tiền điều kiện: quyền invoice.view</text>
+          <text x="82" y="305" fill="#c8f7e4" font-size="12" font-family="ui-monospace,monospace">INV-UC-004  Tiền điều kiện: quyền invoice.delete</text>
+          <text x="64" y="334" fill="#8b9cb3" font-size="12.5">Luật cấp quyền cho ai là một <tspan fill="#f5a623" font-weight="700">BR</tspan> của module hệ thống</text>
+          <rect x="640" y="196" width="560" height="146" rx="13" stroke="#3b82f6" stroke-width="2.4" fill="rgba(59,130,246,.07)"/>
+          <text x="664" y="222" fill="#7ab3ff" font-size="13.5" font-weight="800" letter-spacing=".6">KHI NÀO MỚI THẬT SỰ LÀ HAI?</text>
+          <text x="664" y="245" fill="#e8edf4" font-size="13.5">Khi <tspan fill="#7ab3ff" font-weight="700">các bước</tspan> khác nhau — không phải khi vai khác nhau</text>
+          <text x="664" y="277" fill="#e8edf4" font-size="12.5">&#8226; Admin ký <tspan font-weight="700">hàng loạt</tspan> nhiều hoá đơn một lúc</text>
+          <text x="664" y="299" fill="#e8edf4" font-size="12.5">&#8226; User ký <tspan font-weight="700">từng cái</tspan> trên màn chi tiết</text>
+          <text x="664" y="330" fill="#8b9cb3" font-size="12.5">Dự án này đã tách thật: <tspan fill="#7ab3ff" font-family="ui-monospace,monospace">INV-UC-009</tspan> ký hàng loạt</text>
+          <rect x="40" y="362" width="1160" height="56" rx="12" stroke="#f87171" stroke-width="2" stroke-dasharray="7 6" fill="rgba(248,113,113,.06)"/>
+          <text x="64" y="386" fill="#f87171" font-size="13" font-weight="700">Nếu nhân mỗi vai một kịch bản:</text>
+          <text x="312" y="386" fill="#e8edf4" font-size="13">5 vai × 15 kịch bản = <tspan fill="#f87171" font-weight="700">75 kịch bản</tspan> nội dung gần như giống hệt</text>
+          <text x="64" y="407" fill="#8b9cb3" font-size="12.5">Sửa một bước phải sửa 5 chỗ — và chắc chắn sẽ sót một chỗ</text>
+          <text x="620" y="456" fill="#e8edf4" font-size="16" text-anchor="middle">Khác <tspan fill="#f5a623" font-weight="700">vai</tspan> &#8594; sửa tiền điều kiện. Khác <tspan fill="#7ab3ff" font-weight="700">bước</tspan> &#8594; mới tách kịch bản.</text>
+        </svg>
+      </div>
+    
+    </section>
+
+    <section class="slide">
+      <div class="chapter">
+        <span class="cnum">06</span>
+        <p class="chead"><span class="accent-text">Bài tập về nhà</span></p>
+      </div>
+    
+    </section>
+
+    <section class="slide dense">
+      <h2>Phân tích module <span class="accent-text">REG — Đăng ký phát hành</span></h2>
+      <div class="four-col">
+        <div class="card">
+          <span class="tag" style="color:#f5a623">Bước 1 · DOC-04</span>
+          <p><b>Mỗi <code>REG-BR</code> đủ sáu phần</b></p>
+          <ol class="parts">
+            <li><b>Mã &amp; tên</b></li>
+            <li><b>Loại · ưu tiên</b></li>
+            <li><b>Trỏ về đâu</b> — <code>FR</code>, <code>UC</code></li>
+            <li><b>Phạm vi áp dụng</b></li>
+            <li><b>Hành vi hệ thống</b> + điều kiện máy đọc được</li>
+            <li><b>Báo lỗi &amp; ngoại lệ</b></li>
+          </ol>
+          <span class="ref">mẫu: slide 14 · <code>INV-BR-01</code></span>
+        </div>
+        <div class="card">
+          <span class="tag">Bước 2 · DOC-05</span>
+          <p><b>Mỗi <code>REG-UC</code> đủ sáu phần</b></p>
+          <ol class="parts">
+            <li><b>Tác nhân</b></li>
+            <li><b>Kích hoạt</b></li>
+            <li><b>Tiền điều kiện</b> — cả quyền</li>
+            <li><b>Hậu điều kiện</b></li>
+            <li><b>Luồng chính</b> — đánh số bước</li>
+            <li><b>Luồng thay thế</b> — nhánh lỗi</li>
+          </ol>
+          <span class="ref">mẫu: slide 16 · <code>INV-UC-002</code></span>
+        </div>
+        <div class="card">
+          <span class="tag">Bước 3 · DOC-06</span>
+          <p><b>Mỗi <code>REG-FR</code> đủ sáu phần</b></p>
+          <ol class="parts">
+            <li><b>Mã &amp; tên</b></li>
+            <li><b>Ưu tiên</b></li>
+            <li><b>Thuộc kịch bản nào</b> — bước mấy</li>
+            <li><b>Chịu quy tắc nào</b></li>
+            <li><b>Câu phát biểu</b> — &ldquo;phải…&rdquo;, một câu</li>
+            <li><b>Nằm ở đâu trên màn hình</b></li>
+          </ol>
+          <span class="ref">mẫu: slide 18 · <code>INV-FR-05</code></span>
+        </div>
+        <div class="card proto">
+          <span class="tag" style="color:#a78bfa">Bước 4 · prototype</span>
+          <p><b>Dựng màn hình cho <code>REG</code></b></p>
+          <ol class="parts">
+            <li><b>REG-UC-001</b> Quản lý mẫu hoá đơn</li>
+            <li><b>REG-UC-002</b> Tờ khai đăng ký NĐ 123</li>
+            <li><b>REG-UC-003</b> Tờ khai đăng ký NĐ 70</li>
+          </ol>
+          <span class="ref">mỗi chức năng phải <b>nhìn thấy được</b> trên màn — soi lại theo slide 19</span>
+        </div>
+      </div>
+      <div class="submit">
+        <div>
+          <span class="snum">&#9312; Tài liệu</span>
+          <p>Danh sách <code>BR</code> · <code>UC</code> · <code>FR</code> — mỗi mục đủ sáu phần.
+            Kèm <b>mối liên quan</b>: quy tắc dùng cho kịch bản nào <span class="muted">(ma trận slide 15)</span>,
+            kịch bản dùng chức năng nào <span class="muted">(slide 17)</span>.</p>
+        </div>
+        <div>
+          <span class="snum">&#9313; Ảnh chụp màn hình</span>
+          <p>Prototype module <code>REG</code> — mỗi màn một ảnh, đặt tên theo mã kịch bản:
+            <code>REG-UC-001.png</code> · <code>REG-UC-002.png</code> · <code>REG-UC-003.png</code>.</p>
+        </div>
+      </div>
+      <p class="note">Buổi 08 lấy chính kết quả này làm đầu vào — viết <b>tiêu chí nghiệm thu</b> (<code>AC</code>),
+        <b>ca kiểm thử</b> (<code>TC</code>) và <b>kế hoạch thực thi</b> (<code>Plan</code>).</p>
+    
     </section>
 
   </div>
@@ -24,12 +1626,63 @@
       <button id="prev" type="button" aria-label="Slide trước">← Trước</button>
     </div>
     <div class="progress" aria-hidden="true">
-      <div id="progress-bar" class="progress-bar" style="width: 100%"></div>
+      <div id="progress-bar" class="progress-bar"></div>
     </div>
-    <span id="counter" class="slide-counter">1 / 1</span>
+    <span id="counter" class="slide-counter"></span>
     <button id="next" type="button" aria-label="Slide tiếp">Tiếp →</button>
   </nav>
 
-  <script src="../_shared/js/slides.js"></script>
+  <script>
+    // Controller học từ buổi 03: điều hướng slide + "hỏi trước → trả lời sau" (.reveal).
+    // Slide không có .reveal chạy y như controller _shared.
+    (function () {
+      const deck = document.getElementById("deck");
+      if (!deck) return;
+      const slides = [...deck.querySelectorAll(".slide")];
+      const prevBtn = document.getElementById("prev");
+      const nextBtn = document.getElementById("next");
+      const counter = document.getElementById("counter");
+      const bar = document.getElementById("progress-bar");
+      let cur = 0;
+
+      const frags = (i) => [...slides[i].querySelectorAll(".reveal")];
+      const shownIn = (i) => frags(i).filter((f) => f.classList.contains("shown")).length;
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle("active", i === cur));
+        if (prevBtn) prevBtn.disabled = cur === 0 && shownIn(cur) === 0;
+        if (nextBtn) nextBtn.disabled = cur === slides.length - 1 && shownIn(cur) === frags(cur).length;
+        if (counter) counter.textContent = `${cur + 1} / ${slides.length}`;
+        if (bar) bar.style.width = `${((cur + 1) / slides.length) * 100}%`;
+      }
+      function next() {
+        const f = frags(cur), shown = shownIn(cur);
+        if (shown < f.length) { f[shown].classList.add("shown"); render(); return; }
+        if (cur < slides.length - 1) { cur++; frags(cur).forEach((x) => x.classList.remove("shown")); render(); }
+      }
+      function prev() {
+        if (shownIn(cur) > 0) { frags(cur)[shownIn(cur) - 1].classList.remove("shown"); render(); return; }
+        if (cur > 0) { cur--; frags(cur).forEach((x) => x.classList.add("shown")); render(); }
+      }
+      function goto(i, revealAll) {
+        cur = Math.max(0, Math.min(i, slides.length - 1));
+        frags(cur).forEach((x) => x.classList.toggle("shown", !!revealAll));
+        render();
+      }
+      prevBtn?.addEventListener("click", prev);
+      nextBtn?.addEventListener("click", next);
+      document.addEventListener("keydown", (e) => {
+        switch (e.key) {
+          case "ArrowRight": case "ArrowDown": case " ": case "PageDown":
+            e.preventDefault(); next(); break;
+          case "ArrowLeft": case "ArrowUp": case "PageUp":
+            e.preventDefault(); prev(); break;
+          case "Home": e.preventDefault(); goto(0, false); break;
+          case "End": e.preventDefault(); goto(slides.length - 1, true); break;
+        }
+      });
+      render();
+    })();
+  </script>
 </body>
 </html>

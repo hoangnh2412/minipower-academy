@@ -57,8 +57,8 @@ AI = trợ lý ra quyết định   ·   Con người = người quyết định
 | **05** | Chuẩn bị môi trường | — | — | Cài xong · dựng nền · chạy được |
 | **06** | Phân tích yêu cầu | **Requirements** | — | 32 tài liệu nháp + bảng truy vết |
 | **07** | Chốt yêu cầu cùng Minipower | **Requirements** — đóng phase | 2 · 3 · 4 *(tự ký)* | Hoàn thiện prototype · tự ký ba cổng |
-| **08** | Kế hoạch thực thi | **Architecture · Planning · Delivery** | — | ADR ×6 · DOC-14 · 15 · 16 |
-| **09** | Chốt kế hoạch thực thi | đóng phần tài liệu | 6 · 7 *(tự ký)* | Sửa · tự ký hai cổng · chạy thử một Epic |
+| **08** | Thiết kế giải pháp | **Architecture · Planning · Delivery** | — | ADR ×6 · DOC-14 · 15 · 16 |
+| **09** | Xây dựng kế hoạch | đóng phần tài liệu | 6 · 7 *(tự ký)* | Sửa · tự ký hai cổng · chạy thử một Epic |
 | **10** | Vibe code & Demo *(150')* | **Delivery** | — | Hoàn thiện sản phẩm |
 
 **Nhịp khoá học:**
@@ -111,7 +111,7 @@ của chính mình. Buổi 10 là buổi duy nhất máy viết code.
 - **Prototype** dựng bằng kit Jarvis — màn hình chạy được, không phải bản vẽ.
 - **Cổng 2 · 3 · 4** — học viên **tự ký ở nhà** khi đã hoàn thiện, **không ghi nợ**.
 
-### Buổi 08 — Kế hoạch thực thi
+### Buổi 08 — Thiết kế giải pháp
 - **Kiến trúc (ADR ×6):** quyết công nghệ và kiến trúc tổng quan — **không đi sâu vào code**.
   Mục quan trọng nhất là **các phương án đã loại**.
 - **Kế hoạch (DOC-14 · 15):** Epic · Story · Task; mỗi Task có dòng **XONG KHI** = danh sách mã tiêu chí;
@@ -120,7 +120,7 @@ của chính mình. Buổi 10 là buổi duy nhất máy viết code.
   Cuối buổi **đếm và ghi lại tổng số ca**.
 - **Bài tập:** làm cả ba. *Chưa ký cổng nào.*
 
-### Buổi 09 — Chốt kế hoạch thực thi
+### Buổi 09 — Xây dựng kế hoạch
 - Chữa bài ba loại tài liệu; phần **ca kiểm thử dừng lâu nhất** — phân biệt **ca âm kỹ thuật**
   và **ca âm nghiệp vụ**.
 - **Cổng 6 · 7** — học viên tự ký. Đây là **cổng cuối trước khi máy viết code**.

@@ -1,5 +1,5 @@
 # Workshop 8
-# Kế hoạch thực thi — kiến trúc, kế hoạch, bộ ca kiểm thử
+# Thiết kế giải pháp — kiến trúc, kế hoạch, bộ ca kiểm thử
 
 > **Giai đoạn 2 (raw).** **⚠️ Repo tham khảo và repo demo chỉ dùng để soạn — không bê vào slide.**
 
