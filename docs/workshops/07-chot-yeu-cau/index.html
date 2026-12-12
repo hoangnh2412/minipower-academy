@@ -404,6 +404,22 @@
     .submit .snum{color:#34d399;font-weight:800;font-size:clamp(.95rem,1.7vw,1.2rem)}
     .submit p{margin:.25rem 0 0;color:var(--slide-text);
       font-size:clamp(.8rem,1.45vw,1rem);line-height:1.42}
+
+    /* Link sang trang bài tập */
+    .hwlink{margin:.85rem 0 0;max-width:1480px;width:100%;text-align:center}
+    .hwlink a{display:inline-flex;align-items:center;gap:.55rem;
+      padding:.6rem 1.3rem;border-radius:999px;text-decoration:none;
+      border:1px solid var(--slide-accent);background:rgba(59,130,246,.14);
+      color:var(--slide-accent);font-weight:700;
+      font-size:clamp(.88rem,1.6vw,1.1rem);transition:background .15s}
+    .hwlink a:hover{background:rgba(59,130,246,.26)}
+    .hwlink a span{color:var(--slide-muted);font-weight:400}
+
+    /* Link bài tập trên thanh điều hướng deck */
+    .home-link.hw{display:inline-block;padding:.22rem .7rem;border-radius:999px;
+      border:1px solid rgba(59,130,246,.45);background:rgba(59,130,246,.1);
+      color:var(--slide-accent);font-weight:600}
+    .home-link.hw:hover{border-color:var(--slide-accent);background:rgba(59,130,246,.22)}
   </style>
 </head>
 <body>
@@ -1613,6 +1629,7 @@
             <code>REG-UC-001.png</code> · <code>REG-UC-002.png</code> · <code>REG-UC-003.png</code>.</p>
         </div>
       </div>
+      <p class="hwlink"><a href="homework.html">&#128221; Mở trang bài tập <span>— đủ bốn bước, checklist nộp bài, ghi chú tự lưu</span></a></p>
       <p class="note">Buổi 08 lấy chính kết quả này làm đầu vào — viết <b>tiêu chí nghiệm thu</b> (<code>AC</code>),
         <b>ca kiểm thử</b> (<code>TC</code>) và <b>kế hoạch thực thi</b> (<code>Plan</code>).</p>
     
@@ -1623,6 +1640,7 @@
   <nav class="deck-controls" aria-label="Điều hướng slide">
     <div>
       <a class="home-link" href="../../index.html">← Trang chủ</a>
+      <a class="home-link hw" href="homework.html">&#128221; Bài tập</a>
       <button id="prev" type="button" aria-label="Slide trước">← Trước</button>
     </div>
     <div class="progress" aria-hidden="true">

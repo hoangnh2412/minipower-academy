@@ -117,7 +117,9 @@ Cả lớp cùng một module để **chấm chung và so bài của nhau**.
 
 ## 8. Bài tập về nhà
 
-Trang riêng: `docs/workshops/07-chot-yeu-cau/homework.html`.
+Trang riêng: `docs/workshops/07-chot-yeu-cau/homework.html`. **Ba lối vào:**
+nút 📝 trên thanh điều hướng của deck *(bấm được từ bất kỳ slide nào)* ·
+nút lớn ở slide 28 · thẻ buổi 07 trên trang chủ.
 
 **Bốn bước** — ba bước tài liệu + một bước prototype:
 

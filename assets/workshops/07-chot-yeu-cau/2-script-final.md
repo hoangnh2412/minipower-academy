@@ -966,6 +966,10 @@ vì đó đúng là chỗ buổi hôm nay dạy, và cũng là chỗ tài liệu
 `REG-UC-001.png` · `REG-UC-002.png` · `REG-UC-003.png`. Đặt tên như vậy để lúc chữa bài
 mở ảnh ra là đối chiếu thẳng được với kịch bản — không phải đoán ảnh nào ứng với cái gì.
 
+*(Chỉ nút xanh.)* **Đề bài đầy đủ nằm ở trang bài tập** — bấm nút trên slide, hoặc vào
+trang chủ khoá học, thẻ buổi 07, nút **📝 Bài tập về nhà**. Trong đó có đủ bốn bước,
+checklist nộp bài và ô ghi chú **tự lưu trên máy các bạn**.
+
 **Dặn.** Buổi 08 lấy chính kết quả này làm đầu vào — từ đó viết **tiêu chí nghiệm thu** `AC`,
 **ca kiểm thử** `TC` và **kế hoạch thực thi** `Plan`.
 

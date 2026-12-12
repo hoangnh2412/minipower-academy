@@ -2,6 +2,9 @@
 
 > Bản đồ **28 slide** của deck `docs/workshops/07-chot-yeu-cau/index.html`.
 > **17 sơ đồ SVG · 1 lưới làn đặc tả · 1 khối trích dẫn · 0 hộp rủi ro**
+>
+> **Lối vào bài tập — ba chỗ:** nút 📝 trên **thanh điều hướng** *(mọi slide)* ·
+> nút lớn trên **slide 28** · thẻ buổi 07 trên **trang chủ**.
 
 ## Trục của buổi *(chốt 2026-12-12)*
 
@@ -123,7 +126,7 @@ hình"* thành thứ nhìn thấy được.
 | 25 | **Thực hành 2** 🔑 | `.qslide wide` — **chỉ câu hỏi** + hai ô chọn | *Admin ký / User ký — **hai UC hay hai FR**?* |
 | 26 | **Trả lời 2** 🔑 | **sơ đồ chụm** + hai thẻ + dải cảnh báo | **cả hai đều sai** → một `INV-UC-007` · khác ở **tiền điều kiện** · ngoại lệ `INV-UC-009` · 5×15 = **75 bản sao** |
 | 27 | **Mở chương 06** | `.chapter` — số viền rỗng cỡ đại | **"Bài tập về nhà"** |
-| 28 | **Phân tích module `REG`** | **4 thẻ ngang bằng** (3 tài liệu + 1 tím prototype) · **2 ô nộp bài** *(không nhãn — slide 27 đã nói)* | **Cả lớp cùng module `REG`** · mỗi bước trỏ về slide mẫu **14 · 16 · 18** · bước 4 **dựng màn hình** · nộp **① danh sách + mối liên quan ② ảnh chụp prototype** · dẫn sang buổi 08: `AC` · `TC` · `Plan` |
+| 28 | **Phân tích module `REG`** | **4 thẻ ngang bằng** (3 tài liệu + 1 tím prototype) · **2 ô nộp bài** · **nút sang `homework.html`** *(không nhãn — slide 27 đã nói)* | **Cả lớp cùng module `REG`** · mỗi bước trỏ về slide mẫu **14 · 16 · 18** · bước 4 **dựng màn hình** · nộp **① danh sách + mối liên quan ② ảnh chụp prototype** · dẫn sang buổi 08: `AC` · `TC` · `Plan` |
 
 ## Slide cần chậm lại
 
