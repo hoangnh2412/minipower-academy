@@ -1,6 +1,6 @@
 # Giai đoạn 2b — Kịch bản biên tập (Final script)
 
-> Lời giảng cho **deck 28 slide** — `docs/workshops/07-chot-yeu-cau/index.html`.
+> Lời giảng cho **deck 29 slide** — `docs/workshops/07-chot-yeu-cau/index.html`.
 > Số slide `[n]` phải **khớp deck**.
 >
 > **Trục của buổi — chốt 2026-12-12.** Mở bằng **phản biện của học viên**, rồi trả lời bằng
@@ -18,10 +18,10 @@
 > **Mỏ neo:** Minipower **v1.0.0** · tài liệu thật trên `minipower-work/einvoice-sample`,
 > module mẫu `invoice`, module bài tập `register`. Mọi mã và số dòng đều đối chiếu được.
 >
-> **17 sơ đồ · 1 khối trích dẫn (Anthropic, kèm bản dịch) · 0 hộp rủi ro**
+> **18 sơ đồ · 1 khối trích dẫn (Anthropic, kèm bản dịch) · 0 hộp rủi ro**
 >
-> **Ngân sách:** Mở 3' · P1 10' · P2 32' · P3 32' · Chốt 12' · Thực hành 16' · Giao việc 6'
-> = **111 phút** — vừa khít 2 tiếng.
+> **Ngân sách:** Mở 6' · P1 8' · P2 28' · P3 38' · Chốt 10' · Thực hành 16' · Giao việc 6'
+> = **112 phút** — còn ~8' đệm trong khung 2 tiếng.
 
 ---
 
@@ -33,7 +33,7 @@ Chào mọi người. Hôm nay mình gọi tên **ba thứ** đã dùng suốt t
 
 ---
 
-## Mở đầu — lộ trình *(≈3 phút)*
+## Mở đầu — lộ trình và tổng kết *(≈6 phút · 3 slide)*
 
 ### [2] Lộ trình khoá học — chúng ta đang ở đâu?
 
@@ -50,13 +50,44 @@ Hôm nay các bạn *viết* nó.
 Thẻ vàng bên cạnh là buổi 08 — **thiết kế giải pháp**. Nó ăn thẳng sản phẩm của hôm nay làm đầu vào.
 Nên buổi này làm ẩu thì buổi sau phải quay lại sửa.
 
+
+### [3] Sáu buổi vừa rồi, **chúng ta đã có gì**
+
+*(Sáu dòng xanh có dấu tích, mỗi dòng một buổi. Dưới là hai hộp: xanh — đã có trong tay,
+vàng gạch đứt — còn thiếu.)*
+
+Trước khi vào bài, điểm lại **sáu buổi đã đi qua** — không phải để ôn, mà để thấy
+**hôm nay nối vào đâu**.
+
+| Buổi | Đã có gì | Loại |
+|---|---|---|
+| 01 | Hiểu AI đổi cuộc chơi quản lý dự án thế nào | nhận thức |
+| 02 | Đi hết 17 chặng vòng đời một dự án | nhận thức |
+| 03 | Biết vì sao AI bịa, và cách cho đủ ngữ cảnh | kỹ năng |
+| 04 | Soi ba tài liệu đầu dự án bằng chính Minipower | kỹ năng |
+| 05 | Dựng nền — không gõ dòng code nào | công cụ |
+| 06 | Đọc tài liệu có sẵn → **prototype bấm được** | **sản phẩm** |
+
+*(Chỉ hộp xanh.)* **Thành quả cụ thể nhất là buổi 06.** Cả lớp có **một prototype bấm được**,
+dựng từ tài liệu có sẵn, trong **vài tiếng** — cách cũ mất vài tuần. Đó là thứ mang đi khoe được.
+
+*(Chỉ hộp vàng.)* **Nhưng có một chỗ trống.** Buổi 06 tài liệu đã nằm sẵn đó — các bạn **đọc**
+rồi dựng. Chưa ai hỏi: **tài liệu đó ai viết, viết ra sao?** Và câu quan trọng hơn:
+**nếu tới lượt mình viết thì bắt đầu từ đâu?**
+
+Đúng chỗ trống đó là việc của hôm nay.
+
+> Để ý cột bên phải: sáu buổi đi từ **nhận thức** → **kỹ năng** → **công cụ** → **sản phẩm**.
+> Hôm nay quay lại một bậc — về **kỹ năng**, nhưng là kỹ năng để **tự tạo ra đầu vào**
+> cho sản phẩm, thay vì nhận sẵn.
+
 ---
 
-## Phần 1 — Câu hỏi mở màn *(≈10 phút)*
+## Phần 1 — Câu hỏi mở màn *(≈8 phút · 2 slide)*
 
-### [3] Câu hỏi mở màn
+### [4] Câu hỏi mở màn
 
-*(Slide mở chương — cùng style với slide 5: số **01** viền rỗng cỡ đại, dưới là câu hỏi. Không còn gì khác.)*
+*(Slide mở chương — cùng style với slide 6: số **01** viền rỗng cỡ đại, dưới là câu hỏi. Không còn gì khác.)*
 
 > **"Tôi làm prototype cứ thoải mái sáng tạo, tại sao phải làm nhiều tài liệu vậy?"**
 
@@ -64,7 +95,7 @@ Nên buổi này làm ẩu thì buổi sau phải quay lại sửa.
 
 Tôi cũng từng nghĩ. Và hôm nay cả buổi là để trả lời đúng câu đó.
 
-### [4] Bốn bộ công cụ — cùng một luật *(slide không có tiêu đề)*
+### [5] Bốn bộ công cụ — cùng một luật *(slide không có tiêu đề)*
 
 *(Sơ đồ: bốn bộ công cụ, bốn hàng. Vạch đứt dọc chia "tài liệu" bên trái, "code" bên phải.)*
 
@@ -99,9 +130,9 @@ Và Anthropic nói thẳng trong tài liệu hướng dẫn Claude Code:
 
 ---
 
-## Phần 2 — Luồng tài liệu ra prototype *(≈32 phút)*
+## Phần 2 — Luồng tài liệu ra prototype *(≈28 phút · 6 slide)*
 
-### [5] Mở chương — &ldquo;đặc tả trước&rdquo; là những tài liệu nào?
+### [6] Mở chương — &ldquo;đặc tả trước&rdquo; là những tài liệu nào?
 
 *(Slide mở chương: số **02** viền rỗng cỡ đại, dưới là một câu hỏi. Không có gì khác.)*
 
@@ -115,7 +146,7 @@ chỉ là **biết tờ nào đẻ ra tờ nào**.
 
 ---
 
-### [6] Ba tài liệu mở đầu một dự án
+### [7] Ba tài liệu mở đầu một dự án
 
 *(Sơ đồ: `DOC-01` và `DOC-02` bên trái, mũi tên hội tụ vào `DOC-03 BRD` bên phải — hộp to nhất.)*
 
@@ -153,7 +184,7 @@ Ba câu đó trả lời được thì các bạn **đọc BRD xong**. Không tr
 
 Giờ mở BRD ra xem nó có gì.
 
-### [7] BRD gồm những gì?
+### [8] BRD gồm những gì?
 
 *(Sơ đồ: 12 mục của BRD, mục đi tiếp xuống tô xanh, mục bối cảnh tô xám.)*
 
@@ -185,7 +216,7 @@ mười một mục còn lại chia nhau nửa kia.
 > Để ý §10 **Câu hỏi mở** — `Q-01` đến `Q-05`, những thứ khảo sát xong vẫn chưa rõ.
 > BRD **không giấu chỗ chưa biết**, nó ghi ra. Đó là cách làm đúng.
 
-### [8] Từ tài liệu yêu cầu đến **màn hình**, phải đi qua ba thứ
+### [9] Từ tài liệu yêu cầu đến **màn hình**, phải đi qua ba thứ
 
 *(Sơ đồ: `DOC-03 BRD` trên cùng → chẻ thành `BR` · `UC` · `FR` → chụm lại thành `PROTOTYPE`.)*
 
@@ -229,7 +260,7 @@ Ba mũi tên này là bản đồ. Nhưng bản đồ không tự vẽ ra — **
 
 ---
 
-### [9] **Bộ câu hỏi** mang đi khai thác — mỗi thứ ba câu
+### [10] **Bộ câu hỏi** mang đi khai thác — mỗi thứ ba câu
 
 *(Sơ đồ: hai hộp bên trái · một hộp bên phải · mỗi hộp ba câu hỏi · đường gạch đứt vòng ngược lại. Không còn nhãn ① ②.)*
 
@@ -322,9 +353,9 @@ Nhưng đi trên **module nào**? BRD có tới chín — nên chốt phạm vi 
 
 ---
 
-## Phần 3 — Ví dụ trên dự án thật *(≈32 phút)*
+## Phần 3 — Ví dụ trên dự án thật *(≈38 phút · 9 slide)*
 
-### [10] Mở chương — ví dụ trên dự án thật
+### [11] Mở chương — ví dụ trên dự án thật
 
 *(Slide mở chương: số **03** viền rỗng cỡ đại, dưới là câu hỏi
 **"Dự án thật khai thác BR · UC · FR thế nào?"**)*
@@ -340,7 +371,7 @@ quy tắc trước, rồi kịch bản, rồi chức năng.
 
 ---
 
-### [11] **BRD** chia sản phẩm thành chín module — và chức năng của từng cái
+### [12] **BRD** chia sản phẩm thành chín module — và chức năng của từng cái
 
 *(Sơ đồ: chín thẻ module, mỗi thẻ có số chức năng. Bốn thẻ mờ = ngoài MVP.)*
 
@@ -376,7 +407,7 @@ Phần còn lại của buổi mổ đúng module này, theo đúng thứ tự v
 
 ---
 
-### [12] Quy trình **đăng ký và phát hành hoá đơn**
+### [13] Quy trình **đăng ký và phát hành hoá đơn**
 
 *(Sơ đồ làn: bốn băng ngang `SYS` · `REG` · `INV` · `TXN`, các hộp bước nối nhau bậc thang
 từ trên xuống. Nhánh đỏ gạch đứt là đường lỗi.)*
@@ -414,7 +445,7 @@ prototype sẽ không có màn hình cho tình huống đó.
 
 ---
 
-### [13] Module hoá đơn có những quy tắc **(BR)** nào — và chúng từ đâu ra
+### [14] Module hoá đơn có những quy tắc **(BR)** nào — và chúng từ đâu ra
 
 *(Sơ đồ hai cột: trái 4 quy tắc BRD · phải 8 quy tắc `DOC-04`.)*
 
@@ -473,7 +504,7 @@ Nguồn ③ đáng nhấn nhất: `INV-BR-08` *"ký gửi bắt buộc CTS"* là
 *(Chỉ vào vạch đỏ ở `INV-BR-07` và `INV-BR-08`.)* Còn **đây** mới là lỗi: hai mã này **vắng mặt
 trong bảng truy vết** — mình sẽ gặp lại chúng ở cuối buổi.
 
-### [14] Một **quy tắc nghiệp vụ (BR)** gồm những phần nào?
+### [15] Một **quy tắc nghiệp vụ (BR)** gồm những phần nào?
 
 *(Sơ đồ: dải tím gạch đứt trên cùng là dòng BRD gốc · băng vàng `INV-BR-01` ·
 bốn thẻ · hộp vàng hành vi hệ thống · hộp đỏ báo lỗi và ngoại lệ.)*
@@ -521,7 +552,7 @@ ngoài phạm vi, nên hiện tại chỉ chặn sửa, chưa có luồng thay t
 **Chốt.** Một dòng trong BRD, chẻ ra sáu phần, thành **một nút bị làm mờ** có lý do,
 có điều kiện, có thông báo. Viết đủ sáu phần thì máy thi hành được — thiếu thì chỉ là một câu mô tả.
 
-### [15] Quy tắc **(BR)** dùng cho những kịch bản **(UC)** nào?
+### [16] Quy tắc **(BR)** dùng cho những kịch bản **(UC)** nào?
 
 *(Ma trận 8 hàng × 5 cột. Hàng = quy tắc, cột = kịch bản, chấm tròn = có liên quan.
 Cột `INV-UC-002` viền vàng, hàng `INV-BR-06` viền xanh, hàng `INV-BR-05` nền đỏ nhạt.)*
@@ -551,7 +582,7 @@ ghi lại để phase sau dùng.
 
 ---
 
-### [16] Một **kịch bản sử dụng (UC)** gồm những phần nào?
+### [17] Một **kịch bản sử dụng (UC)** gồm những phần nào?
 
 *(Sơ đồ: băng `INV-UC-002` trên cùng · bốn thẻ tím · hộp xanh tám bước · hộp đỏ gạch đứt bốn nhánh.)*
 
@@ -590,7 +621,7 @@ Khi viết `DOC-05` cho module của mình, cứ điền đủ sáu ô này cho 
 
 ---
 
-### [17] Một kịch bản **(UC)** sử dụng những chức năng **(FR)** nào?
+### [18] Một kịch bản **(UC)** sử dụng những chức năng **(FR)** nào?
 
 *(Sơ đồ: trái 8 bước của `INV-UC-002` · phải 5 chức năng `DOC-06`.)*
 
@@ -625,7 +656,7 @@ nghiệp vụ cũng ràng buộc. Chỉ cần **không ngược lại** — có 
 
 ---
 
-### [18] Một **chức năng (FR)** gồm những phần nào?
+### [19] Một **chức năng (FR)** gồm những phần nào?
 
 *(Sơ đồ: dải tím gạch đứt là ô BRD gốc · băng xanh `INV-FR-05` · bốn thẻ ·
 hộp xanh câu phát biểu · hộp xanh lá danh sách ô nhập.)*
@@ -644,7 +675,7 @@ Khép bộ ba. Quy tắc mổ rồi, kịch bản mổ rồi — giờ mổ **m�
 | **Thuộc kịch bản nào** | Người dùng gặp lúc nào? | `INV-UC-002` — **bước 6** |
 | **Chịu quy tắc nào** | Luật nào ràng buộc? | `INV-BR-07` — tính tiền dòng hàng hoá |
 
-Hai thẻ cuối chính là **hai cột cuối** của bảng `DOC-06` mà slide 9 đã nhắc. Đây là chỗ
+Hai thẻ cuối chính là **hai cột cuối** của bảng `DOC-06` mà slide 10 đã nhắc. Đây là chỗ
 chức năng **trả nợ** cho kịch bản và quy tắc — điền được hai ô này nghĩa là nó có chỗ đứng thật.
 
 **Hộp xanh — câu phát biểu.** Mỗi chức năng viết bằng **đúng một câu**, bắt đầu bằng
@@ -667,7 +698,7 @@ và lúc ghép lại mới phát hiện lệch.
 
 ---
 
-### [19] **BR · UC · FR** trên giao diện màn hình
+### [20] **BR · UC · FR** trên giao diện màn hình
 
 *(Sơ đồ ba cột, mỗi cột một mô phỏng màn hình.)*
 
@@ -723,9 +754,9 @@ bằng cảm giác; từ nay dựng xong thì **soi lại bằng ba lớp** — 
 ---
 
 
-## Chốt buổi *(≈12 phút)*
+## Chốt buổi *(≈10 phút · 2 slide)*
 
-### [20] Mở chương — chốt buổi
+### [21] Mở chương — chốt buổi
 
 *(Slide mở chương: số **04** viền rỗng cỡ đại, dưới là câu hỏi
 **"Vậy có được thoải mái sáng tạo không?"**)*
@@ -743,7 +774,7 @@ tám quy tắc, một ma trận — chắc có người đang nghĩ *"thế là 
 *(Chờ một nhịp rồi sang slide sau.)* Có. Nhưng **không phải ở mọi chỗ**.
 
 
-### [21] Được — nhưng phải **đúng** và **đủ**
+### [22] Được — nhưng phải **đúng** và **đủ**
 
 *(Sơ đồ: băng xanh trên cùng · ba cột THIẾU — TRONG PHẠM VI — THỪA · hai thẻ ĐÚNG và ĐỦ.)*
 
@@ -779,9 +810,9 @@ thì chỉ cần sửa CSS.
 
 ---
 
-## Thực hành *(≈16 phút)*
+## Thực hành *(≈16 phút · 5 slide)*
 
-### [22] Mở chương — đến lượt các bạn
+### [23] Mở chương — đến lượt các bạn
 
 *(Slide mở chương: số **05** viền rỗng cỡ đại, dưới là câu hỏi **"Đến lượt các bạn — UC hay FR?"**)*
 
@@ -794,7 +825,7 @@ thật tôi gặp đi gặp lại** khi duyệt tài liệu. Các bạn chọn, 
 
 ---
 
-### [23] Thực hành 1 — Tạo hoá đơn **qua API** là UC hay FR?
+### [24] Thực hành 1 — Tạo hoá đơn **qua API** là UC hay FR?
 
 *(Slide chỉ có câu hỏi cỡ đại và hai ô `UC` / `FR`. Không có gợi ý gì khác.)*
 
@@ -807,7 +838,7 @@ lần sau gặp ca khác vẫn sai.
 
 ---
 
-### [24] Trả lời 1 — còn tuỳ, tuỳ **có tác nhân mới hay không**
+### [25] Trả lời 1 — còn tuỳ, tuỳ **có tác nhân mới hay không**
 
 *(Sơ đồ cây: câu hỏi → hộp vàng "Có TÁC NHÂN MỚI không?" → hai nhánh KHÔNG / CÓ.
 Slide chỉ có cây quyết định và câu chốt.)*
@@ -840,7 +871,7 @@ Mở `DOC-05` phần Actor Catalog:
 
 **Mang về một câu:** đừng hỏi *"làm bằng cách nào"* — hỏi **"có tác nhân mới không"**.
 
-### [25] Thực hành 2 — **Admin** ký và **User** ký: hai UC hay hai FR?
+### [26] Thực hành 2 — **Admin** ký và **User** ký: hai UC hay hai FR?
 
 *(Slide chỉ có câu hỏi cỡ đại và hai ô "Hai UC" / "Hai FR".)*
 
@@ -851,7 +882,7 @@ Câu thứ hai. Lần này tôi cho hai lựa chọn — **hai `UC`** hay **hai 
 *(Nghe vài lý do rồi sang slide sau.)*
 
 
-### [26] Trả lời 2 — không phải hai, chỉ là **một kịch bản**
+### [27] Trả lời 2 — không phải hai, chỉ là **một kịch bản**
 
 *(Sơ đồ: hai hộp vàng chụm vào một hộp xanh `INV-UC-007` · hai thẻ giải thích ·
 dải đỏ cảnh báo nhân bản.)*
@@ -889,9 +920,9 @@ Và dự án này **đã tách thật**: `INV-UC-009` ký hoá đơn hàng loạ
 
 ---
 
-## Giao việc *(≈6 phút)*
+## Giao việc *(≈6 phút · 2 slide)*
 
-### [27] Mở chương — **Bài tập về nhà**
+### [28] Mở chương — **Bài tập về nhà**
 
 *(Slide mở chương: số **06** viền rỗng cỡ đại, dưới là ba chữ **"Bài tập về nhà"**.)*
 
@@ -905,7 +936,7 @@ Và tôi nói trước phần hay bị xem nhẹ: **không chỉ nộp danh sác
 ---
 
 
-### [28] Phân tích module **REG — Đăng ký phát hành**
+### [29] Phân tích module **REG — Đăng ký phát hành**
 
 *(Slide không có nhãn "Bài tập về nhà" — slide trước đã nói rồi.
 **Bốn thẻ ngang bằng nhau**: ba thẻ tài liệu + thẻ tím prototype. Dưới là **hai ô nộp bài** ① ②.)*
@@ -916,18 +947,18 @@ Chung một module thì chấm chung được, và so bài của nhau cũng dễ
 **Ba bước, mỗi bước bám đúng một slide trong buổi hôm nay.** Không phải sáng tác —
 **điền vào khuôn đã cho**.
 
-**Bước 1 — `DOC-04`, quy tắc.** Mỗi `REG-BR` viết đủ **sáu phần** y như `INV-BR-01` ở **slide 14**:
+**Bước 1 — `DOC-04`, quy tắc.** Mỗi `REG-BR` viết đủ **sáu phần** y như `INV-BR-01` ở **slide 15**:
 mã và tên · loại và ưu tiên · trỏ về đâu · phạm vi áp dụng · hành vi hệ thống kèm
 **điều kiện máy đọc được** · báo lỗi và ngoại lệ.
 Phần thứ năm là phần tốn công nhất và cũng là phần phân biệt **một quy tắc** với
 **một câu mô tả** — nhớ khối `IF / THEN` các bạn vừa xem.
 
-**Bước 2 — `DOC-05`, kịch bản.** Mỗi `REG-UC` điền đủ **sáu phần** như `INV-UC-002` ở **slide 16**:
+**Bước 2 — `DOC-05`, kịch bản.** Mỗi `REG-UC` điền đủ **sáu phần** như `INV-UC-002` ở **slide 17**:
 tác nhân · kích hoạt · tiền điều kiện · hậu điều kiện · luồng chính đánh số · luồng thay thế.
 Hai chỗ hay sót: **tiền điều kiện** — đừng quên cả quyền, như bài thực hành 2 vừa rồi;
 và **luồng thay thế** — nhánh lỗi, nhánh bỏ dở, chỗ tốn tiền nhất nếu quên.
 
-**Bước 3 — `DOC-06`, chức năng.** Mỗi `REG-FR` kiểm đủ **sáu phần** như `INV-FR-05` ở **slide 18**:
+**Bước 3 — `DOC-06`, chức năng.** Mỗi `REG-FR` kiểm đủ **sáu phần** như `INV-FR-05` ở **slide 19**:
 mã và tên · ưu tiên · thuộc kịch bản nào, bước mấy · chịu quy tắc nào · **câu phát biểu
 "Hệ thống phải…", đúng một câu** · nằm ở đâu trên màn hình.
 
@@ -944,7 +975,7 @@ Module `REG` có ba kịch bản, nên **ít nhất ba màn hình**:
 `REG-UC-001` quản lý mẫu hoá đơn · `REG-UC-002` tờ khai đăng ký NĐ 123 ·
 `REG-UC-003` tờ khai đăng ký NĐ 70.
 
-Và nhớ luật ở slide 19: **mỗi chức năng phải nhìn thấy được trên màn**. Dựng xong thì soi ngược —
+Và nhớ luật ở slide 20: **mỗi chức năng phải nhìn thấy được trên màn**. Dựng xong thì soi ngược —
 đếm vùng trên màn hình, đối chiếu đủ từng `REG-FR` chưa. Thiếu vùng nào thì hoặc quên dựng,
 hoặc chức năng đó thừa ngay từ đầu.
 
@@ -956,8 +987,8 @@ hoặc chức năng đó thừa ngay từ đầu.
 - Danh sách `UC` — đủ sáu phần mỗi cái.
 - Danh sách `FR` — đủ sáu phần mỗi cái.
 - Và phần quan trọng nhất: **mối liên quan giữa chúng.**
-  Quy tắc nào dùng cho kịch bản nào *(vẽ ma trận như **slide 15**)* ·
-  kịch bản nào dùng chức năng nào *(như **slide 17**)* · mỗi chức năng chịu quy tắc nào.
+  Quy tắc nào dùng cho kịch bản nào *(vẽ ma trận như **slide 16**)* ·
+  kịch bản nào dùng chức năng nào *(như **slide 18**)* · mỗi chức năng chịu quy tắc nào.
 
 Ba danh sách rời thì ai cũng làm được. **Phần nối chúng lại mới là phần tính điểm** —
 vì đó đúng là chỗ buổi hôm nay dạy, và cũng là chỗ tài liệu hay hỏng nhất.
@@ -981,7 +1012,7 @@ Làm cẩu thả hôm nay thì buổi 08 phải quay về sửa, mất gấp đ�
 
 # GHI CHÚ CHO ANH HOÀNG
 
-1. **Deck 28 slide · 17 sơ đồ.** Mọi mã (`INV-BR-01`, `INV-UC-002`, `REG-FR-02`…) và mọi con số
+1. **Deck 29 slide · 18 sơ đồ.** Mọi mã (`INV-BR-01`, `INV-UC-002`, `REG-FR-02`…) và mọi con số
  đều lấy từ `minipower-work/einvoice-sample` — lớp mở file ra đối chiếu được, không phải tin lời giảng.
 
 2. **Sáu chương, mỗi chương một slide số lớn.** `01` câu hỏi · `02` phương pháp · `03` ví dụ thật ·

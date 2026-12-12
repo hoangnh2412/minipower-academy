@@ -1,7 +1,7 @@
 # Giai đoạn 1 — Ý tưởng & mục tiêu (Concept)
 
 > **Buổi 07 — Chốt yêu cầu cùng Minipower** · slug `07-chot-yeu-cau`
-> Chốt bản này **2026-12-12**. Deck thực tế: **28 slide · 17 sơ đồ**.
+> Chốt bản này **2026-12-12**. Deck thực tế: **29 slide · 18 sơ đồ**.
 > Mỏ neo: Minipower **v1.0.0** · dự án `minipower-work/einvoice-sample`.
 
 ---
@@ -67,12 +67,13 @@ Không yêu cầu biết nghiệp vụ hoá đơn điện tử — mọi ví d�
 Mỗi chương mở bằng một slide số lớn viền rỗng, nên lớp nhận ra nhịp mới ngay.
 
 ```
-01  "Làm prototype cứ thoải mái sáng tạo, sao phải nhiều tài liệu?"   slide 3–4
-02  "Đặc tả trước" — với Minipower là những tài liệu nào?             slide 5–10
-03  Dự án thật khai thác BR · UC · FR thế nào?                        slide 11–19
-04  Vậy có được thoải mái sáng tạo không?                             slide 20–21
-05  Đến lượt các bạn — UC hay FR?                                     slide 22–26
-06  Bài tập về nhà                                                    slide 27–28
+00  Lộ trình + tổng kết sáu buổi đã qua                               slide 1–3
+01  "Làm prototype cứ thoải mái sáng tạo, sao phải nhiều tài liệu?"   slide 4–5
+02  "Đặc tả trước" — với Minipower là những tài liệu nào?             slide 6–11
+03  Dự án thật khai thác BR · UC · FR thế nào?                        slide 12–20
+04  Vậy có được thoải mái sáng tạo không?                             slide 21–22
+05  Đến lượt các bạn — UC hay FR?                                     slide 23–27
+06  Bài tập về nhà                                                    slide 28–29
 ```
 
 **Câu hỏi chương 01 treo suốt buổi**, tới chương 04 mới trả lời — và trả lời bằng đúng cụm từ
@@ -81,7 +82,7 @@ của nó: *"được sáng tạo, nhưng trong phạm vi yêu cầu; không th�
 ### Mạch Phần 3 cố ý đối xứng
 
 ```
-mổ BR [14] → nối BR→UC [15] → mổ UC [16] → nối UC→FR [17] → mổ FR [18] → gộp cả ba [19]
+mổ BR [14] → nối BR→UC [15] → mổ UC [17] → nối UC→FR [18] → mổ FR [19] → gộp cả ba [20]
 ```
 
 Ba slide mổ dùng **chung một khuôn**: bốn thẻ trên, hai hộp dưới. Nói rõ điều đó ở slide 14 thì
@@ -124,9 +125,9 @@ nút lớn ở slide 28 · thẻ buổi 07 trên trang chủ.
 **Bốn bước** — ba bước tài liệu + một bước prototype:
 
 1. `DOC-04` — mỗi `REG-BR` viết đủ sáu phần *(mẫu slide 14)*
-2. `DOC-05` — mỗi `REG-UC` điền đủ sáu phần *(mẫu slide 16)*
-3. `DOC-06` — mỗi `REG-FR` kiểm đủ sáu phần *(mẫu slide 18)*
-4. **Dựng màn hình** cho ba kịch bản `REG-UC-001…003` *(soi lại theo slide 19)*
+2. `DOC-05` — mỗi `REG-UC` điền đủ sáu phần *(mẫu slide 17)*
+3. `DOC-06` — mỗi `REG-FR` kiểm đủ sáu phần *(mẫu slide 19)*
+4. **Dựng màn hình** cho ba kịch bản `REG-UC-001…003` *(soi lại theo slide 20)*
 
 **Nộp hai phần:** ① ba file tài liệu kèm **bảng mối liên quan** · ② ảnh chụp prototype,
 đặt tên theo mã kịch bản.
@@ -139,18 +140,16 @@ nút lớn ở slide 28 · thẻ buổi 07 trên trang chủ.
 
 | Phần | Slide | Phút |
 |---|---|---|
-| Mở — lộ trình | 1–2 | 3 |
-| 1 — câu hỏi mở màn | 3–4 | 10 |
-| 2 — luồng tài liệu | 5–10 | 32 |
-| 3 — ví dụ trên dự án thật | 11–19 | 32 |
-| Chốt | 20–21 | 12 |
-| Thực hành | 22–26 | 16 |
-| Giao việc | 27–28 | 6 |
-| | | **111** |
+| Mở — lộ trình & tổng kết 6 buổi | 1–3 | 6 |
+| 1 — câu hỏi mở màn | 4–5 | 8 |
+| 2 — luồng tài liệu | 6–11 | 28 |
+| 3 — ví dụ trên dự án thật | 12–20 | 38 |
+| Chốt | 21–22 | 10 |
+| Thực hành | 23–27 | 16 |
+| Giao việc | 28–29 | 6 |
+| | **29 slide** | **112** |
 
-Vừa khít hai tiếng.
-
----
+Còn ~8 phút đệm trong khung hai tiếng.
 
 ## 10. Bám triết lý khoá học
 
@@ -168,8 +167,8 @@ Hai câu thực hành chọn đúng vào chỗ đó: cả hai đều **không c�
 
 | File | Vai trò |
 |---|---|
-| `2-script-final.md` | Lời giảng 28 khối, khớp số slide |
-| `3-storyboard.md` | Bản đồ 28 slide, thiết bị từng slide |
+| `2-script-final.md` | Lời giảng 29 khối, khớp số slide |
+| `3-storyboard.md` | Bản đồ 29 slide, thiết bị từng slide |
 | `docs/workshops/07-chot-yeu-cau/index.html` | Deck |
 | `docs/workshops/07-chot-yeu-cau/homework.html` | Trang bài tập |
 | `2-script-raw.md` | **Bản nháp đầu — đã lạc hậu**, giữ làm lịch sử |

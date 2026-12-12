@@ -1,7 +1,7 @@
 # Giai đoạn 3 — Storyboard (Bảng phân cảnh)
 
-> Bản đồ **28 slide** của deck `docs/workshops/07-chot-yeu-cau/index.html`.
-> **17 sơ đồ SVG · 1 lưới làn đặc tả · 1 khối trích dẫn · 0 hộp rủi ro**
+> Bản đồ **29 slide** của deck `docs/workshops/07-chot-yeu-cau/index.html`.
+> **18 sơ đồ SVG · 1 lưới làn đặc tả · 1 khối trích dẫn · 0 hộp rủi ro**
 >
 > **Lối vào bài tập — ba chỗ:** nút 📝 trên **thanh điều hướng** *(mọi slide)* ·
 > nút lớn trên **slide 28** · thẻ buổi 07 trên **trang chủ**.
@@ -12,13 +12,13 @@ Mở bằng **phản biện của học viên**, rồi trả lời bằng **lu�
 
 | Phần | Slide | Nội dung |
 |---|---|---|
-| Mở | 1–2 | Bìa + **lộ trình 10 buổi** *(đồng bộ deck 05 · 06)* |
-| 1 | 3–4 | **Câu hỏi mở màn** + bằng chứng cả ngành đặc tả trước |
-| 2 | 5–10 | **mở chương** · ba DOC · BRD gồm gì · chẻ ba · **bộ câu hỏi phỏng vấn** |
-| 3 | 11–19 | **Ví dụ trên dự án thật** — mở chương · chốt module `INV` · **luồng xuyên module** · `BRD→BR` · cấu trúc **quy tắc** · cấu trúc **kịch bản** · cấu trúc **chức năng** · ba lớp trên một màn hình |
-| Chốt | 20–21 | **mở chương** · **trả lời câu hỏi mở màn** |
-| Thực hành | 22–26 | **mở chương** · **hai cặp câu hỏi + đáp án** |
-| Giao việc | 27–28 | **mở chương** · **bài tập về nhà** |
+| Mở | 1–3 | Bìa + **lộ trình 10 buổi** *(đồng bộ deck 05 · 06)* + **tổng kết 6 buổi đã qua** |
+| 1 | 4–5 | **Câu hỏi mở màn** + bằng chứng cả ngành đặc tả trước |
+| 2 | 6–11 | **mở chương** · ba DOC · BRD gồm gì · chẻ ba · **bộ câu hỏi phỏng vấn** |
+| 3 | 12–20 | **Ví dụ trên dự án thật** — mở chương · chốt module `INV` · **luồng xuyên module** · `BRD→BR` · cấu trúc **quy tắc** · cấu trúc **kịch bản** · cấu trúc **chức năng** · ba lớp trên một màn hình |
+| Chốt | 21–22 | **mở chương** · **trả lời câu hỏi mở màn** |
+| Thực hành | 23–27 | **mở chương** · **hai cặp câu hỏi + đáp án** |
+| Giao việc | 28–29 | **mở chương** · **bài tập về nhà** |
 
 > **⚠️ CẮT MẠNH 12/12 — còn 14 slide.** Đã bỏ **ba slide định nghĩa `BR`/`UC`/`FR`**
 > *(định nghĩa giờ nằm trong sơ đồ slide 7 và 9 — không còn slide chữ)*,
@@ -101,36 +101,37 @@ hình"* thành thứ nhìn thấy được.
 |---|---|---|---|
 | 1 | **Bìa** | cover-bg · grad | *"BR · UC · FR"* |
 | 2 | **Lộ trình 10 buổi** | `.roadmap` 10 thẻ | 01–06 ✓ xanh · **07 current nhấp nháy** · 08 next vàng · 09–10 mờ |
-| 3 | **Câu hỏi mở màn** 🔑 | `.chapter` **mở chương 01** — số viền rỗng cỡ đại *(cùng style slide 5)* | *"Làm prototype cứ sáng tạo, sao phải nhiều tài liệu?"* |
-| 4 | **Bốn bộ công cụ — cùng một luật** 🔑 | `.specgrid` **4 làn thẻ gần full màn hình** *(bỏ SVG — dựng bằng thẻ như deck 05 · 06)* · slide `.wideslide` · quote + bản dịch | Spec Kit · Kiro · BMAD · Minipower |
-| 5 | **Mở chương 02** | `.chapter` — số viền rỗng cỡ đại, **chỉ câu hỏi** | *"đặc tả trước gồm những tài liệu nào?"* |
-| 6 | **Ba tài liệu mở đầu** | **sơ đồ hội tụ** | `DOC-01` + `DOC-02` → **`DOC-03`** · hộp BRD nay là **ba câu hỏi khai thác**, bỏ đếm dòng |
-| 7 | **BRD gồm những gì?** | **sơ đồ 12 mục** | §5 là nửa dày nhất — **con số nói miệng, không in** |
-| 8 | **Từ tài liệu yêu cầu đến màn hình** 🔑 | **sơ đồ chẻ–chụm, không chữ chú thích** · mã + tên đủ · **hộp PROTOTYPE phát sáng** (`feDropShadow`) | mỗi hộp: *trả lời gì · ví dụ hoá đơn · thiếu thì hỏng kiểu nào* |
-| 9 | **Bộ câu hỏi khai thác** 🔑 | **sơ đồ 3 hộp câu hỏi**, đầu hộp mã + tên, **không nhãn** | **ba câu phỏng vấn cho mỗi loại** · mũi tên *ràng buộc* / *rút ra* · vòng gạch đứt *thực thi* trỏ ngược |
-| 10 | **Mở chương 03** | `.chapter` — số viền rỗng cỡ đại | *"Dự án thật khai thác BR · UC · FR thế nào?"* |
-| 11 | **BRD chia chín module** | **sơ đồ 9 thẻ, không chú giải** | `INV` **20 FR** · **76 FR → MVP nhận 31** |
-| 12 | **Quy trình đăng ký &amp; phát hành** 🔑 | **sơ đồ làn** `SYS`·`REG`·`INV`·`TXN` + nhánh lỗi gạch đứt | BRD §7.1 — chứng thư số · tờ khai · lập · ký gửi · ghi log |
-| 13 | **Bản đồ 4 → 8** 🔑 | **sơ đồ hai cột**, mỗi quy tắc **2 dòng**: mã + tên, rồi **nội dung thật** | 1:1 · tách đôi · 3 cái BA bổ sung · nhấn `BR-02` xóa tuần tự · `BR-06` Lưu → **Chờ ký** |
-| 14 | **Cấu trúc một quy tắc** 🔑 | **sơ đồ 4 thẻ + 2 hộp** *(cặp với slide 17)* | `INV-BR-01`: mã·tên · loại·ưu tiên · trỏ về đâu · phạm vi · **hành vi + IF/THEN** · **báo lỗi + ngoại lệ** |
-| 15 | **Quy tắc dùng cho kịch bản nào** 🔑 | **ma trận 8×5 chấm tròn** *(thay sơ đồ mũi tên rối)* | đọc **cột** = 1 kịch bản nhiều luật · đọc **hàng** = 1 luật nhiều kịch bản · hàng trống `BR-05` ngoài MVP |
-| 16 | **Cấu trúc một kịch bản (UC)** 🔑 | **sơ đồ 4 thẻ + 2 hộp** | `INV-UC-002`: tác nhân · kích hoạt · tiền/hậu điều kiện · **8 bước** · **4 nhánh thay thế** |
-| 17 | **Kịch bản dùng chức năng nào** 🔑 | **sơ đồ hai cột** | 8 bước → **5 chức năng** · 3 FR mang theo luật |
-| 18 | **Cấu trúc một chức năng** 🔑 | **sơ đồ 4 thẻ + 2 hộp** *(cặp với 14 · 16)* | `INV-FR-05`: mã · ưu tiên · thuộc `UC` · chịu `BR` · **câu phát biểu “phải”** · **mã ô nhập `UI-INV-FRM-*`** |
-| 19 | **BR · UC · FR trên giao diện** 🔑 | **sơ đồ 3 mô phỏng** · đầu cột **hai dòng**: mã + tên, rồi mô tả | nút sáng/mờ · ba màn nối nhau · ba vùng viền màu |
-| 20 | **Mở chương 04** | `.chapter` — số viền rỗng cỡ đại | *"Vậy có được thoải mái sáng tạo không?"* |
-| 21 | **Được — nhưng đúng và đủ** 🔑 | **sơ đồ ba cột + hai thẻ** | 🔴 THIẾU · 🟢 TRONG PHẠM VI *(cách thể hiện — tự do)* · 🔴 THỪA · thẻ **ĐÚNG** + **ĐỦ** |
-| 22 | **Mở chương 05** | `.chapter` — số viền rỗng cỡ đại | *"Đến lượt các bạn — UC hay FR?"* |
-| 23 | **Thực hành 1** 🔑 | `.qslide` — **chỉ câu hỏi** + hai ô chọn | *Tạo hoá đơn qua API là `UC` hay `FR`?* |
-| 24 | **Trả lời 1** 🔑 | **sơ đồ cây quyết định**, trần | nhánh rẽ **"có tác nhân mới không?"** · KHÔNG → `FR` · CÓ → `UC` mới · *kiểm Actor Catalog + `Q-02` nói miệng* |
-| 25 | **Thực hành 2** 🔑 | `.qslide wide` — **chỉ câu hỏi** + hai ô chọn | *Admin ký / User ký — **hai UC hay hai FR**?* |
-| 26 | **Trả lời 2** 🔑 | **sơ đồ chụm** + hai thẻ + dải cảnh báo | **cả hai đều sai** → một `INV-UC-007` · khác ở **tiền điều kiện** · ngoại lệ `INV-UC-009` · 5×15 = **75 bản sao** |
-| 27 | **Mở chương 06** | `.chapter` — số viền rỗng cỡ đại | **"Bài tập về nhà"** |
-| 28 | **Phân tích module `REG`** | **4 thẻ ngang bằng** (3 tài liệu + 1 tím prototype) · **2 ô nộp bài** · **nút sang `homework.html`** *(không nhãn — slide 27 đã nói)* | **Cả lớp cùng module `REG`** · mỗi bước trỏ về slide mẫu **14 · 16 · 18** · bước 4 **dựng màn hình** · nộp **① danh sách + mối liên quan ② ảnh chụp prototype** · dẫn sang buổi 08: `AC` · `TC` · `Plan` |
+| 3 | **Tổng kết 6 buổi** 🔑 | **sơ đồ 6 dòng tích xanh** + 2 hộp | mỗi buổi *đã có gì* · 🟢 **đã có prototype bấm được** · 🟡 **còn thiếu: ai viết tài liệu đó** |
+| 4 | **Câu hỏi mở màn** 🔑 | `.chapter` **mở chương 01** — số viền rỗng cỡ đại *(cùng style slide 5)* | *"Làm prototype cứ sáng tạo, sao phải nhiều tài liệu?"* |
+| 5 | **Bốn bộ công cụ — cùng một luật** 🔑 | `.specgrid` **4 làn thẻ gần full màn hình** *(bỏ SVG — dựng bằng thẻ như deck 05 · 06)* · slide `.wideslide` · quote + bản dịch | Spec Kit · Kiro · BMAD · Minipower |
+| 6 | **Mở chương 02** | `.chapter` — số viền rỗng cỡ đại, **chỉ câu hỏi** | *"đặc tả trước gồm những tài liệu nào?"* |
+| 7 | **Ba tài liệu mở đầu** | **sơ đồ hội tụ** | `DOC-01` + `DOC-02` → **`DOC-03`** · hộp BRD nay là **ba câu hỏi khai thác**, bỏ đếm dòng |
+| 8 | **BRD gồm những gì?** | **sơ đồ 12 mục** | §5 là nửa dày nhất — **con số nói miệng, không in** |
+| 9 | **Từ tài liệu yêu cầu đến màn hình** 🔑 | **sơ đồ chẻ–chụm, không chữ chú thích** · mã + tên đủ · **hộp PROTOTYPE phát sáng** (`feDropShadow`) | mỗi hộp: *trả lời gì · ví dụ hoá đơn · thiếu thì hỏng kiểu nào* |
+| 10 | **Bộ câu hỏi khai thác** 🔑 | **sơ đồ 3 hộp câu hỏi**, đầu hộp mã + tên, **không nhãn** | **ba câu phỏng vấn cho mỗi loại** · mũi tên *ràng buộc* / *rút ra* · vòng gạch đứt *thực thi* trỏ ngược |
+| 11 | **Mở chương 03** | `.chapter` — số viền rỗng cỡ đại | *"Dự án thật khai thác BR · UC · FR thế nào?"* |
+| 12 | **BRD chia chín module** | **sơ đồ 9 thẻ, không chú giải** | `INV` **20 FR** · **76 FR → MVP nhận 31** |
+| 13 | **Quy trình đăng ký &amp; phát hành** 🔑 | **sơ đồ làn** `SYS`·`REG`·`INV`·`TXN` + nhánh lỗi gạch đứt | BRD §7.1 — chứng thư số · tờ khai · lập · ký gửi · ghi log |
+| 14 | **Bản đồ 4 → 8** 🔑 | **sơ đồ hai cột**, mỗi quy tắc **2 dòng**: mã + tên, rồi **nội dung thật** | 1:1 · tách đôi · 3 cái BA bổ sung · nhấn `BR-02` xóa tuần tự · `BR-06` Lưu → **Chờ ký** |
+| 15 | **Cấu trúc một quy tắc** 🔑 | **sơ đồ 4 thẻ + 2 hộp** *(cặp với slide 17)* | `INV-BR-01`: mã·tên · loại·ưu tiên · trỏ về đâu · phạm vi · **hành vi + IF/THEN** · **báo lỗi + ngoại lệ** |
+| 16 | **Quy tắc dùng cho kịch bản nào** 🔑 | **ma trận 8×5 chấm tròn** *(thay sơ đồ mũi tên rối)* | đọc **cột** = 1 kịch bản nhiều luật · đọc **hàng** = 1 luật nhiều kịch bản · hàng trống `BR-05` ngoài MVP |
+| 17 | **Cấu trúc một kịch bản (UC)** 🔑 | **sơ đồ 4 thẻ + 2 hộp** | `INV-UC-002`: tác nhân · kích hoạt · tiền/hậu điều kiện · **8 bước** · **4 nhánh thay thế** |
+| 18 | **Kịch bản dùng chức năng nào** 🔑 | **sơ đồ hai cột** | 8 bước → **5 chức năng** · 3 FR mang theo luật |
+| 19 | **Cấu trúc một chức năng** 🔑 | **sơ đồ 4 thẻ + 2 hộp** *(cặp với 14 · 16)* | `INV-FR-05`: mã · ưu tiên · thuộc `UC` · chịu `BR` · **câu phát biểu “phải”** · **mã ô nhập `UI-INV-FRM-*`** |
+| 20 | **BR · UC · FR trên giao diện** 🔑 | **sơ đồ 3 mô phỏng** · đầu cột **hai dòng**: mã + tên, rồi mô tả | nút sáng/mờ · ba màn nối nhau · ba vùng viền màu |
+| 21 | **Mở chương 04** | `.chapter` — số viền rỗng cỡ đại | *"Vậy có được thoải mái sáng tạo không?"* |
+| 22 | **Được — nhưng đúng và đủ** 🔑 | **sơ đồ ba cột + hai thẻ** | 🔴 THIẾU · 🟢 TRONG PHẠM VI *(cách thể hiện — tự do)* · 🔴 THỪA · thẻ **ĐÚNG** + **ĐỦ** |
+| 23 | **Mở chương 05** | `.chapter` — số viền rỗng cỡ đại | *"Đến lượt các bạn — UC hay FR?"* |
+| 24 | **Thực hành 1** 🔑 | `.qslide` — **chỉ câu hỏi** + hai ô chọn | *Tạo hoá đơn qua API là `UC` hay `FR`?* |
+| 25 | **Trả lời 1** 🔑 | **sơ đồ cây quyết định**, trần | nhánh rẽ **"có tác nhân mới không?"** · KHÔNG → `FR` · CÓ → `UC` mới · *kiểm Actor Catalog + `Q-02` nói miệng* |
+| 26 | **Thực hành 2** 🔑 | `.qslide wide` — **chỉ câu hỏi** + hai ô chọn | *Admin ký / User ký — **hai UC hay hai FR**?* |
+| 27 | **Trả lời 2** 🔑 | **sơ đồ chụm** + hai thẻ + dải cảnh báo | **cả hai đều sai** → một `INV-UC-007` · khác ở **tiền điều kiện** · ngoại lệ `INV-UC-009` · 5×15 = **75 bản sao** |
+| 28 | **Mở chương 06** | `.chapter` — số viền rỗng cỡ đại | **"Bài tập về nhà"** |
+| 29 | **Phân tích module `REG`** | **4 thẻ ngang bằng** (3 tài liệu + 1 tím prototype) · **2 ô nộp bài** · **nút sang `homework.html`** *(không nhãn — slide 27 đã nói)* | **Cả lớp cùng module `REG`** · mỗi bước trỏ về slide mẫu **14 · 16 · 18** · bước 4 **dựng màn hình** · nộp **① danh sách + mối liên quan ② ảnh chụp prototype** · dẫn sang buổi 08: `AC` · `TC` · `Plan` |
 
 ## Slide cần chậm lại
 
-**3 · 4 · 8 · 9 · 13 · 14 · 16 · 18 · 21 · 24 · 26**
+**3 · 4 · 5 · 9 · 10 · 14 · 15 · 17 · 19 · 22 · 25 · 27**
 
 - **2** — câu hỏi mở màn. **Đừng trả lời ngay.** Để nó treo suốt buổi
 - **3** — bốn bộ công cụ. Chỉ vào **vạch đứt dọc**: ô cuối hàng nào cũng là code.
@@ -167,8 +168,22 @@ hình"* thành thứ nhìn thấy được.
 
 ## Ngân sách
 
-Mở ~3' · P1 ~10' · P2 ~32' · P3 ~40' · Chốt ~12' · Thực hành ~16' · Giao việc ~6' = **119 phút**.
-Vừa khít **2 tiếng**. — đủ chỗ cho hỏi đáp và soi thử một module tại lớp. — ứng viên cắt: slide 19 *(Bảng nối BR → màn hình)* hoặc 25 *(Bốn điểm sai & cái giá)*. nếu anh muốn thêm phần lớp tự soi bài mình.
+| Phần | Slide | Số slide | Phút |
+|---|---|---|---|
+| Mở — lộ trình & tổng kết | 1–3 | 3 | 6 |
+| 1 — câu hỏi mở màn | 4–5 | 2 | 8 |
+| 2 — luồng tài liệu | 6–11 | 6 | 28 |
+| 3 — ví dụ dự án thật | 12–20 | 9 | 38 |
+| Chốt | 21–22 | 2 | 10 |
+| Thực hành | 23–27 | 5 | 16 |
+| Giao việc | 28–29 | 2 | 6 |
+| | | **29** | **112** |
+
+Còn **~8 phút đệm** trong khung 2 tiếng — đủ cho hỏi đáp phát sinh.
+
+**Nếu cháy giờ, cắt theo thứ tự này:** slide 12 *(chín module)* → slide 5 *(bốn bộ công cụ)*
+→ slide 15 *(ma trận quy tắc ↔ kịch bản)*. Không cắt ba slide cấu trúc 14 · 17 · 19
+và hai cặp thực hành — đó là lõi của buổi.
 
 ## Việc còn lại
 
